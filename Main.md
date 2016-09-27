@@ -1,3 +1,11 @@
+### Table of context
+[Installation](#installation)  
+[Service Management](#service-management)  
+[Tables in Admin interface](./Tables-in-Admin-interface)  
+[Scheduler](#scheduler)  
+[Tables in main database (config)](Tables-in-main-database-(config))  
+
+
 ### Installation
 Available from https://github.com/sysown/proxysql/releases.  
 Just download and use the package manager to install it.  
