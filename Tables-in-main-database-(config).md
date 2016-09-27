@@ -253,6 +253,3 @@ Create Table: CREATE TABLE scheduler (
 1 row in set (0.00 sec)
 ```
 Further details about the scheduler can be found [here](./Scheduler)
-
-```mysql
-```
