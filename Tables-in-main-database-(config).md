@@ -253,3 +253,13 @@ Create Table: CREATE TABLE scheduler (
 1 row in set (0.00 sec)
 ```
 Further details about the scheduler can be found [here](./Scheduler)
+
+
+## Runtime tables
+
+All the configuration tables listed above have a matching `runtime_` table:
+* runtime_global_variables : runtime version of [global_variables](global_variables)
+* runtime_mysql_replication_hostgroups : runtime version of [mysql_replication_hostsgroups](#mysql_replication_hostsgroups)
+* runtime_mysql_servers : runtime version of [mysql_servers](mysql_servers)
+* runtime_mysql_users : runtime version of [mysql_users](mysql_users)
+* runtime_scheduler : runtime version of [scheduler](scheduler)
