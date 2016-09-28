@@ -6,8 +6,10 @@ Welcome to the ProxySQL wiki!
 [Tables in Admin interface](./Tables-in-Admin-interface)  
 [Scheduler](#scheduler)  
 [Tables in main database (config)](Tables-in-main-database-(config))  
-&nbsp;&nbsp;[Runtime tables](Tables-in-main-database-(config)#runtime-tables)
+&nbsp;&nbsp;[Runtime tables](Tables-in-main-database-(config)#runtime-tables)  
+[Tables in disk database (disk)](Tables-in-disk-database-(disk))  
 
+[FAQ](faq)
 
 ### Installation
 Available from https://github.com/sysown/proxysql/releases.  
