@@ -47,3 +47,56 @@ Admin> LOAD MYSQL SERVERS TO MEMORY;
 Other alias accepted:
 * `LOAD MYSQL SERVERS TO MEM`
 * `LOAD MYSQL SERVERS FROM DISK`
+
+## add a new server
+
+In order to add a new user, it must be defined inserting a new row in `mysql_servers` table.  
+Note that the table has several column with defaults.
+
+The following adds a new backend with all default configuration:
+```mysql
+Admin> SELECT * FROM mysql_servers;
+Empty set (0.00 sec)
+
+Admin> INSERT INTO mysql_servers (hostname) VALUES ('172.16.0.1');
+Query OK, 1 row affected (0.00 sec)
+
+Admin> SELECT * FROM mysql_servers\G
+*************************** 1. row ***************************
+       hostgroup_id: 0
+           hostname: 172.16.0.1
+               port: 3306
+             status: ONLINE
+             weight: 1
+        compression: 0
+    max_connections: 1000
+max_replication_lag: 0
+            use_ssl: 0
+     max_latency_ms: 0
+            comment:
+1 row in set (0.00 sec)
+```
+
+#### add new servers in a specific hostgroup
+```mysql
+Admin> SELECT hostgroup_id,hostname FROM mysql_servers;
++--------------+------------+
+| hostgroup_id | hostname   |
++--------------+------------+
+| 0            | 172.16.0.1 |
++--------------+------------+
+1 row in set (0.00 sec)
+
+Admin> INSERT INTO mysql_servers (hostgroup_id, hostname) VALUES (1, '172.16.0.2'), (1,'172.16.0.3');
+Query OK, 2 rows affected (0.00 sec)
+
+Admin> SELECT hostgroup_id,hostname FROM mysql_servers;
++--------------+------------+
+| hostgroup_id | hostname   |
++--------------+------------+
+| 0            | 172.16.0.1 |
+| 1            | 172.16.0.2 |
+| 1            | 172.16.0.3 |
++--------------+------------+
+3 rows in set (0.00 sec)
+```
