@@ -1,6 +1,8 @@
-# Users Management
+# Users Configuration
 
-Before proceeding reading the following section, please make sure you understand the [multi-layer configuration system](Multi-layer-configuration-system) used by ProxySQL.  
+Users are configured in table `mysql_users`.
+
+**Note**: Before proceeding reading the following section, please make sure you understand the [multi-layer configuration system](Multi-layer-configuration-system) used by ProxySQL.  
 Specifically:
 * changes in `mysql_users` table **do not take effect** without running `LOAD MYSQL USERS TO RUNTIME`
 * changes in `mysql_users` table **are lost** after a restart/crash if not saved to disk running `SAVE MYSQL USERS TO DISK`
