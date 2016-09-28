@@ -12,6 +12,7 @@ Welcome to the ProxySQL wiki!
 [Users configuration](Users-configuration)  
 [Passwords management](Passwords-management)  
 [Servers configuration](Servers-configuration)  
+[SSL configuration](SSL-configuration)  
 
 [FAQ](faq)
 
