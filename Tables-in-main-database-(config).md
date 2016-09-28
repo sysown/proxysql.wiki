@@ -255,7 +255,7 @@ Create Table: CREATE TABLE scheduler (
 Further details about the scheduler can be found [here](./Scheduler)
 
 
-## Runtime tables
+# Runtime tables
 
 All the configuration tables listed above have a matching `runtime_` table:
 * runtime_global_variables : runtime version of [global_variables](#global_variables)
