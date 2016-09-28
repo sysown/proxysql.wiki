@@ -9,8 +9,9 @@ Welcome to the ProxySQL wiki!
 [Tables in main database (config)](Tables-in-main-database-(config))  
 &nbsp;&nbsp;[Runtime tables](Tables-in-main-database-(config)#runtime-tables)  
 [Tables in disk database (disk)](Tables-in-disk-database-(disk))  
-[Users management](Users-management)
-[Passwords management](Passwords-management)
+[Users configuration](Users-configuration)  
+[Passwords management](Passwords-management)  
+[Servers configuration](Servers-configuration)  
 
 [FAQ](faq)
 
