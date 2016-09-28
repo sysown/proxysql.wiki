@@ -3,6 +3,7 @@ Welcome to the ProxySQL wiki!
 ### Table of context
 [Installation](#installation)  
 [Service Management](#service-management)  
+[Multi-layer configuration system]Multi-layer-configuration-system)  
 [Tables in Admin interface](./Tables-in-Admin-interface)  
 [Scheduler](#scheduler)  
 [Tables in main database (config)](Tables-in-main-database-(config))  
