@@ -6,6 +6,7 @@ Welcome to the ProxySQL wiki!
 [Tables in Admin interface](./Tables-in-Admin-interface)  
 [Scheduler](#scheduler)  
 [Tables in main database (config)](Tables-in-main-database-(config))  
+&nbsp;&nbsp;[Runtime tables](Tables-in-main-database-(config)#runtime-tables)
 
 
 ### Installation
