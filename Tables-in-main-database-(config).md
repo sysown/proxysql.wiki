@@ -69,7 +69,7 @@ The field comment can be used to store any arbitrary data.
 
 ### mysql_users
 
-Table `mysql_users` defines MySQL [users](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#mysql_users).
+Table `mysql_users` defines MySQL users, used to connect to backends.
 
 ```mysql
 Admin> SHOW CREATE TABLE mysql_users\G
@@ -94,7 +94,7 @@ Create Table: CREATE TABLE mysql_users (
 ```
 
 The fields have the following semantics:
-* `username`, `password` - credentials for connecting to the mysqld or ProxySQL instance
+* `username`, `password` - credentials for connecting to the mysqld or ProxySQL instance. See also [Passwords management](Passwords-management)
 * `active` - the users with active = 0 will be tracked in the database, but will be never loaded in the in-memory data structures
 * `default_hostgroup` - if there is no matching rule for the queries send by this users, the traffic is generates is sent to the specified hostgroup
 * `default_schema` - the schema to which the connection should change by default
