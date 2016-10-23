@@ -28,7 +28,8 @@ Next, we're going to explain each type of variable in detail.
 
 ### `admin-admin_credentials`
 
-This is a colon separated user:password pair, that can be used to authenticate to the admin interface with read-write rights. For read-only credentials that can be used to connect to the admin, see the variable `admin-stats_credentials`. Note that the admin interface listens on a separate port from the main ProxySQL thread. This port is controlled through the variable `admin-mysql_ifaces`.
+This is a list of semi-colon separated `user:password` pairs, that can be used to authenticate to the admin interface with read-write rights. For read-only credentials that can be used to connect to the admin, see the variable `admin-stats_credentials`. Note that the admin interface listens on a separate port from the main ProxySQL thread. This port is controlled through the variable `admin-mysql_ifaces`.
+Note: users in `admin-admin_credentials` cannot be used also in `mysql_users` table.
 
 Default value: `admin:admin`.
 
@@ -57,7 +58,8 @@ Default value: `2000` (microseconds)
 
 ### `admin-stats_credentials`
 
-The read-only credentials for connecting to the admin interface. These are not allowed updates to internal data structures such as the list of MySQL backend servers (or hostgroups), query rules, etc. They only allow readings from the statistics and monitoring tables (the other tables are not only even visible).
+This is a list of semi-colon separated `user:password` pairs that defines the read-only credentials for connecting to the admin interface. These are not allowed updates to internal data structures such as the list of MySQL backend servers (or hostgroups), query rules, etc. They only allow readings from the statistics and monitoring tables (the other tables are not only even visible).
+Note: users in `admin-stats_credentials` cannot be used also in `mysql_users` table.
 
 Default value: `stats:stats`
 
