@@ -152,7 +152,7 @@ Create Table: CREATE TABLE mysql_query_rules (
 ```
 ### global_variables
 
-Table `global_variables` defines [global variables](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#global_variables).  
+Table `global_variables` defines [Global variables](Global-variables).  
 Currently there are two types of global variables with different scopes:
 * variables prefixed with `admin-` are relevant for Admin module
 * variables prefixed with `mysql-` are relevant for MySQL modules, specifically they can tune:
