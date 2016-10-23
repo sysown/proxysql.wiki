@@ -93,6 +93,27 @@ Create Table: CREATE TABLE mysql_users (
 1 row in set (0.00 sec)
 ```
 
+The fields have the following semantics:
+* `username`, `password` - credentials for connecting to the mysqld or ProxySQL instance
+* `active` - the users with active = 0 will be tracked in the database, but will be never loaded in the in-memory data structures
+* `default_hostgroup` - if there is no matching rule for the queries send by this users, the traffic is generates is sent to the specified hostgroup
+* `default_schema` - the schema to which the connection should change by default
+* `schema_locked` - not supported yet (TODO: check)
+* `transaction_persistent` - if this is set for the user with which the MySQL client is connecting to ProxySQL (thus a "frontend" user - see below), transactions started within a hostgroup will remain within that hostgroup regardless of any other rules
+* `fast_forward` - if set it bypass the query processing layer (rewriting, caching) and pass through the query directly as is to the backend server.
+* `frontend` - if set to 1, this (username, password) pair is used for authenticating to the ProxySQL instance
+* `backend` - if set to 1, this (username, password) pair is used for authenticating to the mysqld servers against any hostgroup
+
+Note, currently all users need both "frontend" and "backend" set to 1 . Future versions of ProxySQL will separate the crendentials between frontend and backend. In this way frontend will never know the credential to connect directly to the backend, forcing all the connection through ProxySQL and increasing the security of the system.
+
+Fast forward notes:
+* it doesn't require a different port : full features proxy logic and "fast forward" logic is implemented in the same code/module
+* fast forward is implemented on a per-user basis : depending from the user that connects to ProxySQL , fast forward is enabled or disabled
+* fast forward algorithm is enabled after authentication : the client still authenticates to ProxySQL, and ProxySQL will create a connection when the client will start sending traffic. This means that connections' errors are still handled during connect phase.
+
+Note: users in `mysql_users` shouldn't be used also for `admin-admin_credentials` and `admin-stats_credentials`
+
+
 ### mysql_query_rules
 
 Table `mysql_query_rules` defines [routing policies](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#mysql_query_rules).
