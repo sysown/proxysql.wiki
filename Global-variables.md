@@ -330,9 +330,40 @@ When this variable is set to true, the proxy analyzes the queries passing throug
 
 Default value: `true` (query digests are enabled)
 
+### `mysql-query_digests_lowercase`
+
+When this variable is set to true, query digest is automatically converted to lowercase.
+
+Default value: `false` (query digests are are not converted to lowercase)
+
+### `mysql-query_processor_iterations`
+
+If `mysql_query_rules`.`flagOUT` is set and `mysql-query_processor_iterations` is greater than 0, a matching rule will set `flagIN` and starts processing rules from the beginning up to `mysql-query_processor_iterations` iterations.  
+Therefore, mysql-query_processor_iterations allows to jump back to previous `mysql_query_rules`.
+
+Default value: 0 (for backward compatibility)
+
+### `mysql-query_processor_regex`
+
+This variable defines which regex engine to use:
+* 1 : [PCRE](http://www.pcre.org/)
+* 2 : [RE2](https://github.com/google/re2) 
+
+Before version 1.3.1 , only RE2 was available. As RE2 doesn't support both *CASELESS* and *GLOBAL* at the same time in [re_modifiers](MySQL-Query-Rules), the default was change to PCRE.
+
+Default value: 1 (uses PCRE)
+
+### mysql-query_retries_on_failure
+
+In case of failures while running a query, the same can be retries `mysql-query_retries_on_failure` times.
+
+Default value: 1 (retries just once)
+
 ### `mysql-server_capabilities`
 
-The bitmask of MySQL capabilities (encoded as bits) with which the proxy will respond to clients connecting to it. This is useful in order to prevent certain features from being used. The default capabilities are:
+The bitmask of MySQL capabilities (encoded as bits) with which the proxy will respond to clients connecting to it.  
+This is useful in order to prevent certain features from being used, although it is planned to be deprecated in the future.  
+The default capabilities are:
 
 ```c++
 server_capabilities = CLIENT_FOUND_ROWS | CLIENT_PROTOCOL_41 | CLIENT_IGNORE_SIGPIPE | CLIENT_TRANSACTIONS | CLIENT_SECURE_CONNECTION | CLIENT_CONNECT_WITH_DB | CLIENT_SSL;
@@ -359,6 +390,18 @@ Default value: `true`
 Currently unused. Will be removed in a future version.
 
 Default value: `true`
+
+### `mysql-session_idle_ms`
+
+Starting from v1.3.0 , each MySQL_Thread has an auxiliary thread that is responsible to handle idle sessions (client connections). `mysql-session_idle_ms` defines when a session is idle and passed from the main thread to the auxiliary thread.
+
+Default value: 1000 (1 seconds)
+
+### `mysql-session_idle_show_processlist`
+
+`mysql-session_idle_show_processlist` defines if in idle session (as defined by `mysql-session_idle_ms`) should be listed in `SHOW PROCESSLIST` (or in general, in `stats_mysql_processlist` table). For performance reason, idle sessions are not listed by default.
+
+Default value: `false`
 
 ### `mysql-sessions_sort`
 
