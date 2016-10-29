@@ -349,7 +349,7 @@ This variable defines which regex engine to use:
 * 1 : [PCRE](http://www.pcre.org/)
 * 2 : [RE2](https://github.com/google/re2) 
 
-Before version 1.3.1 , only RE2 was available. As RE2 doesn't support both *CASELESS* and *GLOBAL* at the same time in [re_modifiers](MySQL-Query-Rules), the default was change to PCRE.
+Before version 1.3.1, only RE2 was available. Starting from v1.3.1, both PCRE and RE are available. As RE2 doesn't support both *CASELESS* and *GLOBAL* at the same time in [re_modifiers](MySQL-Query-Rules), the default was change to PCRE.
 
 Default value: 1 (uses PCRE)
 
