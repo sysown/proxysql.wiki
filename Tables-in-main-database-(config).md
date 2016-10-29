@@ -116,7 +116,7 @@ Note: users in `mysql_users` shouldn't be used also for `admin-admin_credentials
 
 ### mysql_query_rules
 
-Table `mysql_query_rules` defines [routing policies](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#mysql_query_rules).
+Table `mysql_query_rules` defines [routing policies and attributes](MySQL-Query-Rules).
 ```mysql
 Admin> SHOW CREATE TABLE mysql_query_rules\G
 *************************** 1. row ***************************
@@ -134,6 +134,7 @@ Create Table: CREATE TABLE mysql_query_rules (
     match_digest VARCHAR,
     match_pattern VARCHAR,
     negate_match_pattern INT CHECK (negate_match_pattern IN (0,1)) NOT NULL DEFAULT 0,
+    re_modifiers VARCHAR DEFAULT 'CASELESS',
     flagOUT INT,
     replace_pattern VARCHAR,
     destination_hostgroup INT DEFAULT NULL,
@@ -145,6 +146,8 @@ Create Table: CREATE TABLE mysql_query_rules (
     mirror_flagOUT INT UNSIGNED,
     mirror_hostgroup INT UNSIGNED,
     error_msg VARCHAR,
+    sticky_conn INT CHECK (sticky_conn IN (0,1)),
+    multiplex INT CHECK (multiplex IN (0,1)),
     log INT CHECK (log IN (0,1)),
     apply INT CHECK(apply IN (0,1)) NOT NULL DEFAULT 0,
     comment VARCHAR)
