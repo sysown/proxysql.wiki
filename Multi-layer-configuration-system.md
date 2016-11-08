@@ -149,12 +149,12 @@ For handling MySQL query rules:
   * loads from the configuration file the query rules into the in-memory database
 
 For handling MySQL variables:
-* [1] LOAD MYSQL VARIABLES TO MEMORY / LOAD MYSQL VARIABLES FROM DISK
-  * loads MySQL variables from the on-disk database to the in-memory database
+* [1] LOAD MYSQL VARIABLES FROM MEMORY / LOAD MYSQL VARIABLES TO RUNTIME
+  * loads MySQL variables from the in-memory database to the runtime data structures
 * [2] SAVE MYSQL VARIABLES FROM MEMORY / SAVE MYSQL VARIABLES TO DISK
   * persists the MySQL variables from the in-memory database to the on-disk database
-* [3] LOAD MYSQL VARIABLES FROM MEMORY / LOAD MYSQL VARIABLES TO RUNTIME
-  * loads MySQL variables from the in-memory database to the runtime data structures
+* [3] LOAD MYSQL VARIABLES TO MEMORY / LOAD MYSQL VARIABLES FROM DISK
+  * loads MySQL variables from the on-disk database to the in-memory database
 * [4] SAVE MYSQL VARIABLES TO MEMORY / SAVE MYSQL VARIABLES FROM RUNTIME
   * persists the MySQL variables from the runtime data structures to the in-memory database
 * [5] LOAD MYSQL VARIABLES FROM CONFIG
