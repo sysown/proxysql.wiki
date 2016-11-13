@@ -188,7 +188,7 @@ Currently unused.
 
 ### `mysql-interfaces`
 
-The TCP interfaces on which ProxySQL should listen for incoming MySQL traffic. As is obvious from the default value, this also supports UNIX sockets for faster local traffic.
+Semicolon-separated list of hostname:port entries for interfaces for incoming MySQL traffic. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine.
 
 Default value: `0.0.0.0:6033;/tmp/proxysql.sock`
 
