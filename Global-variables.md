@@ -254,9 +254,9 @@ Default value: `60000` (miliseconds, the equivalent of 1 minute)
 
 ### `mysql-monitor_ping_timeout`
 
-Currently unused.
+How long the Monitor module will wait for a ping reply.
 
-Default value: `100` (miliseconds)
+Default value: `1000` (milliseconds)
 
 ### `mysql-monitor_query_interval`
 
@@ -274,7 +274,7 @@ Default value: `SELECT * FROM INFORMATION_SCHEMA.GLOBAL_STATUS`
 
 Currently unused. Will be used by the Monitor module in order to collect data about the global status of the backend servers.
 
-Default value: `100` (miliseconds)
+Default value: `100` (milliseconds)
 
 ### `mysql-monitor_query_variables`
 
@@ -286,13 +286,13 @@ Default value: `SELECT * FROM INFORMATION_SCHEMA.GLOBAL_VARIABLES`
 
 The interval at which the proxy should connect to the backend servers in order to monitor the replication lag between those that are slaves and their masters. Slaves can be temporarily shunned if the replication lag is too large. This setting is controlled by the `mysql_servers`.`max_replication_lag` column in the admin interface, at a per-hostgroup level.
 
-Default value: `10000` (miliseconds, the equivalent of 10 seconds)
+Default value: `10000` (milliseconds, the equivalent of 10 seconds)
 
 ### `mysql-monitor_replication_lag_timeout`
 
-Currently unused.
+How long the Monitor module will wait for the output of `SHOW SLAVE STATUS`
 
-Default value: `1000` (miliseconds)
+Default value: `1000` (milliseconds)
 
 ### `mysql-monitor_timer_cached`
 
@@ -304,25 +304,25 @@ Default value: `true`
 
 The interval at which the proxy should ping backend connections in order to maintain them alive, even though there is no outgoing traffic. The purpose here is to keep some connections alive in order to reduce the latency of new queries towards a less frequently used destination backend server.
 
-Default value: `10000` (miliseconds, the equivalent of 10 seconds)
+Default value: `10000` (milliseconds, the equivalent of 10 seconds)
 
 ### `mysql-ping_timeout_server`
 
 The proxy internally pings the connections it has opened in order to keep them alive. This elliminates the cost of opening a new connection towards a hostgroup when a query needs to be routed, at the cost of additional memory footprint inside the proxy and some extra traffic. This is the timeout allowed for those pings to succeed.
 
-Default value: `200` (miliseconds)
+Default value: `200` (milliseconds)
 
 ### `mysql-poll_timeout`
 
 The minimal timeout used by the proxy in order to detect incoming/outgoing traffic via the `poll()` system call. If the proxy determines that it should stick to a higher timeout because of its internal computations, it will use that one, but it will never use a value less than this one.
 
-Default value: `2000` (miliseconds, the equivalent of 2 seconds)
+Default value: `2000` (milliseconds, the equivalent of 2 seconds)
 
 ### `mysql-poll_timeout_on_failure`
 
 The timeout used in order to detect incoming/outgoing traffic after a connection error has occured. The proxy automatically tweaks its timeout to a lower value in such an event in order to be able to quickly respond with a valid connection.
 
-Default value: `100` (miliseconds)
+Default value: `100` (milliseconds)
 
 ### `mysql-query_digests`
 
