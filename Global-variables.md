@@ -239,10 +239,7 @@ Default value: `600000` (miliseconds - the equivalent of 100 seconds)
 
 ### `mysql-monitor_username`, `mysql-monitor_password`
 
-The (username, password) combination with which the Monitor module will connect to the backend servers in order to check their health. Note that ProxySQL does not make any automated decisions based on these checks, but the data can be used in external scripts.
-
-It is also very important to note that `mysql-monitor_username` must not be a user in `mysql_users` table.
-Although, ProxySQL does not enforce this restriction.
+Specifies the username and password that the Monitor module will use to connect to the backends. The user needs only `USAGE` privileges to connect, ping and check read_only. The user needs also `REPLICATION CLIENT` if it needs to monitor replication lag.
 
 Default values: `monitor` / `monitor`
 
