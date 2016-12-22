@@ -333,6 +333,26 @@ When this variable is set to true, query digest is automatically converted to lo
 
 Default value: `false` (query digests are are not converted to lowercase)
 
+### `mysql-query_digests_max_digest_length`
+
+Defines the maximum length of `digest_text` as then reported in `stats_mysql_query_digest`
+
+Default value: 2048  
+Minimum value: 16  
+Maximum value: 1048576  
+Introduced in: 1.3.2
+Before 1.3.2 there was no explicit limit, but due to other constraints was limited to 65000
+
+### `mysql-query_digests_max_query_length`
+
+Defines the maximum query length processed when computing query's `digest` and `digest_text`
+
+Default value: 65000  
+Minimum value: 16  
+Maximum value: 16777216  
+Introduced in 1.3.2  
+Before 1.3.2 the limit 65000 was hardcoded
+
 ### `mysql-query_processor_iterations`
 
 If `mysql_query_rules`.`flagOUT` is set and `mysql-query_processor_iterations` is greater than 0, a matching rule will set `flagIN` and starts processing rules from the beginning up to `mysql-query_processor_iterations` iterations.  
