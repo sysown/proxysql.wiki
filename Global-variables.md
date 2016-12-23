@@ -289,6 +289,15 @@ Default value: `10000` (milliseconds, the equivalent of 10 seconds)
 
 How long the Monitor module will wait for the output of `SHOW SLAVE STATUS`
 
+### `mysql-monitor_slave_lag_when_null`
+
+When replication check returns that `Seconds_Behind_Master=NULL` , the value of `mysql-monitor_slave_lag_when_null` (in seconds) is assumed to be the current replication lag. This allow to either shun or keep online a server where replication is broken/stopped.
+
+Default value: 60 (seconds)  
+Minimum value: 100 (up to 1.3.1) , 0 (from 1.3.2)  
+Maximum value: 604800 , equivalent to 1 week
+
+
 Default value: `1000` (milliseconds)
 
 ### `mysql-monitor_timer_cached`
