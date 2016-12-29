@@ -198,6 +198,15 @@ Threshold for counting queries passing through the proxy as 'slow'. The total nu
 
 Default value: `1000` (ms)
 
+### `mysql-max_allowed_packet`
+
+`mysql-max_allowed_packet` defines the maximum size of a single packet/command received by the client.  
+It mimic the behavior of mysqld's[max_allowed_packet](http://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_allowed_packet)  
+
+Default value: 4194304 (4MB)  
+Minimum value: 8192 (8KB)  
+Maximum value: 1073741824 (1GB)
+
 ### `mysql-max_connections`
 
 The maximal number of TCP connections that the proxy can handle. After this number is reached, new connections will be rejected with the `#HY000` error, and the error message `Too many connections`.
