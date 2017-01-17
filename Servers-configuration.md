@@ -1,6 +1,6 @@
 # Servers Configuration
 
-Users are configured in tables `mysql_servers` and (optionally) `mysql_replication_hostgroups`.
+Servers are configured in tables `mysql_servers` and (optionally) `mysql_replication_hostgroups`.
 
 **Note**: Before proceeding reading the following section, please make sure you understand the [multi-layer configuration system](Multi-layer-configuration-system) used by ProxySQL.  
 Specifically:
@@ -33,7 +33,7 @@ Other alias accepted:
 ## copy mysql servers from runtime to memory
 persists the MySQL servers and replication hostgroups from the runtime data structures to the in-memory database
 ```mysql
-Admin> SAVE MYSQL USERS TO MEMORY;
+Admin> SAVE MYSQL SERVERS TO MEMORY;
 ```
 Other alias accepted:
 * `SAVE MYSQL SERVERS TO MEM`
@@ -51,7 +51,7 @@ Other alias accepted:
 
 ## add a new server
 
-In order to add a new user, it must be defined inserting a new row in `mysql_servers` table.  
+In order to add a new server, it must be defined inserting a new row in `mysql_servers` table.  
 Note that the table has several column with defaults.
 
 The following adds a new backend with all default configuration:
