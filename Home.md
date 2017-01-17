@@ -5,7 +5,7 @@ Welcome to the ProxySQL wiki!
 [Service Management](#service-management)  
 [Multi-layer configuration system](Multi-layer-configuration-system)  
 [Tables in Admin interface](./Tables-in-Admin-interface)  
-[Scheduler](#scheduler)  
+[Scheduler](Scheduler)  
 [Tables in main database (config)](Tables-in-main-database-(config))  
 &nbsp;&nbsp;[Runtime tables](Tables-in-main-database-(config)#runtime-tables)  
 [Tables in disk database (disk)](Tables-in-disk-database-(disk))  
