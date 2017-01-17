@@ -63,13 +63,13 @@ What happen next depends from the presence or not of its database file (disk) in
 
 If the database file is found, ProxySQL initializes its in-memory configuration from the persisted on-disk database. So, disk gets loaded into memory and then propagated towards the runtime configuration.
 If the database file is not found and a config file exists, the config file is parsed and its content is loaded into the in-memory database, to then be both saved on-disk database and loaded at runtime.
-If it important to note that **if a database file is found, the config file is not parsed** is not parsed** . That is, during a normal start-up, ProxySQL initializes its in-memory configuration from the persisted on-disk database ONLY. 
+If it important to note that **if a database file is found, the config file is not parsed** . That is, during a normal start-up, ProxySQL initializes its in-memory configuration from the persisted on-disk database ONLY. 
 
 
 # Initial startup (or --initial flag)
 
 At the initial start-up, the memory and runtime configuration gets populated from the config file and not from database file.
-It is possible to force an initial startup running proysql with --initial flag, which resets the database by renaming the old one.
+It is possible to force an initial startup running proxysql with --initial flag, which resets the database by renaming the old one.
 
 After this is done, the configuration is also persisted to the disk database, which will be used for the next restarts.
 
