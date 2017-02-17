@@ -11,4 +11,12 @@ In order to connect to MySQL servers through ProxySQL you should connect to ```P
 for configuration check out also:   
 https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration/#p6033 
 
+*** 
+### Does ProxySQL support ip address whitelist?
+ProxySQL supports some sort of IP address whitelisting.
+Field mysql_query_rules.client_addr  can be used to filter traffic based on clients addresses, therefore it is possible to allow traffic from specific addresses while blocking everything else.
+The catch here is that the filtering is done on the queries only: clients not in the "whitelist" can still be able to connect to ProxySQL, although their queries will be blocked.
+check out also:
+https://github.com/sysown/proxysql/wiki/MySQL-Query-Rules
+
 ***
