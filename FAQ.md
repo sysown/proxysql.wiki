@@ -15,13 +15,13 @@ https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration/#p6033
 ### Does ProxySQL support ip address whitelist?
 ProxySQL supports some sort of IP address whitelisting.
 Field mysql_query_rules.client_addr  can be used to filter traffic based on clients addresses, therefore it is possible to allow traffic from specific addresses while blocking everything else.  
-The catch here is that the filtering is done on the queries only: clients not in the "whitelist" can still be able to connect to ProxySQL, although their queries will be blocked.  
+The catch here is that the filtering is done on the queries only: clients not in the "whitelist" can still be able to connect to ProxySQL, although their queries will be blocked.   
 check out also:  
 https://github.com/sysown/proxysql/wiki/MySQL-Query-Rules
 
 *** 
 ### Are requests load balance for a single connection? 
-Yes, by default, it is possible that the requests coming from a single connection are evenly distributed among all the backends of the same hostgroup.  
+Yes, by default, it is possible that the requests coming from a single connection are evenly distributed among all the backends of the same hostgroup.   
 check out also:  
 https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration 
 
