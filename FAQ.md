@@ -8,10 +8,7 @@ https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration/#p6032
 ### How can I connect to a MySQL server through ProxySQL?
 In order to connect to MySQL servers through ProxySQL you should connect to ```Port 6033``` (by default). 
     
-External Sources: for configuration check out also: 
-* https://github.com/sysown/proxysql/blob/master/doc/configuration_howto.md
-* https://www.percona.com/doc/percona-xtradb-cluster/5.7/howtos/proxysql.html
-* http://severalnines.com/blog/mysql-load-balancing-proxysql-overview
-* https://github.com/sysown/proxysql/tree/master/doc     
+for configuration check out also: 
+https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration/#p6033 
 
 ***
