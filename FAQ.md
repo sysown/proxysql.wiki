@@ -19,4 +19,10 @@ The catch here is that the filtering is done on the queries only: clients not in
 check out also:  
 https://github.com/sysown/proxysql/wiki/MySQL-Query-Rules
 
+*** 
+### Are requests load balance for a single connection? 
+Yes, by default, it is possible that the requests coming from a single connection are evenly distributed among all the backends of the same hostgroup. 
+check out also: 
+https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration 
+
 ***
