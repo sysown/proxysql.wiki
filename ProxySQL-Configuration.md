@@ -379,7 +379,7 @@ Query OK, 0 rows affected (0.00 sec)
 Admin> SAVE MYSQL USERS TO DISK;
 Query OK, 0 rows affected (0.01 sec)
 ```
-
+<a name="p6033"></a>
 We can now try to connect from a different terminal:
 
 ```
