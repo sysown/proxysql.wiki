@@ -11,7 +11,7 @@ ProxySQL is available from the Percona software repositories. If that is what yo
 To start ProxySQL, run the following command:  
 `$ sudo service proxysql start`
 
-_**Warning!**  _
+_**Warning!**_  
 _Do not run ProxySQL with default credentials in production._
 _Before starting the proxysql service, you can change the defaults in the /etc/proxysql.cnf file by changing the admin_credentials variable_
 
