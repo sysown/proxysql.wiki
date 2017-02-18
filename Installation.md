@@ -1,5 +1,5 @@
-#ProxySQL Installing
-Installing ProxySQL
+#ProxySQL Installation
+
 ProxySQL is available from the Percona software repositories. If that is what you used to install PXC or any other Percona software, run the corresponding command:
 
 * On Debian or Ubuntu:  
