@@ -181,7 +181,7 @@ ProxySQL uses a connection pool to connect to backend servers.
 Connections to backend are never pre-allocated before.  
 This variable controls the percentage of open idle connections from the total maximal number of connections for a specific server in a hostgroup.  
 When a MySQL session frees a connection this is sent to the Hostgroup Manager. If the Hostgroup Manager determines that the connection is safe to share and the connection pool isn't full, it will place it in the connection pool.
-For each hostgroup/backend pair, the Hostgroup Manager will keep in the connection pool up to `mysql-free_connections_pct * mysql_servers.max_connections / 100 connections` . Connections are kept open with periodic pings.  
+For each hostgroup/backend pair, the Hostgroup Manager will keep in the connection pool up to `mysql-free_connections_pct * mysql_servers.max_connections / 100` connections . Connections are kept open with periodic pings.  
 A connection is idle if it hasn't used since the last round of pings. The time interval between two such rounds of pings for idle connections is controlled by the variable `mysql-processing_idles`.
 
 Default value: `10` (percent)
