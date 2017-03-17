@@ -310,8 +310,6 @@ Minimum value: 100 (up to 1.3.1) , 0 (from 1.3.2)
 Maximum value: 604800 , equivalent to 1 week
 
 
-Default value: `1000` (milliseconds)
-
 ### `mysql-monitor_timer_cached`
 
 This variable controls whether ProxySQL should use a cached (and less accurate) value of wall clock time, or not. The actual API used for this is described [here](http://stuff.onse.fi/man?program=event_base_gettimeofday_cached&section=3).
