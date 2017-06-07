@@ -302,6 +302,7 @@ Admin> SELECT hostgroup_id,hostname,status FROM mysql_servers;
 | 1            | 172.16.0.1 | ONLINE       |
 +--------------+------------+--------------+
 4 rows in set (0.00 sec)
+```
 
 ## immediately disable a backend
 To immediately disable a backend it is required to change its `status` to `OFFLINE_HARD`. All the current traffic will be immediately terminated, and no new traffic will be sent.
