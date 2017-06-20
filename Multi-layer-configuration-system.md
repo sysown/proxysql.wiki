@@ -110,7 +110,7 @@ For more details about these tables and their fields, see their dedicated descri
 
 # Moving config between layers
 
-In order to move configuration between the three layers, there are a set of different admin commands available through the admin interface. Once you understand what each of the three layers means, the semantics should be quite obvious. Together with the explanation of each command, there is a number written next to it. The number corresponds to the arrow in the diagram from above.
+In order to move configuration between the three layers, there are a set of different admin commands available through the admin interface. Once you understand what each of the three layers means, the semantics should be clear. Together with the explanation of each command, there is a number written next to it. The number corresponds to the arrow in the diagram from above.
 
 For handling MySQL users:
 * [1] LOAD MYSQL USERS FROM MEMORY / LOAD MYSQL USERS TO RUNTIME
@@ -177,3 +177,21 @@ Note: the above commands allow the following shortcuts:
 For example, these two commands are equivalent:
 * SAVE ADMIN VARIABLES TO MEMORY
 * SAVE ADMIN VARIABLES TO MEM
+
+# Summary
+
+Having now understood how this system works, here are some sample commands from above that you may find yourself needing the most.  These are how you make config changes active (RUNTIME) and saved permanently (DISK).  Remember that no changes are active until copied to RUNTIME.
+
+```
+LOAD MYSQL USERS TO RUNTIME;
+SAVE MYSQL USERS TO DISK;
+LOAD MYSQL SERVERS TO RUNTIME;
+SAVE MYSQL SERVERS TO DISK;
+LOAD MYSQL QUERY RULES TO RUNTIME;
+SAVE MYSQL QUERY RULES TO DISK;
+LOAD MYSQL VARIABLES TO RUNTIME;
+SAVE MYSQL VARIABLES TO DISK;
+
+LOAD ADMIN VARIABLES TO RUNTIME;
+SAVE ADMIN VARIABLES TO DISK;
+```
