@@ -195,3 +195,8 @@ SAVE MYSQL VARIABLES TO DISK;
 LOAD ADMIN VARIABLES TO RUNTIME;
 SAVE ADMIN VARIABLES TO DISK;
 ```
+
+# Troubleshooting
+
+Note that final validation is done only when values are loaded to runtime.  You may set a value that raises no warning or error when set in memory, or even saved to disk, but the change is ignored and reverted when loaded to runtime.  Check the error log if this happens.  For example, 
+```[WARNING] Impossible to set variable monitor_read_only_interval with value "0". Resetting to current "1500".```
