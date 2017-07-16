@@ -125,7 +125,8 @@ The follow new commands (and their alias) were introduced to manage ClickHouse u
 
 ### Commands supported
 
-Currently ProxySQL allows only commands starting with the following words. Everything else is rejected with an error stating that the command is not supported:
+Currently ProxySQL allows only commands starting with the following words. Everything else is rejected with an error stating that the command is not supported.  
+Supported commands:
 * `SELECT`
 * `SET`
 * `USE`
@@ -134,6 +135,7 @@ Currently ProxySQL allows only commands starting with the following words. Every
 * `CREATE` , `ALTER` , `DROP` and `RENAME`
 * `INSERT` (**very limited support!!**)
 
+**NOTE**: Only TEXT protocol is supported. BINARY protocol (prepared statements) is not supported.
 
 ### Examples
 
