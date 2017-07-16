@@ -12,6 +12,14 @@ When support for ClickHouse is enabled, ProxySQL will:
 
 This behavior is currently hardcoded. In future it will be possible to change the listening port, the clickhouse server(s), and credentials.
 
+### Supported Datatypes
+
+Datatype currently supported:
+* Int8 , UInt8 , Int16 , UInt16 , Int32 , UInt32 , Int64 and UInt64
+* String and FixedString
+* Date
+* DateTime
+
 
 ## Configure ProxySQL
 
