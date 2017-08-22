@@ -4,7 +4,7 @@
 This mini HOWTO described how to configure some of the component of ProxySQL step by step.
 _This is not a complete guide_.
 
-We assume you are already aware of ProxySQL architecture, and this HOWTO assumes that ProxySQL is being reconfigured using the stardard SQL admin interface, available by default connecting to <a name="p6032"></a> port 6032 using trivial (changable) credentials:
+We assume you are already aware of ProxySQL architecture, and this HOWTO assumes that ProxySQL is being reconfigured using the standard SQL admin interface, available by default connecting to <a name="p6032"></a> port 6032 using trivial (changable) credentials:
 
 ```
 $ mysql -u admin -padmin -h 127.0.0.1 -P6032
