@@ -21,8 +21,8 @@ Available from https://github.com/sysown/proxysql/releases.
 Just download and use the package manager to install it.  
 Ex:
 ```bash
-wget https://github.com/sysown/proxysql/releases/download/v1.2.3/proxysql_1.2.3-ubuntu16_amd64.deb
-dpkg -i proxysql_1.2.3-ubuntu16_amd64.deb
+wget https://github.com/sysown/proxysql/releases/download/v1.4.1/proxysql_1.4.1-ubuntu16_amd64.deb
+dpkg -i proxysql_1.4.1-ubuntu16_amd64.deb
 ```
 
 ### Service management
@@ -40,8 +40,8 @@ service proxysql stop
 Install the new package and restart.  
 Ex:
 ```bash
-wget https://github.com/sysown/proxysql/releases/download/v1.2.4.0923/proxysql_1.2.4-ubuntu16_amd64.deb
-dpkg -i proxysql_1.2.4-ubuntu16_amd64.deb
+wget https://github.com/sysown/proxysql/releases/download/v1.4.1/proxysql_1.4.1-ubuntu16_amd64.deb
+dpkg -i proxysql_1.4.1-ubuntu16_amd64.deb
 service proxysql restart
 ```
 
