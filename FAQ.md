@@ -1,4 +1,4 @@
-#### Feature X doesn't work. Please advice
+## Feature X doesn't work. Please advice
 
 Please read [How To ask Questions The Smart Way](http://catb.org/~esr/faqs/smart-questions.html), then [ask on forum](https://groups.google.com/forum/#!forum/proxysql) or [report a bug](https://github.com/sysown/proxysql/issues/new)
 
