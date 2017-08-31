@@ -1,3 +1,9 @@
+#### Feature X doesn't work. Please advice
+
+Please read [How To ask Questions The Smart Way](http://catb.org/~esr/faqs/smart-questions.html), then [ask on forum](https://groups.google.com/forum/#!forum/proxysql) or [report a bug](https://github.com/sysown/proxysql/issues/new)
+
+**Disclaimer**: Thyrsus Enterprises is _not a help desk_ .
+
 ### How do I configure ProxySQL to connect to MySQL?
 ```Port 6032``` is the default port used by the "Admin interface".    
 Through this interface you can configure ProxySQL and get metrics from it by using a normal MySQL client.   
