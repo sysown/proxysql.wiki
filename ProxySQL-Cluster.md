@@ -3,7 +3,7 @@ Those features are EXPERIMENTAL and subject to changes, especially because not a
 
 ## Preface
 
-ProxySQL is a decentralized proxy, and it is normally adviced to deploy it close to the application.
+ProxySQL is a decentralized proxy, and it is normally advised to deploy it close to the application.
 This approach seems to scale pretty well to hundred(s) of nodes, as it was designed to be easily reconfigurable at runtime.  
 This allows to coordinate and reconfigure a farm of ProxySQL instances using a configuration management software like Ansible/Chef/Puppet/Salt (in alphabetical order), or a service discovery software like Etcd/Consul/ZooKeeper.  
 This allows ProxySQL to be highly customizable, and be adopted in any setup using any of these technologies, or even re-configurable by home-made tools.  
