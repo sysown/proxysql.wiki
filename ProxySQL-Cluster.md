@@ -310,7 +310,8 @@ DELETE FROM mysql_replication_hostgroup;
 
 # TODO
 
-Add support for MySQL Group Replication
+* add support for MySQL Group Replication
+* add support for Scheduler
 
 # Roadmap
 
