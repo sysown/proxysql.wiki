@@ -53,10 +53,10 @@ Variables that define checks interval/frequency:
   default: 10. Min: 0 , Max: 10000
 
 After a remote sync, it is normally a good idea to immediately save to disk the new change. In this way, after a restart the configuration will be already in sync. Variables related to sync to disk:
-* `cluster_mysql_query_rules_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new mysql query rules are also saved to disk;
-* `cluster_mysql_servers_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new mysql servers are also saved to disk;
-* `cluster_mysql_users_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new mysql users are also saved to disk;
-* `cluster_proxysql_servers_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new proxysql servers are also saved to disk;
+* `admin-cluster_mysql_query_rules_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new mysql query rules are also saved to disk;
+* `admin-cluster_mysql_servers_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new mysql servers are also saved to disk;
+* `admin-cluster_mysql_users_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new mysql users are also saved to disk;
+* `admin-cluster_proxysql_servers_save_to_disk`: boolean variable. When `true` (default) after a remote sync and load to runtime, the new proxysql servers are also saved to disk;
 
 
 It is possible that multiple ProxSQL instances are being reconfigured at the same time, for different reasons.  
@@ -64,13 +64,13 @@ For example it is possible that each ProxySQL instance is monitoring a MySQL rep
 Similarly, it is possible that a temporary network issue or a slow MySQL instance is detected by all proxies that will automatically shun the node. All proxies will take the same action without the need to synchronize with each other.  
 Or, as a final example, if a slave is lagging and automatically shunned because of replication lag, all proxies will take the same action independently from each other.  
 For this reason, ProxySQL Cluster can be configured to not synchronize immediately with a remote node, but to wait a certain number of checks before triggering a remote synchronization. If after such threshold the local and the remote configuration is still different, a synchronization is triggered:
-* `cluster_mysql_query_rules_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `mysql_query_rules`  
+* `admin-cluster_mysql_query_rules_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `mysql_query_rules`  
   default: 3. Min: 0 (never sync). Max: 1000
-* `cluster_mysql_servers_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `mysql_servers`  
+* `admin-cluster_mysql_servers_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `mysql_servers`  
   default: 3. Min: 0 (never sync). Max: 1000
-* `cluster_mysql_users_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `mysql_users`  
+* `admin-cluster_mysql_users_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `mysql_users`  
   default: 3. Min: 0 (never sync). Max: 1000
-* `cluster_proxysql_servers_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `proxysql_servers`  
+* `admin-cluster_proxysql_servers_diffs_before_sync`: defines how many mismatching checks triggers the synchronization of `proxysql_servers`  
   default: 3. Min: 0 (never sync). Max: 1000
 
 
