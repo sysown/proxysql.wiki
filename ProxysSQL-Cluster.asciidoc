@@ -1,1 +1,1 @@
-#REDIRECT [[ProxySQL Cluster]]
+This page was moved to [[ProxySQL Cluster]]
