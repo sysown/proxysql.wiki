@@ -39,9 +39,9 @@ To support Cluster Monitoring, several new tables, commands and variables were i
 Several new variables were added related to the Cluster solution. They are all Admin's variables, that means that to load them the command `LOAD ADMIN VARIABLES TO RUNTIME` is needed. 
 
 Variables that define what to sync:
-* `admin-checksum_mysql_query_rules`: boolean variable. When `true` (default) ProxySQL generates a new configuration checksum every time `LOAD MYSQL QUERY RULES TO RUNTIME` is executed. The new configuration isn't automatically propagated if variable is set to `false`;
-* `admin-checksum_mysql_servers`: boolean variable. When `true` (default) ProxySQL generates a new configuration checksum every time `LOAD MYSQL SERVERS TO RUNTIME` is executed. The new configuration isn't automatically propagated if variable is set to `false`;
-* `admin-checksum_mysql_users`: boolean variable. When `true` (default) ProxySQL generates a new configuration checksum every time `LOAD MYSQL USERS TO RUNTIME` is executed. The new configuration isn't automatically propagated if variable is set to `false`. If you have millions of users, disable this feature and do not rely on it, as it may be very slow;
+* `admin-checksum_mysql_query_rules`: boolean variable. When `true` (default) ProxySQL generates a new configuration checksum every time `LOAD MYSQL QUERY RULES TO RUNTIME` is executed. If set to `false`, the new configuration isn't automatically propagated, neither is synced from a remote node;
+* `admin-checksum_mysql_servers`: boolean variable. When `true` (default) ProxySQL generates a new configuration checksum every time `LOAD MYSQL SERVERS TO RUNTIME` is executed. If set to `false`, the new configuration isn't automatically propagated, neither is synced from a remote node;
+* `admin-checksum_mysql_users`: boolean variable. When `true` (default) ProxySQL generates a new configuration checksum every time `LOAD MYSQL USERS TO RUNTIME` is executed. If set to `false`, the new configuration isn't automatically propagated, neither is synced from a remote node. If you have millions of users, disable this feature and do not rely on it, as it may be very slow;
 
 Variables that define credentials:
 * `admin-cluster_username` and `admin-cluster_password`: to monitor other proxysql instances this credential is used. Note that the pair username/password should also be present in `admin-admin_credentials`, or connection will fail. If `admin-cluster_username` is not defined, Clustering doesn't perform any check;
