@@ -345,7 +345,7 @@ Currently a pull mechanism is used, therefore the node that detects it needs to 
 #### How are you going to implement election ? Raft consensus protocol ? 
 
 Implementation of election is in the roadmap, but probably not Raft consensus protocol.  
-ProxySQL uses tables to store configuration, it uses the MySQL protocol to perform requests to its peers querying their health and their configuration, it uses the MySQL protocol to implement heatbeat and much more: for these reasons, in the case of ProxySQL, the MySQL protocol itself might be a more versatile solution compared to Raft protocol.
+ProxySQL uses tables to store configuration, it uses the MySQL protocol to perform requests to its peers querying their health and their configuration, it uses the MySQL protocol to implement heartbeat and much more: for these reasons, in the case of ProxySQL, the MySQL protocol itself might be a more versatile solution compared to Raft protocol.
 
 #### What will happen if for some reason one of the nodes will be unable to grab the new configuration in an event of re-configuration?
 
