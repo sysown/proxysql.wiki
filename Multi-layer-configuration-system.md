@@ -1,13 +1,14 @@
 Configuration system
 ====================
 
-ProxySQL has a complex but easy-to-use configuration system suited to serve the following needs:
-* allow easy automated updates to the configuration (this is because some ProxySQL users use it in larger setups with automated provisioning). There is a MySQL-compatible admin interface for this purpose.
-* allow as many configuration items as possible to be modified at runtime, without restarting the daemon
-* allow easy rollbacks of wrong configurations
+ProxySQL has a complex yet easy-to-use configuration system suited to serve the following needs:
+* allowing easy dynamic updates to the configuration (this is to allow ProxySQL users to use it in larger infrastructures where zero-downtime provisioning is required). A MySQL-compatible admin interface is available for this very purpose.
+* allowing as many configuration items as possible to be modified dynamically, without requiring a restartof the ProxySQL process
+* allowing effortless rollback of invalid configuration
 
-This is achieved using a multi-layer configuration system where settings are moved from one layer to another.
-The 3 layers of the configuration system are described in the picture below:
+This is achieved through a multi-level configuration system where settings are moved from runtime to memory, and persisted to disk as desired.
+
+The 3 levels of configuration are described in the picture below:
 
 ```
 +-------------------------+
@@ -30,13 +31,24 @@ The 3 layers of the configuration system are described in the picture below:
 
 ```
 
-__RUNTIME__ represents the in-memory data structures of ProxySQL used by the threads that are handling the requests. These contains the values of the global variables used, the list of backend servers grouped into hostgroups or the list of MySQL users that can connect to the proxy. Note that operators can never modify the contents of the __RUNTIME__ configuration section directly. They always have to go through the bottom layers.
+__RUNTIME__ represents the in-memory data structures of ProxySQL used by threads handling requests. 
 
-__MEMORY__ (sometime also referred as *main*) represents an in-memory database which is exposed to the outside via a MySQL-compatible interface. Users can connect with a MySQL client to this interface and query different tables and databases. The configuration tables available through this interface are:
-* mysql_servers -- the list of backend servers
-* mysql_users -- the list of users and their credentials which can connect to ProxySQL. Note that ProxySQL will use these same credentials to connect to the backend servers as well!
-* mysql_query_rules -- the list of rules for routing traffic to the different backend servers. These rules can also cause a rewrite of the query, or caching of the result.
-* global_variables -- the list of global variables used throughout the proxy that can be tweaked at runtime. Examples of global variables:
+The runtime variables contain: 
+- the actual values defined in the global variables
+- the list of backend servers grouped into hostgroups
+- the list of MySQL users that can connect to the proxy
+
+Note: Operators can never modify the contents of the __RUNTIME__ configuration section directly. They always have to go through the bottom layers.
+
+__MEMORY__ (sometime also referred as *main*) represent an in-memory database which is exposed via a MySQL-compatible interface. Users can connect with a MySQL client to this interface and query the various ProxySQL configuration tables / databases. 
+
+The configuration tables available through this interface are:
+* mysql_servers -- the list of backend servers which ProxySQL connects to
+* mysql_users -- the list of users and their credentials which connect to ProxySQL. Please note that ProxySQL will use the same credentials to connect to the backend servers as well!
+* mysql_query_rules -- the list of query rules which are evaluated when routing traffic to the various backend servers. These rules can also rewrite queries or even cache the result of an executed query.
+* global_variables -- the list of global variables which the proxy is configured to use, and which can be tweaked during runtime. 
+
+Examples of global variables:
 ```
 mysql> select * from global_variables limit 3;
 +----------------------------------+----------------+
@@ -47,6 +59,7 @@ mysql> select * from global_variables limit 3;
 | mysql-connect_timeout_server_max | 10000          |
 +----------------------------------+----------------+
 ```
+
 * mysql_collations -- the list of MySQL collations available for the proxy to work with. These are extracted directly from the client library.
 * [only available in debug builds] debug_levels -- the list of types of debug statements that ProxySQL emits together with their verbosity levels. This allows us to easily configure at runtime what kind of statements we have in the log in order to debug different problems. This is available only in debug builds because it can affect performance.
 
@@ -68,20 +81,18 @@ It is important to note that **if a database file is found, the config file is n
 
 # Initial startup (or --initial flag)
 
-At the initial start-up, the memory and runtime configurations get populated from the config file and not from the database file.
-It is possible to force an initial startup by running proxysql with the --initial flag, which resets the Sqlite database file by renaming the old one.
-
-After this is done, the configuration is also persisted to the disk database, which will be used for the next restarts.
+At the initial start-up, the memory and runtime configurations are populated from the config file. Thereafter the configuration is persisted in ProxySQL's embedded SQLite database. It is possible to force the initial configuration to re-occur by running proxysql with the --initial flag, which will reset the SQLite database file to its original state (i.e. the state defined in the config file) and rename the existing SQLite database file in case a rollback is required (check the defined data directory for the older file if required).
 
 # Reload startup (or --reload flag)
 
-If proxysql is executed with the --reload flag, it attempts to merge the configuration in the config file with the content of the database file. After that, it performs a regular startup.
-There is no guarantee that ProxySQL will successfully manage to merge the two configuration source if they conflict, and user should validate that the merge was as expected.
+If proxysql is executed with the --reload flag, it attempts to merge the configuration in the config file with the content of the database file. Thereafter, it will perform its regular startup procedures.
+
+There is no guarantee that ProxySQL will successfully manage to merge the two configuration source if they conflict, and users should always validate that the merge was executed as expected.
 
 
 # Modifying config at runtime
 
-Modifying the config at runtime is done through the MySQL admin port of ProxySQL. After connecting to it, we are presented with a MySQL-compatible interface for querying several ProxySQL-related tables:
+Modifying the config at runtime is done through the MySQL admin port of ProxySQL (6032 by default). After connecting to it, you'll see a MySQL-compatible interface for querying the various ProxySQL-related tables:
 ```mysql
 mysql> show tables;
 +-------------------+
@@ -99,26 +110,26 @@ mysql> show tables;
 
 Each such table has a well defined role in the admin interface:
 - `mysql_servers` contains the list of backend servers for ProxySQL to connect to
-- `mysql_users` contains the list of users with which to authenticate to ProxySQL and the backend servers
-- `mysql_query_rules` contains the rules for caching, routing or rewriting the SQL queries that pass through the proxy
-- `global_variables` contains both the MySQL variables and the admin variables in a single table
-- `debug_levels` is only used in the debug build of ProxySQL
+- `mysql_users` contains the list of users which ProxySQL will use to authenticate to the backend servers
+- `mysql_query_rules` contains the rules for caching, routing or rewriting the SQL queries that are sent to ProxySQL
+- `global_variables` contains the MySQL variables and admin variables which were defined during the server's initial configuration
+- `debug_levels` is only useful for debugging a manual build of ProxySQL
 
-These tables represent the middle layer (in-memory database) from the diagram above and can be manipulated using standard SQL queries. In order to move the configuration from this layer upwards or downwards, see the next section.
+These tables represent the in-memory database described in the diagram above and can be configured using standard SQL queries. In order to move the configuration from this layer upwards (i.e. in order to be used during runtime) or downwards (in order to be persisted to disk), please review the next section.
 
 For more details about these tables and their fields, see their dedicated description in the documentation.
 
 # Moving config between layers
 
-In order to move configuration between the three layers, there are a set of different admin commands available through the admin interface. Once you understand what each of the three layers means, the semantics should be clear. Together with the explanation of each command, there is a number written next to it. The number corresponds to the arrow in the diagram from above.
+In order to persist configuration to disk or load configuration to runtime there is a set of different admin commands available which can be executed via the admin interface. Once you understand how each of the three layers are used, the semantics should be clear. Together with the explanation of each command, there is a numbered option written next to each. The number corresponds to the arrow listed in the diagram above.
 
-For handling MySQL users:
+For reconfiguring MySQL users, execute either one of the following commands:
 * [1] LOAD MYSQL USERS FROM MEMORY / LOAD MYSQL USERS TO RUNTIME
-  * loads MySQL users from the in-memory database to the runtime data structures
+  * loads MySQL users from the in-memory database to the runtime data structures or vice versa
 * [2] SAVE MYSQL USERS TO MEMORY / SAVE MYSQL USERS FROM RUNTIME
-  * persists the MySQL users from the runtime data structures to the in-memory database
+  * persists the MySQL users from runtime to the in-memory database
 * [3] LOAD MYSQL USERS TO MEMORY / LOAD MYSQL USERS FROM DISK
-  * loads MySQL users from the on-disk database to the in-memory database
+  * loads the persisted MySQL users from the on-disk database to the in-memory database
 * [4] SAVE MYSQL USERS FROM MEMORY / SAVE MYSQL USERS TO DISK
   * persists the MySQL users from the in-memory database to the on-disk database
 * [5] LOAD MYSQL USERS FROM CONFIG
@@ -126,9 +137,9 @@ For handling MySQL users:
 
 For handling MySQL servers:
 * [1] LOAD MYSQL SERVERS FROM MEMORY / LOAD MYSQL SERVERS TO RUNTIME
-  * loads MySQL servers from the in-memory database to the runtime data structures
+  * loads MySQL servers from the in-memory database to runtime
 * [2] SAVE MYSQL SERVERS TO MEMORY / SAVE MYSQL SERVERS FROM RUNTIME
-  * persists the MySQL servers from the runtime data structures to the in-memory database
+  * persists the MySQL servers from runtime to the in-memory database
 * [3] LOAD MYSQL SERVERS TO MEMORY / LOAD MYSQL SERVERS FROM DISK
   * loads MySQL servers from the on-disk database to the in-memory database
 * [4] SAVE MYSQL SERVERS FROM MEMORY / SAVE MYSQL SERVERS TO DISK
@@ -138,7 +149,7 @@ For handling MySQL servers:
 
 For handling MySQL query rules:
 * [1] LOAD MYSQL QUERY RULES FROM MEMORY / LOAD MYSQL QUERY RULES TO RUNTIME
-  * loads MySQL query rules from the in-memory database to the runtime data structures
+  * loads the MySQL query rules from the in-memory database to the runtime data structures
 * [2] SAVE MYSQL QUERY RULES TO MEMORY / SAVE MYSQL QUERY RULES FROM RUNTIME
   * persists the MySQL query rules from the runtime data structures to the in-memory database
 * [3] LOAD MYSQL QUERY RULES TO MEMORY / LOAD MYSQL QUERY RULES FROM DISK
@@ -146,11 +157,11 @@ For handling MySQL query rules:
 * [4] SAVE MYSQL QUERY RULES FROM MEMORY / SAVE MYSQL QUERY RULES TO DISK
   * persists the MySQL query rules from the in-memory database to the on-disk database
 * [5] LOAD MYSQL QUERY RULES FROM CONFIG
-  * loads from the configuration file the query rules into the in-memory database
+  * loads from the configuration file query rules into the in-memory database
 
 For handling MySQL variables:
 * [1] LOAD MYSQL VARIABLES FROM MEMORY / LOAD MYSQL VARIABLES TO RUNTIME
-  * loads MySQL variables from the in-memory database to the runtime data structures
+  * loads the MySQL variables from the in-memory database to the runtime data structures
 * [2] SAVE MYSQL VARIABLES FROM MEMORY / SAVE MYSQL VARIABLES TO DISK
   * persists the MySQL variables from the in-memory database to the on-disk database
 * [3] LOAD MYSQL VARIABLES TO MEMORY / LOAD MYSQL VARIABLES FROM DISK
@@ -158,13 +169,13 @@ For handling MySQL variables:
 * [4] SAVE MYSQL VARIABLES TO MEMORY / SAVE MYSQL VARIABLES FROM RUNTIME
   * persists the MySQL variables from the runtime data structures to the in-memory database
 * [5] LOAD MYSQL VARIABLES FROM CONFIG
-  * loads from the configuration file the variables into the in-memory database
+  * loads the configuration file variables into the in-memory database
 
 For handling admin variables:
 * [1] LOAD ADMIN VARIABLES FROM MEMORY / LOAD ADMIN VARIABLES TO RUNTIME
-  * loads admin variables from the in-memory database to the runtime data structures
+  * loads admin variables from the in-memory database to runtime
 * [2] SAVE ADMIN VARIABLES TO MEMORY / SAVE ADMIN VARIABLES FROM RUNTIME
-  * persists the admin variables from the runtime data structures to the in-memory database
+  * persists the admin variables from runtime to the in-memory database
 * [3] LOAD ADMIN VARIABLES TO MEMORY / LOAD ADMIN VARIABLES FROM DISK
   * loads admin variables from the on-disk database to the in-memory database
 * [4] SAVE ADMIN VARIABLES FROM MEMORY / SAVE ADMIN VARIABLES TO DISK
@@ -180,7 +191,7 @@ For example, these two commands are equivalent:
 
 # Summary
 
-Having now understood how this system works, here are some sample commands from above that you may find yourself needing the most.  These are how you make config changes active (RUNTIME) and saved permanently (DISK).  Remember that no changes are active until copied to RUNTIME.
+Having now understood how this system works, here are some sample commands from above that you may find yourself needing the most.  These are specifically related to how you make config changes active (RUNTIME) and how they are saved to disk permanently (DISK).  Remember that no changes will be activated until they are loaded to RUNTIME.
 
 ```
 LOAD MYSQL USERS TO RUNTIME;
@@ -198,5 +209,7 @@ SAVE ADMIN VARIABLES TO DISK;
 
 # Troubleshooting
 
-Note that final validation is done only when values are loaded to runtime.  You may set a value that raises no warning or error when set in memory, or even saved to disk, but the change is ignored and reverted when loaded to runtime.  Check the error log if this happens.  For example, 
+Note that final validation is only done when values are loaded to runtime. You cam set a value that won't rais any kind of warning or error when saved to memory, or even saved to disk. Change are however reverted to their previously saved state when a load to runtime is executed.  In this occurs you should check the defined error log. 
+
+For example, 
 ```[WARNING] Impossible to set variable monitor_read_only_interval with value "0". Resetting to current "1500".```
