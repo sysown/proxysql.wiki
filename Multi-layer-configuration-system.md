@@ -8,7 +8,7 @@ ProxySQL has a complex yet easy-to-use configuration system suited to serve the 
 
 This is achieved through a multi-level configuration system where settings are moved from runtime to memory, and persisted to disk as desired.
 
-The 3 levels of configuration are described in the picture below:
+The 3 levels of configuration consist of the following layers:
 
 ```
 +-------------------------+
