@@ -197,7 +197,7 @@ Admin> SELECT hostgroup_id,hostname,max_replication_lag FROM mysql_servers;
 3 rows in set (0.00 sec)
 ```
 
-With this configuration, server 172.16.0.3 will only be shunned in case replication delay exceeds 30 seconds behind master. In case max_replication_lag is set to zero (i.e. SET max_replication_lag=0), the Monitor module will not check replication lag at all.
+With this configuration, server 172.16.0.3 will only be shunned in case replication delay exceeds 30 seconds behind master. In case max_replication_lag is set to zero (SET max_replication_lag=0), the Monitor module will not check replication lag at all i.e. with max_replication_lag set to 0 a host won't be shunned if the replication lag exceeds the threshold, see [mysql-monitor_slave_lag_when_null](https://github.com/sysown/proxysql/wiki/Global-variables#mysql-monitor_slave_lag_when_null) for more info.
 
 
 ## configure a server in two different hostgroups
