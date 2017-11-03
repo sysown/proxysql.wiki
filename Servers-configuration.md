@@ -197,6 +197,9 @@ Admin> SELECT hostgroup_id,hostname,max_replication_lag FROM mysql_servers;
 3 rows in set (0.00 sec)
 ```
 
+With this configuration, server 172.16.0.3 will only be shunned in case replication delay exceeds 30 seconds behind master. In case max_replication_lag is set to zero (i.e. SET max_replication_lag=0), the Monitor module will not check replication lag at all.
+
+
 ## configure a server in two different hostgroups
 The primary key on `mysql_servers` table is defined as `PRIMARY KEY (hostgroup_id, hostname, port)`. That means that the same server can be present in two different hostgroups, and there are multiple reasons why you want to configure that.  
 For example, in a replication topology with one master and 2 slaves, you would like to send reads to the master if for any reason the slaves disappear (because they die, or because they lag too much).  
