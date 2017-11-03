@@ -1,18 +1,18 @@
 Welcome to the ProxySQL wiki!
 
 ### Table of context
-[Installation](#installation)  
-[Service Management](#service-management)  
-[Multi-layer configuration system](Multi-layer-configuration-system)  
-[Tables in Admin interface](./Tables-in-Admin-interface)  
-[Scheduler](Scheduler)  
-[Tables in main database (config)](Tables-in-main-database-(config))  
+[1. Installation](#installation)  
+[2. Service Management](#service-management)  
+[3. Multi-layer configuration system](Multi-layer-configuration-system)  
+[4. Servers configuration](Servers-configuration)  
+[5. Tables in Admin interface](./Tables-in-Admin-interface)  
+[6. Tables in main database (config)](Tables-in-main-database-(config))  
 &nbsp;&nbsp;[Runtime tables](Tables-in-main-database-(config)#runtime-tables)  
-[Tables in disk database (disk)](Tables-in-disk-database-(disk))  
-[Users configuration](Users-configuration)  
-[Passwords management](Passwords-management)  
-[Servers configuration](Servers-configuration)  
-[SSL configuration](SSL-configuration)  
+[7. Tables in disk database (disk)](Tables-in-disk-database-(disk))  
+[8. Users configuration](Users-configuration)  
+[9. Passwords management](Passwords-management)  
+[10. Scheduler](Scheduler)  
+[11. SSL configuration](SSL-configuration)  
 
 [FAQ](faq)
 
