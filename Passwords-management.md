@@ -10,7 +10,7 @@ The 3 layers configuration architecture applies also for users information.
 ProxySQL stores users information in table `mysql_users`:
 * an object `MySQL_Authentication()` is responsible to store these information at runtime;
 * `main`.`mysql_users` is the in-memory database;
-* `runtime`.`mysql_users` is the on-disk database.
+* `disk`.`mysql_users` is the on-disk database.
 
 In `mysql_users` tables, both in-memory and on-disk, the credentials are stored in columns `username` and `password`.
 
