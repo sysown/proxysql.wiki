@@ -60,6 +60,6 @@ The fields have the following semantics:
 * `mirror_flagOUT` and `mirror_hostgroup` - setting related to [mirroring](./mirroring.md) .
 * `error_msg` - query will be blocked, and the specified `error_msg` will be returned to the client
 * `sticky_conn` - not implemented yet
-* `multiplex` - If 0, multiplex will be disabled. If 1, multiplex could be re-enabled if there are is not any other conditions preventing this (like user variables or transactions). Default is `NULL`, thus not modifying multiplexing policies
+* `multiplex` - If 0, multiplex will be disabled. If 1, multiplex could be re-enabled if there are is not any other conditions preventing this (like user variables or transactions). If 2, multiplexing is not disabled for just the current query. See [wiki](../Multiplexing#ad-hoc-enabledisable-of-multiplexing) Default is `NULL`, thus not modifying multiplexing policies
 * `log` - query will be logged
 * `comment` - free form text field, usable for a descriptive comment of the query rule
