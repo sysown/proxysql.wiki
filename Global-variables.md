@@ -178,11 +178,12 @@ Default value: 104857600 (100MB)
 ### `mysql-free_connections_pct`
 
 ProxySQL uses a connection pool to connect to backend servers.  
-Connections to backend are never pre-allocated before.  
-This variable controls the percentage of open idle connections from the total maximal number of connections for a specific server in a hostgroup.  
-When a MySQL session frees a connection this is sent to the Hostgroup Manager. If the Hostgroup Manager determines that the connection is safe to share and the connection pool isn't full, it will place it in the connection pool.
+Connections to backend are never pre-allocated if there is no need, so at start up there will 0 connections to the backend.  
+When application starts sending traffic to proxysql, this identifies to which backend if needs to send traffic. If there is a connection in the connection pool for that backend, that connection is used, otherwise a new connection is created.
+When the connection completes serving the client's request, it is sent back to the the Hostgroup Manager. If the Hostgroup Manager determines that the connection is safe to share and the connection pool isn't full, it will place it in the connection pool. Although, not all the unused connections are kept in the connection pool.  
+This variable controls the percentage of open idle connections from the total maximum number of connections for a specific server in a hostgroup.  
 For each hostgroup/backend pair, the Hostgroup Manager will keep in the connection pool up to `mysql-free_connections_pct * mysql_servers.max_connections / 100` connections . Connections are kept open with periodic pings.  
-A connection is idle if it hasn't used since the last round of pings. The time interval between two such rounds of pings for idle connections is controlled by the variable `mysql-processing_idles`.
+A connection is idle if it hasn't used since the last round of pings. The time interval between two such rounds of pings for idle connections is controlled by the variable `mysql-ping_interval_server_msec`.
 
 Default value: `10` (percent)
 
