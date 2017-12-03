@@ -107,13 +107,14 @@ Default value: `5` (reconnect times)
 
 The timeout for a single attempt at connecting to a backend server from the proxy. If this fails, according to the other parameters, the attempt will be retried until too many errors per second are generated (and the server is automatically shunned) or until the final cut-off is reached and an error is returned to the client (see `mysql-connect_timeout_server_max`).
 
-Default value: `1000` (miliseconds, the equivalent of 1 second)
+Default value: `1000` (milliseconds, the equivalent of 1 second)
 
 ### `mysql-connect_timeout_server_max`
 
 The timeout for connecting to a backend server from the proxy. When this timeout is reached, an error is returned to the client with code #28000 and the message "Max connect timeout reached while reaching hostgroup...".
+See also [mysql-shun_recovery_time_sec](#mysql-shun_recovery_time_sec)
 
-Default value: `10000` (miliseconds, the equivalent of 10 seconds)
+Default value: `10000` (milliseconds, the equivalent of 10 seconds)
 
 ### `mysql-connection_max_age_ms`
 
@@ -458,9 +459,14 @@ The number of connection errors tolerated to the same server within an interval 
 
 Default value: `5`
 
-### `mysql-shun_recovery_time`
+### `mysql-shun_recovery_time_sec`
 
-A backend server that has been automatically shunned will be recovered after at least this amount of time. Note that there is no actual hard guarantee of the exact timing, but in practice it shouldn't exceed this value by more than a couple of seconds.
+A backend server that has been automatically shunned will be recovered after at least this amount of time.  
+Note that if ProxySQL isn't handling client traffic, there is no actual hard guarantee of the exact timing, but in practice it shouldn't exceed this value by more than a couple of seconds.  
+
+Self tuning:
+* `mysql-shun_recovery_time_sec` should always be less than `mysql-connect_timeout_server_max/1000` , in order to prevent that a server is taken out for so long that an error is returned to the client. If `mysql-shun_recovery_time_sec` > `mysql-connect_timeout_server_max/1000` , the smaller of the two is used. (see #530)  
+* if only one server is present in a hostgroup and `mysql-shun_recovery_time_sec > 1` , the server is automatically brought back online after 1 second
 
 Default value: `10` (seconds)
 
