@@ -79,7 +79,7 @@ In this example we will create a new user that:
 * uses `dbtest1` as default schema
 * by default will be connected to a host in hostgroup 10
 ```mysql
-Admin> INSERT INTO mysql_users(username,password,default_hostgroup,default_schema) VALUES ('user2','password2',10,'sbtest1');
+Admin> INSERT INTO mysql_users(username,password,default_hostgroup,default_schema) VALUES ('user2','password2',10,'dbtest1');
 Query OK, 1 row affected (0.00 sec)
 ```
 
