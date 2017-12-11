@@ -1,6 +1,3 @@
-Design Goals
-============
-
 ProxySQL has been built with a few key design choices in mind.
 
 # Maximal uptime
