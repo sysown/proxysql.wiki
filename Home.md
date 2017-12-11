@@ -1,6 +1,6 @@
 Welcome to the ProxySQL wiki!
 
-### Table of context
+### Table of contents
 [1. Installation](#installation)  
 [2. Service Management](#service-management)  
 [3. Multi-layer configuration system](Multi-layer-configuration-system)  
@@ -36,7 +36,7 @@ service proxysql start
 service proxysql stop
 ```
 
-### Upgrade
+### Upgrades
 Install the new package and restart.  
 Ex:
 ```bash
@@ -63,7 +63,7 @@ ProxySQL version 1.2.3_DEBUG, codename Truls
 ```
 
 
-## Admin Interface
+### Admin Interface
 #### login as `admin`
 Use a mysql client and connect using standard credentials and endpoint. Ex:
 ```bash
