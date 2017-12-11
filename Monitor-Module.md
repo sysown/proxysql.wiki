@@ -1,5 +1,5 @@
-The Monitor Module
-==================
+Monitor Module
+==============
 
 This section focus on Monitor v1.2.1, as it introduces multiple improvements compared to v1.2.0
 
