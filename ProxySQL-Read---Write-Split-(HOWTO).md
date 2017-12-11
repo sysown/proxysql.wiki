@@ -15,7 +15,8 @@ Here is an example on how to implement query routing based on incoming port, run
     SET mysql-interfaces='0.0.0.0:6401;0.0.0.0:6402';
     ## save it on disk and restart proxysql
     SAVE MYSQL VARIABLES TO DISK;
-    PROXYSQL RESTART;```
+    PROXYSQL RESTART;
+    ```
 
 *   add routing based on incoming port:
 
@@ -23,7 +24,8 @@ Here is an example on how to implement query routing based on incoming port, run
     INSERT INTO mysql_query_rules (rule_id,active,proxy_port,destination_hostgroup,apply)
     VALUES (1,1,6401,10,1), (2,1,6402,20,1);
     LOAD MYSQL QUERY RULES TO RUNTIME;
-    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent```
+    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
+    ```
 
 Done! Now all the queries coming to port 6401 will be sent to the MySQL server in hostgroup 10, while all the queries coming to port 6402 will be sent to one of the MySQL servers in hostgroup 20.
 
