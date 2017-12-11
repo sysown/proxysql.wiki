@@ -82,9 +82,15 @@ Main init phase0 completed in 0.000146 secs.
 ProxySQL version v1.4.3-1.1_DEBUG, codename Truls
 ```
 
+### Configuring ProxySQL via the `admin interface`
 
-### Connecting to the Admin Interface
-#### Logging in using the `admin` user
+First of all, bear in mind that the best way to configure ProxySQL is through its admin interface. This lends itself to online configuration (without having to restart the proxy) via SQL queries to its admin database. It's an effective way to configure it both manually and in an automated fashion.
+
+As a secondary way to configure it, we have the configuration file. 
+
+#### Configuring ProxySQL through the admin interface
+
+###### Logging into the admin interface using the `admin` user
 Use a mysql client and connect using the standard `admin` credentials and port (6032):
 ```bash
 $ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
@@ -104,7 +110,7 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 Admin>
 ```
 
-#### Listing the Admin schemas
+Once connected to the admin interface, you will have a list of databases and tables at your disposal that can be queried using the SQL language:
 ```mysql
 Admin> SHOW DATABASES;
 +-----+---------+-------------------------------+
@@ -117,3 +123,64 @@ Admin> SHOW DATABASES;
 +-----+---------+-------------------------------+
 4 rows in set (0.00 sec)
 ```
+This will allow you to control the list of the backend servers, how traffic is routed to them, and other important settings (such as caching, access control, etc). Once you've made modifications to the in-memory data structure, you must load the new configuration to the runtime, or persist the new settings to disk (so that they are still there after a restart of the proxy).
+
+##### Configuring ProxySQL through the config file
+
+Even though the config file should only be regarded as a secondary way to configure the proxy, we must not discard its value as a valid way to bootstrap a fresh ProxySQL install.
+
+Let's quickly go over the main sections of the configuration file (this overview serves as a very high level overview of ProxySQL configuration).
+
+Top-level sections:
+* `admin_variables`: contains global variables that control the functionality of the admin interface.
+* `mysql_variables`: contains global variables that control the functionality for handling the incoming MySQL traffic.
+* `mysql_servers`: contains rows for the `mysql_servers` table from the admin interface. Basically, these define the backend servers towards which the incoming MySQL traffic is routed. Rows are encoded as per the `.cfg` file format, here is an example:
+	
+	```bash
+	mysql_servers =
+	(
+		{
+			address="127.0.0.1"
+			port=3306
+			hostgroup=0
+			max_connections=200
+		}
+	)
+	```
+* `mysql_users`: contains rows for the `mysql_users` table from the admin interface. Basically, these define the users which can connect to the proxy, and the users with which the proxy can connect to the backend servers. Rows are encoded as per the `.cfg` file format, here is an example:
+	
+	```bash
+	mysql_users:
+	(
+		{
+			username = "root"
+			password = "root"
+			default_hostgroup = 0
+			max_connections=1000
+			default_schema="information_schema"
+			active = 1
+		}
+	)
+	```
+* `mysql_query_rules`: contains rows for the `mysql_query_rules` table from the admin interface. Basically, these define the rules used to classify and route the incoming MySQL traffic, according to various criteria (patterns matched, user used to run the query, etc.). Rows are encoded as per the `.cfg` file format, here is an example:
+	
+	```bash
+	mysql_query_rules:
+	(
+		{
+			rule_id=1
+			active=1
+			match_pattern="^SELECT .* FOR UPDATE$"
+			destination_hostgroup=0
+			apply=1
+		},
+		{
+			rule_id=2
+			active=1
+			match_pattern="^SELECT"
+			destination_hostgroup=1
+			apply=1
+		}
+	)
+	```
+* top-level configuration item: `datadir`, as a string, to point to the data dir.
