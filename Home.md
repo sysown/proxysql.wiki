@@ -3,7 +3,7 @@ Welcome to the ProxySQL wiki!
 ### Installation
 Available from https://github.com/sysown/proxysql/releases.  
 Just download and use the package manager to install it.  
-Ex:
+E.G.:
 ```bash
 wget https://github.com/sysown/proxysql/releases/download/v1.4.1/proxysql_1.4.1-ubuntu16_amd64.deb
 dpkg -i proxysql_1.4.1-ubuntu16_amd64.deb
@@ -22,7 +22,7 @@ service proxysql stop
 
 ### Upgrades
 Install the new package and restart.  
-Ex:
+E.G.:
 ```bash
 wget https://github.com/sysown/proxysql/releases/download/v1.4.1/proxysql_1.4.1-ubuntu16_amd64.deb
 dpkg -i proxysql_1.4.1-ubuntu16_amd64.deb
