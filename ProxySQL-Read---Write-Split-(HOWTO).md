@@ -11,7 +11,8 @@ Here is an example on how to implement query routing based on incoming port, run
 
 *   Configure ProxySQL to listen on two ports and restart it : `mysql-interfaces` is one of the few variables that cannot be changed at runtime and requires a restart
 
-    ```SET mysql-interfaces='0.0.0.0:6401;0.0.0.0:6402';
+    ```
+    SET mysql-interfaces='0.0.0.0:6401;0.0.0.0:6402';
     ## save it on disk and restart proxysql
     SAVE MYSQL VARIABLES TO DISK;
     PROXYSQL RESTART;```
