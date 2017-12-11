@@ -17,7 +17,7 @@
 - [ProxySQL Threads](ProxySQL-Threads)
   - [Watchdog](Watchdog)
 - [Multiplexing](Multiplexing)
-- [The Monitor Module](The-Monitor-Module)
+- [Monitor Module](Monitor-Module)
 - [Mirroring](Mirroring)
 - [Memory Leak Detection](Memory-leak-detection)
 - [Error Codes](Error-codes)
