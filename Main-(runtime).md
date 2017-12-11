@@ -1,4 +1,4 @@
-## list all tables
+## Listing all tables
 ```mysql
 Admin> SHOW TABLES FROM main;
 +--------------------------------------------+
