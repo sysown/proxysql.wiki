@@ -12,7 +12,7 @@ dpkg -i proxysql_1.4.3-ubuntu16_amd64.deb
 
 Alternatively you can also use the available repositories:
 
-##### Ubuntu / Debian:
+#### Ubuntu / Debian:
 
 Adding repository:
 ```bash
@@ -27,7 +27,7 @@ apt-get update
 apt-get install proxysql OR apt-get install proxysql=version
 ```
 
-##### Red Hat / CentOS:
+#### Red Hat / CentOS:
 
 Adding repository:
 ```bash
