@@ -14,6 +14,7 @@
   - [ProxySQL Cluster](ProxySQL-Cluster)
   - [Clickhouse Support](ClickHouse-Support)
 - [ProxySQL Configuration (HOWTO)](ProxySQL-Configuration)
+- [ProxySQL Read/Write Split (HOWTO)](ProxySQL-Read-Write-Split-(HOWTO)]
 - [ProxySQL Threads](ProxySQL-Threads)
   - [Watchdog](Watchdog)
 - [Multiplexing](Multiplexing)
