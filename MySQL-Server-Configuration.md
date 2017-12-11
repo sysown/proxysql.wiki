@@ -1,5 +1,5 @@
-Configuring Backend Servers in ProxySQL
-=======================================
+Configuring Backend MySQL Servers in ProxySQL
+=============================================
 
 Servers are configured in tables `mysql_servers` and (optionally) `mysql_replication_hostgroups`.
 
