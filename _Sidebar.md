@@ -1,4 +1,5 @@
 - [Getting started](Home)
+- [Design Goals](Design-Goals)
 - [Configuring ProxySQL](Configuring-ProxySQL)
   - [Global Variables](Global-variables)
   - [MySQL Server configuration](MySQL-Server-Configuration)
@@ -21,5 +22,5 @@
 - [Mirroring](Mirroring)
 - [Memory Leak Detection](Memory-leak-detection)
 - [Error Codes](Error-codes)
-- [Design Goals](Design-Goals)
+- [Packaging](Packaging)
 - [FAQ](FAQ)
