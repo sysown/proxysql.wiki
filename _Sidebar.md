@@ -19,4 +19,5 @@
 - [Multiplexing](Multiplexing)
 - [Memory Leak Detection](Memory-leak-detection)
 - [Error Codes](Error-codes)
+- [Design Goals](Design-Goals)
 - [FAQ](FAQ)
