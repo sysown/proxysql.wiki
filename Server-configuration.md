@@ -1,5 +1,3 @@
-# Servers Configuration
-
 Servers are configured in tables `mysql_servers` and (optionally) `mysql_replication_hostgroups`.
 
 **Note**: Before proceeding reading the following section, please make sure you understand the [multi-layer configuration system](Multi-layer-configuration-system) used by ProxySQL.  
