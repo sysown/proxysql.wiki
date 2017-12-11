@@ -153,6 +153,7 @@ Create Table: CREATE TABLE mysql_query_rules (
     comment VARCHAR)
 1 row in set (0.00 sec)
 ```
+
 ### global_variables
 
 Table `global_variables` defines [Global variables](Global-variables).  
