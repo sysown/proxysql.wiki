@@ -49,7 +49,7 @@ ProxySQL version 1.2.3_DEBUG, codename Truls
 
 ### Admin Interface
 #### login as `admin`
-Use a mysql client and connect using standard credentials and endpoint. Ex:
+Use a mysql client and connect using the standard `admin` credentials and port (6032):
 ```bash
 $ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
 ```
