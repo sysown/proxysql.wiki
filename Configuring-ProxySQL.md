@@ -1,5 +1,5 @@
-Configuration system
-====================
+Multi layer configuration system
+================================
 
 ProxySQL has a complex yet easy-to-use configuration system suited to serve the following needs:
 * allowing easy dynamic updates to the configuration (this is to allow ProxySQL users to use it in larger infrastructures where zero-downtime provisioning is required). A MySQL-compatible admin interface is available for this very purpose.
