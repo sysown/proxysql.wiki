@@ -1,21 +1,5 @@
 Welcome to the ProxySQL wiki!
 
-### Table of contents
-[1. Installation](#installation)  
-[2. Service Management](#service-management)  
-[3. Multi-layer configuration system](Multi-layer-configuration-system)  
-[4. Servers configuration](Servers-configuration)  
-[5. Tables in Admin interface](./Tables-in-Admin-interface)  
-[6. Tables in main database (config)](Tables-in-main-database-(config))  
-&nbsp;&nbsp;[Runtime tables](Tables-in-main-database-(config)#runtime-tables)  
-[7. Tables in disk database (disk)](Tables-in-disk-database-(disk))  
-[8. Users configuration](Users-configuration)  
-[9. Passwords management](Passwords-management)  
-[10. Scheduler](Scheduler)  
-[11. SSL configuration](SSL-configuration)  
-
-[FAQ](faq)
-
 ### Installation
 Available from https://github.com/sysown/proxysql/releases.  
 Just download and use the package manager to install it.  
