@@ -48,11 +48,11 @@ yum install proxysql OR yum install proxysql-version
 
 ### Service management
 Once the software is installed, you can use the `service` command to start or stop it.  
-#### Start:
+#### Starting ProxySQL:
 ```bash
 service proxysql start
 ```
-#### Stop:
+#### Stopping ProxySQL:
 ```bash
 service proxysql stop
 ```
@@ -84,7 +84,7 @@ ProxySQL version v1.4.3-1.1_DEBUG, codename Truls
 
 
 ### Connecting to the Admin Interface
-#### login using the `admin` user
+#### Logging in using the `admin` user
 Use a mysql client and connect using the standard `admin` credentials and port (6032):
 ```bash
 $ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
