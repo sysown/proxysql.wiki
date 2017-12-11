@@ -10,7 +10,7 @@ Also, there are 2 types of global variables, depending on which part of ProxySQL
 * admin variables, which control the behaviour of the admin interface. Their names begin with the token "admin-"
 * mysql variables, which control the MySQL functionality of the proxy. Their names begin with the token "mysql-"
 
-These global variables are stored in a per-thread fashion inside of the proxy in order to speed up access to them, as they are used extremely frequently. They control the behaviour of the proxy in terms of memory footprint or the number of connections accepted, and other essential aspects. Whenever a `LOAD MYSQL VARIABLES TO RUNTIME` command is issued (see the [configuration system documentation](https://github.com/sysown/proxysql-0.2/blob/master/doc/configuration_system.md) for details on that command), all the threads using the variables are notified that they have to update their values.
+These global variables are stored in a per-thread fashion inside of the proxy in order to speed up access to them, as they are used extremely frequently. They control the behaviour of the proxy in terms of memory footprint or the number of connections accepted, and other essential aspects. Whenever a `LOAD MYSQL VARIABLES TO RUNTIME` command is issued, all the threads using the variables are notified that they have to update their values.
 
 To change the value of a global variable either use an `UPDATE` statement:
 ```
@@ -85,7 +85,7 @@ Default value: `true`
 
 ### `mysql-commands_stats`
 
-Enable per-command MySQL query statistics. A command is a type of SQL query that is being executed. Some examples are: SELECT, INSERT or ALTER TABLE. See the `stats_mysql_commands_counters` section in the [admin tables documentation](https://github.com/sysown/proxysql-0.2/blob/master/doc/admin_tables.md#stats_mysql_commands_counters) in order to see more details about what kind of statistics are gathered.
+Enable per-command MySQL query statistics. A command is a type of SQL query that is being executed. Some examples are: SELECT, INSERT or ALTER TABLE.
 
 Default value: `true`
 
@@ -344,7 +344,7 @@ Default value: `100` (milliseconds)
 
 ### `mysql-query_digests`
 
-When this variable is set to true, the proxy analyzes the queries passing through it and divides them into classes of queries having different values for the same parameters. It computes a couple of metrics for these classes of queries, all found in the `stats_mysql_query_digest` table. For more details, please refer to the [admin tables documentation](https://github.com/sysown/proxysql-0.2/blob/master/doc/admin_tables.md).  
+When this variable is set to true, the proxy analyzes the queries passing through it and divides them into classes of queries having different values for the same parameters. It computes a couple of metrics for these classes of queries, all found in the `stats_mysql_query_digest` table. For more details, please refer to the [admin tables documentation](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules).  
 It is also very important to note that query digest is required to determine when multiplexing needs to be disabled, for example in case of `TEMPORARY` tables, `SQL_CALC_FOUND_ROWS` , `GET_LOCK`, etc.  
 Do not disabled `mysql-query_digests` unless you are really sure it won't break your application.
 
