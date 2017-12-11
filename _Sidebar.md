@@ -6,7 +6,7 @@
   - [Password management](Password-management)
   - [Scheduler](Scheduler)
   - [Query Logging](Query-Logging)
-  - [The Admin schemas](./Tables-in-Admin-interface)
+  - [The Admin Schemas](The-Admin-Schemas)
     - [MAIN (runtime)](Main-(runtime))
     - [DISK (disk)](DISK-(disk))
   - [SSL configuration](SSL-Support)
