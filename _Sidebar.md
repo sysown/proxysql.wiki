@@ -1,5 +1,5 @@
 - [Getting started](Home)
-- [Multi-layer configuration system](Multi-layer-configuration-system)
+- [Configuring ProxySQL](Configuring-ProxySQL)
   - [Servers configuration](Servers-configuration)
   - [Tables in Admin interface](./Tables-in-Admin-interface)
   - [Tables in main database (runtime)](Tables-in-main-database-(config))
