@@ -1,4 +1,4 @@
-- [Installation](Home)
+- [Getting started](Home)
 - [Multi-layer configuration system](Multi-layer-configuration-system)
   - [Servers configuration](Servers-configuration)
   - [Tables in Admin interface](./Tables-in-Admin-interface)
