@@ -1,24 +1,29 @@
 ## list all tables
 ```mysql
 Admin> SHOW TABLES FROM main;
-+--------------------------------------+
-| tables                               |
-+--------------------------------------+
-| mysql_servers                        |
-| runtime_mysql_servers                |
-| mysql_users                          |
-| runtime_mysql_users                  |
-| runtime_mysql_replication_hostgroups |
-| mysql_replication_hostgroups         |
-| mysql_query_rules                    |
-| runtime_mysql_query_rules            |
-| global_variables                     |
-| runtime_global_variables             |
-| mysql_collations                     |
-| scheduler                            |
-| runtime_scheduler                    |
-+--------------------------------------+
-13 rows in set (0.00 sec)
++--------------------------------------------+
+| tables                                     |
++--------------------------------------------+
+| global_variables                           |
+| mysql_collations                           |
+| mysql_group_replication_hostgroups         |
+| mysql_query_rules                          |
+| mysql_replication_hostgroups               |
+| mysql_servers                              |
+| mysql_users                                |
+| proxysql_servers                           |
+| runtime_checksums_values                   |
+| runtime_global_variables                   |
+| runtime_mysql_group_replication_hostgroups |
+| runtime_mysql_query_rules                  |
+| runtime_mysql_replication_hostgroups       |
+| runtime_mysql_servers                      |
+| runtime_mysql_users                        |
+| runtime_proxysql_servers                   |
+| runtime_scheduler                          |
+| scheduler                                  |
++--------------------------------------------+
+18 rows in set (0.00 sec)
 ```
 
 # Configuration tables
