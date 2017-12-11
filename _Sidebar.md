@@ -9,6 +9,7 @@
   - [The Admin Schemas](The-Admin-Schemas)
     - [MAIN (runtime)](Main-(runtime))
     - [DISK (disk)](DISK-(disk))
+    - [STATS (statistics)](STATS-(statistics))
   - [SSL configuration](SSL-Support)
   - [ProxySQL Cluster](ProxySQL-Cluster)
   - [Clickhouse Support](ClickHouse-Support)
