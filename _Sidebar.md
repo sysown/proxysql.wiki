@@ -2,7 +2,7 @@
 - [Configuring ProxySQL](Configuring-ProxySQL)
   - [Server configuration](Server-configuration)
   - [Users configuration](Users-configuration)
-  - [Passwords management](Passwords-management)
+  - [Password management](Passwords-management)
   - [Scheduler](Scheduler)
   - [Tables in Admin interface](./Tables-in-Admin-interface)
   - [Tables in main database (runtime)](Tables-in-main-database-(config))
