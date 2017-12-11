@@ -19,7 +19,8 @@ Here is an example on how to implement query routing based on incoming port, run
 
 *   add routing based on incoming port:
 
-    ```INSERT INTO mysql_query_rules (rule_id,active,proxy_port,destination_hostgroup,apply)
+    ```
+    INSERT INTO mysql_query_rules (rule_id,active,proxy_port,destination_hostgroup,apply)
     VALUES (1,1,6401,10,1), (2,1,6402,20,1);
     LOAD MYSQL QUERY RULES TO RUNTIME;
     SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent```
