@@ -125,7 +125,7 @@ Admin> SHOW DATABASES;
 ```
 This will allow you to control the list of the backend servers, how traffic is routed to them, and other important settings (such as caching, access control, etc). Once you've made modifications to the in-memory data structure, you must load the new configuration to the runtime, or persist the new settings to disk (so that they are still there after a restart of the proxy).
 
-##### Configuring ProxySQL through the config file
+#### Configuring ProxySQL through the config file
 
 Even though the config file should only be regarded as a secondary way to configure the proxy, we must not discard its value as a valid way to bootstrap a fresh ProxySQL install.
 
