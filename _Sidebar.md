@@ -23,5 +23,5 @@
 - [Memory Leak Detection](Memory-leak-detection)
 - [Error Codes](Error-codes)
 - [Packaging](Packaging)
-- [FAQ](FAQ)
 - [Design Goals](Design-Goals)
+- [FAQ](FAQ)
