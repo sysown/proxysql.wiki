@@ -10,7 +10,7 @@ Specifically:
 All changes in `mysql_users` table **do not take effect** immediately, neither are persistent.  
 Changes to `mysql_users` are to be considered as editing a config file without saving it or reloading the service.
 
-## Copy mysql users from memory to runtime
+## Copying mysql users from memory to runtime
 loads MySQL users from the in-memory database to the runtime data structures
 ```mysql
 Admin> LOAD MYSQL USERS TO RUNTIME;
@@ -20,7 +20,7 @@ Other alias accepted:
 * `LOAD MYSQL USERS FROM MEM`
 * `LOAD MYSQL USERS FROM MEMORY`
 
-## Copy mysql users from memory to disk
+## Copying mysql users from memory to disk
 persists the MySQL users from the in-memory database to the on-disk database
 ```mysql
 Admin> SAVE MYSQL USERS TO DISK;
@@ -29,7 +29,7 @@ Other alias accepted:
 * `SAVE MYSQL USERS FROM MEM`
 * `SAVE MYSQL USERS FROM MEMORY`
 
-## Copy mysql users from runtime to memory
+## Copying mysql users from runtime to memory
 persists the MySQL users from the runtime data structures to the in-memory database
 ```mysql
 Admin> SAVE MYSQL USERS TO MEMORY;
@@ -39,7 +39,7 @@ Other alias accepted:
 * `SAVE MYSQL USERS FROM RUN`
 * `SAVE MYSQL USERS FROM RUNTIME`
 
-## Copy mysql users from disk to memory
+## Copying mysql users from disk to memory
 loads MySQL users from the on-disk database to the in-memory database
 ```mysql
 Admin> LOAD MYSQL USERS TO MEMORY;
@@ -48,7 +48,7 @@ Other alias accepted:
 * `LOAD MYSQL USERS TO MEM`
 * `LOAD MYSQL USERS FROM DISK`
 
-## Use encrypted password
+## Using encrypted passwords
 
 ProxySQL supports hashed passwords, and a detailed description is available [here](Passwords-management)  
 In the examples below passwords are in clear text. Although this is acceptable for testing, it is not suitable for production. For production you should only use [hashed passwords](Passwords-management#hashed-passwords-and-authentication)
