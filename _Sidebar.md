@@ -1,5 +1,4 @@
 - [Getting started](Home)
-- [Design Goals](Design-Goals)
 - [Configuring ProxySQL](Configuring-ProxySQL)
   - [Global Variables](Global-variables)
   - [MySQL Server configuration](MySQL-Server-Configuration)
@@ -25,3 +24,4 @@
 - [Error Codes](Error-codes)
 - [Packaging](Packaging)
 - [FAQ](FAQ)
+- [Design Goals](Design-Goals)
