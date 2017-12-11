@@ -26,11 +26,11 @@ Admin> SHOW TABLES FROM main;
 18 rows in set (0.00 sec)
 ```
 
-# Configuration tables
+# Key Configuration Tables
 
 ### mysql_servers
 
-Table `mysql_servers` defines all the MySQL [servers](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#mysql_servers).
+Table `mysql_servers` defines all the MySQL servers:
 
 ```mysql
 Admin> SHOW CREATE TABLE mysql_servers\G
@@ -51,6 +51,22 @@ Create Table: CREATE TABLE mysql_servers (
     PRIMARY KEY (hostgroup_id, hostname, port) )
 1 row in set (0.00 sec)
 ```
+
+The fields have the following semantics:
+* `hostgroup_id`: the hostgroup in which this mysqld instance is included. Notice that the same instance can be part as more than one hostgroup
+* `hostname`, `port`: the TCP endpoint at which the mysqld instance can be contacted
+* `status`:
+  * *ONLINE* - backend server is fully operational
+  * *SHUNNED* - backend sever is temporarily taken out of use because of either too many connection errors in a time that was too short, or replication lag exceeded the allowed threshold
+  * *OFFLINE_SOFT* - when a server is put into OFFLINE_SOFT mode, new incoming connections aren't accepted anymore, while the existing connections are kept until they became inactive. In other words, connections are kept in use until the current transaction is completed. This allows to gracefully detach a backend
+  * *OFFLINE_HARD* - when a server is put into OFFLINE_HARD mode, the existing connections are dropped, while new incoming connections aren't accepted either. This is equivalent to deleting the server from a hostgroup, or temporarily taking it out of the hostgroup for maintenance work
+* `weight` - the bigger the weight of a server relative to other weights, the higher the probability of the server to be chosen from a hostgroup
+* `compression` - if the value is greater than 0, new connections to that server will use compression
+* `max_connections` - the maximum number of connections ProxySQL will open to this backend server. Even though this server will have the highest weight, no new connections will be opened to it once this limit is hit. Please ensure that the backend is configured with a correct value of max_connections to avoid that ProxySQL will try to go beyond that limit
+* `max_replication_lag` - if greater and 0, ProxySQL will reguarly monitor replication lag and if it goes beyond such threshold it will temporary shun the host until replication catch ups
+* `use_ssl` - if set to 1, connections to the backend will use SSL
+* `max_latency_ms` - ping time is regularly monitored. If a host has a ping time greater than `max_latency_ms` it is excluded from the connection pool (although the server stays *ONLINE*)
+* `comment` - text field that can be used for any purposed defined by the user. Could be a description of what the host stores, a reminder of when the host was added or disabled, or a JSON processed by some checker script.
 
 ### mysql_replication_hostsgroups
 
@@ -189,13 +205,18 @@ The fields have the following semantics:
 
 ### global_variables
 
-Table `global_variables` defines [Global variables](Global-variables).  
-Currently there are two types of global variables with different scopes:
-* variables prefixed with `admin-` are relevant for Admin module
-* variables prefixed with `mysql-` are relevant for MySQL modules, specifically they can tune:
-  * how to handle MySQL traffic
-  * how Monitor operates (further prefixed with `mysql-monitor_`)
-  * query cache
+The table `global_variables` defines [Global variables](Global-variables). This is a much simpler table, essentially a key-value store. These are global variables used by ProxySQL and are useful in order to tweak its behaviour.
+
+Global variables are grouped in classes based on their prefix.
+Currently there are 2 classes of global variables, although more classes are in the roadmap:
+* variables prefixed with `admin-` are relevant for Admin module allow tweaking of the admin interface E.G. changing the admin interface (`admin-mysql_ifaces`) or admin credentials (`admin-admin_credentials`)
+* variables prefixed with `mysql-` are relevant for MySQL modules allow tweaking of MySQL-related features. Specifically they include tuning of variables related to:
+  * handling of MySQL traffic
+  * monitor operatations (further prefixed with `mysql-monitor_`)
+  * query caching
+
+For more information about particular variables, please see the dedicated section on [global variables](global_variables.md)
+
 ```mysql
 Admin> SHOW CREATE TABLE global_variables\G
 *************************** 1. row ***************************
@@ -310,8 +331,22 @@ Create Table: CREATE TABLE scheduler (
     comment VARCHAR NOT NULL DEFAULT '')
 1 row in set (0.00 sec)
 ```
-Further details about the scheduler can be found [here](./Scheduler)
+Further details about the scheduler can be found [here](Scheduler)
 
+## mysql_collations
+
+Here is the statement used to create the `mysql_collations` table:
+
+```sql
+CREATE TABLE mysql_collations (
+    Id INTEGER NOT NULL PRIMARY KEY,
+    Collation VARCHAR NOT NULL,
+    Charset VARCHAR NOT NULL,
+    `Default` VARCHAR NOT NULL
+)
+```
+
+The available `(charset, collation)` pairs supported by ProxySQL. In principle, ProxySQL will validate that incoming connections have a supported charset, and will make sure that the pooled backend connections are switched to the correct charset before using them.
 
 # Runtime tables
 
@@ -321,3 +356,13 @@ All the configuration tables listed above have a matching `runtime_` table:
 * runtime_mysql_servers : runtime version of [mysql_servers](#mysql_servers)
 * runtime_mysql_users : runtime version of [mysql_users](#mysql_users)
 * runtime_scheduler : runtime version of [scheduler](#scheduler)
+
+#### A note on `main` schema
+
+Note that all the content of the in-memory tables (main database) are *lost* when ProxySQL is restarted if their content wasn't saved on disk database.
+
+# disk database
+
+The "disk" database has exactly the same tables as the "main" database (minus the `runtime_` tables), with the same semantics. The only major difference is that these tables are stored on disk, instead of being stored in-memory. Whenever ProxySQL is restarted, the in-memory "main" database will be populated starting from this database.
+
+Note that all the content of the in-memory tables (main database) are *lost* when ProxySQL is restarted if their content wasn't saved on disk database.
