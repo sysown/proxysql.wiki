@@ -12,7 +12,7 @@ All changes in `mysql_servers` and `mysql_replication_hostgroups` tables **do no
 Changes to `mysql_servers` and `mysql_replication_hostgroups` are to be considered as editing a config file without saving it or reloading the service.
 **IMPORTANT**: all the examples below **do not take effect** until `LOAD MYSQL SERVERS TO RUNTIME` is executed.
 
-## Transfer mysql servers from memory to runtime
+## Copying mysql servers from memory to runtime
 loads MySQL servers and replication hostgroups from the in-memory database to the runtime data structures
 ```mysql
 Admin> LOAD MYSQL SERVERS TO RUNTIME;
@@ -22,7 +22,7 @@ Other alias accepted:
 * `LOAD MYSQL SERVERS FROM MEM`
 * `LOAD MYSQL SERVERS FROM MEMORY`
 
-## Transfer mysql servers from memory to disk
+## Copying mysql servers from memory to disk
 persists the MySQL servers and replication hostgroups from the in-memory database to the on-disk database
 ```mysql
 Admin> SAVE MYSQL SERVERS TO DISK;
@@ -31,7 +31,7 @@ Other alias accepted:
 * `SAVE MYSQL SERVERS FROM MEM`
 * `SAVE MYSQL SERVERS FROM MEMORY`
 
-## Transfer mysql servers from runtime to memory
+## Copying mysql servers from runtime to memory
 persists the MySQL servers and replication hostgroups from the runtime data structures to the in-memory database
 ```mysql
 Admin> SAVE MYSQL SERVERS TO MEMORY;
@@ -41,7 +41,7 @@ Other alias accepted:
 * `SAVE MYSQL SERVERS FROM RUN`
 * `SAVE MYSQL SERVERS FROM RUNTIME`
 
-## Transfer mysql servers from disk to memory
+## Copying mysql servers from disk to memory
 loads MySQL servers and replication hostgroups from the on-disk database to the in-memory database
 ```mysql
 Admin> LOAD MYSQL SERVERS TO MEMORY;
