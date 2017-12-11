@@ -9,7 +9,7 @@
   - [Query Logging](Query-Logging)
   - [The Admin schemas](./Tables-in-Admin-interface)
     - [MAIN (runtime)](Main-(runtime))
-    - [DISK (disk)](Tables-in-disk-database-(disk))
+    - [DISK (disk)](DISK-(disk))
   - [ProxySQL Cluster](ProxySQL-Cluster)
   - [Clickhouse Support](ClickHouse-Support)
 - [ProxySQL Configuration (HOWTO)](ProxySQL-Configuration)
