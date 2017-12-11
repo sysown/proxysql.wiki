@@ -43,7 +43,6 @@ EOF
 
 Installing:
 ```bash
-yum update
 yum install proxysql OR yum install proxysql-version
 ```
 
