@@ -1,3 +1,5 @@
+{"gitdown": "contents", "maxLevel": 4, "rootId": "features"}
+
 - [Installation](Home)
 - [Multi-layer configuration system](Multi-layer-configuration-system)
   - [Servers configuration](Servers-configuration)
