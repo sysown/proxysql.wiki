@@ -90,8 +90,7 @@ As a secondary way to configure it, we have the configuration file.
 
 #### Configuring ProxySQL through the admin interface
 
-###### Logging into the admin interface using the `admin` user
-Use a mysql client and connect using the standard `admin` credentials and port (6032):
+To log into the admin interface (with the default credentials) use a mysql client and connect using the following `admin` credentials locally on port (6032):
 ```bash
 $ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
 Warning: Using a password on the command line interface can be insecure.
