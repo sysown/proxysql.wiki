@@ -10,7 +10,7 @@ Specifically:
 All changes in `mysql_users` table **do not take effect** immediately, neither are persistent.  
 Changes to `mysql_users` are to be considered as editing a config file without saving it or reloading the service.
 
-## copy mysql users from memory to runtime
+## Copy mysql users from memory to runtime
 loads MySQL users from the in-memory database to the runtime data structures
 ```mysql
 Admin> LOAD MYSQL USERS TO RUNTIME;
@@ -20,7 +20,7 @@ Other alias accepted:
 * `LOAD MYSQL USERS FROM MEM`
 * `LOAD MYSQL USERS FROM MEMORY`
 
-## copy mysql users from memory to disk
+## Copy mysql users from memory to disk
 persists the MySQL users from the in-memory database to the on-disk database
 ```mysql
 Admin> SAVE MYSQL USERS TO DISK;
@@ -29,7 +29,7 @@ Other alias accepted:
 * `SAVE MYSQL USERS FROM MEM`
 * `SAVE MYSQL USERS FROM MEMORY`
 
-## copy mysql users from runtime to memory
+## Copy mysql users from runtime to memory
 persists the MySQL users from the runtime data structures to the in-memory database
 ```mysql
 Admin> SAVE MYSQL USERS TO MEMORY;
@@ -39,7 +39,7 @@ Other alias accepted:
 * `SAVE MYSQL USERS FROM RUN`
 * `SAVE MYSQL USERS FROM RUNTIME`
 
-## copy mysql users from disk to memory
+## Copy mysql users from disk to memory
 loads MySQL users from the on-disk database to the in-memory database
 ```mysql
 Admin> LOAD MYSQL USERS TO MEMORY;
@@ -53,7 +53,7 @@ Other alias accepted:
 ProxySQL supports hashed passwords, and a detailed description is available [here](Passwords-management)  
 In the examples below passwords are in clear text. Although this is acceptable for testing, it is not suitable for production. For production you should only use [hashed passwords](Passwords-management#hashed-passwords-and-authentication)
 
-## create a new user
+## Creating a new user
 
 In order to create a new user, it must be defined inserting a new row in `mysql_users` table.  
 Note that the table has several column with defaults.
@@ -83,7 +83,7 @@ Admin> INSERT INTO mysql_users(username,password,default_hostgroup,default_schem
 Query OK, 1 row affected (0.00 sec)
 ```
 
-## limit the number of connections a user can create to proxysql
+## Limiting the number of connections a user can create to proxysql
 
 An example:
 ```mysql
@@ -109,7 +109,7 @@ Admin> SELECT username,max_connections FROM mysql_users;
 2 rows in set (0.00 sec)
 ```
 
-## disable routing across hostgroups once a transaction has started for a specific user
+## Disabling routing across hostgroups once a transaction has started for a specific user
 Once a transaction is started, it is possible that some queries are sent to a different hostgroup based on query rules.
 To prevent this to happen, it is possible to enable `transaction_persistent`. An example:
 ```mysql
