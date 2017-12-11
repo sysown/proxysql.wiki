@@ -10,6 +10,7 @@ Specifically:
 
 All changes in `mysql_servers` and `mysql_replication_hostgroups` tables **do not take effect** until `LOAD MYSQL SERVERS TO RUNTIME` is executed, and are not persistent unless `SAVE MYSQL SERVERS TO DISK` is executed.  
 Changes to `mysql_servers` and `mysql_replication_hostgroups` are to be considered as editing a config file without saving it or reloading the service.
+
 **IMPORTANT**: all the examples below **do not take effect** until `LOAD MYSQL SERVERS TO RUNTIME` is executed.
 
 ## Copying mysql servers from memory to runtime
