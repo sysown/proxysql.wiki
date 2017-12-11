@@ -7,7 +7,7 @@
   - [Password management](Password-management)
   - [Scheduler](Scheduler)
   - [Query Logging](Query-Logging)
-  - [The Admin interface schemas](./Tables-in-Admin-interface)
+  - [The Admin schemas](./Tables-in-Admin-interface)
     - [MAIN (runtime)](Tables-in-main-database-(config))
     - [DISK (disk)](Tables-in-disk-database-(disk))
   - [ProxySQL Cluster](ProxySQL-Cluster)
