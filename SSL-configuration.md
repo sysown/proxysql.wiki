@@ -1,1 +1,1 @@
-This page was moved to hhttps://github.com/sysown/proxysql/wiki/SSL-Support[SSL Support]
+This page was moved to hhttps://github.com/sysown/proxysql/wiki/SSL-Support
