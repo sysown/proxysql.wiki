@@ -51,7 +51,7 @@ ProxySQL version 1.2.3_DEBUG, codename Truls
 #### login as `admin`
 Use a mysql client and connect using standard credentials and endpoint. Ex:
 ```bash
-vagrant@ubuntu-14:~$ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
+$ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
 ```
 Output:
 ```
