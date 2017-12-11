@@ -9,19 +9,19 @@ People has often asked how to configure ProxySQL using the same approach, and ro
 
 Here is an example on how to implement query routing based on incoming port, running the follow on ProxySQL's Admin. I will assume you already have master and slaves configured in the right hostgroups: MySQL writer in hostgroup 10, and MySQL readers in hostgroup 20\. A similar approach will apply if you are using Galera or Group Replication. The steps are the follow:
 
-*   configure ProxySQL to listen on two ports and restart it : `mysql-interfaces` is one of the few variables that cannot be changed at runtime and requires a restart
+*   Configure ProxySQL to listen on two ports and restart it : `mysql-interfaces` is one of the few variables that cannot be changed at runtime and requires a restart
 
-    ```SET mysql-interfaces='0.0.0.0:6401;0.0.0.0:6402';
+    SET mysql-interfaces='0.0.0.0:6401;0.0.0.0:6402';
     ## save it on disk and restart proxysql
     SAVE MYSQL VARIABLES TO DISK;
-    PROXYSQL RESTART;```
+    PROXYSQL RESTART;
 
 *   add routing based on incoming port:
 
-    ```INSERT INTO mysql_query_rules (rule_id,active,proxy_port,destination_hostgroup,apply)
+    INSERT INTO mysql_query_rules (rule_id,active,proxy_port,destination_hostgroup,apply)
     VALUES (1,1,6401,10,1), (2,1,6402,20,1);
     LOAD MYSQL QUERY RULES TO RUNTIME;
-    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent```
+    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
 
 Done! Now all the queries coming to port 6401 will be sent to the MySQL server in hostgroup 10, while all the queries coming to port 6402 will be sent to one of the MySQL servers in hostgroup 20.
 
@@ -38,11 +38,11 @@ Nonetheless, the main advantage is not the ability to route traffic without appl
 In this paragraph I will show an example on how to perform read/write split using regular expression.  
 First of all, we should remove query rules created previously:
 
-    ```DELETE FROM mysql_query_rules;```
+    DELETE FROM mysql_query_rules;
 
 Afterward, we create _basic_ rules for read/write :
 
-    ```UPDATE mysql_users SET default_hostgroup=10; # by default, all goes to HG10
+    UPDATE mysql_users SET default_hostgroup=10; # by default, all goes to HG10
     LOAD MYSQL USERS TO RUNTIME;
     SAVE MYSQL USERS TO DISK; # if you want this change to be permanent
     INSERT INTO mysql_query_rules (rule_id,active,match_digest,destination_hostgroup,apply)
@@ -50,7 +50,7 @@ Afterward, we create _basic_ rules for read/write :
     (1,1,'^SELECT.*FOR UPDATE/div>,10,1),
     (2,1,'^SELECT',20,1);
     LOAD MYSQL QUERY RULES TO RUNTIME;
-    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent```
+    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
 
 Now routing will work as follow:
 
@@ -64,9 +64,9 @@ In the next paragraph I will show a better approach.
 
 For now, let's remove all rules:
 
-    ```DELETE FROM mysql_query_rules;
+    DELETE FROM mysql_query_rules;
     LOAD MYSQL QUERY RULES TO RUNTIME;
-    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent```
+    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
 
 ## read/write split using regex and digest
 
@@ -87,7 +87,7 @@ These results are based on a very busy proxysql instance running for several mon
 
 *   Find the top 5 queries based on total execution time:
 
-        ```Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' ORDER BY sum_time DESC LIMIT 5;
+        Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' ORDER BY sum_time DESC LIMIT 5;
         +--------------------+--------------------------+------------+---------------+
         | digest             | SUBSTR(digest_text,0,25) | count_star | sum_time      |
         +--------------------+--------------------------+------------+---------------+
@@ -97,11 +97,11 @@ These results are based on a very busy proxysql instance running for several mon
         | 0xB4233552504E43B8 | SELECT ir.type as type,  | 1362897166 | 488971769571  |
         | 0x4A131A16DCFFD6C6 | SELECT i.id as id, i.sta | 934402293  | 475253770301  |
         +--------------------+--------------------------+------------+---------------+
-        5 rows in set (0.01 sec)```
+        5 rows in set (0.01 sec)
 
 *   Find the top 5 queries based on count:
 
-        ```Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' ORDER BY count_star DESC LIMIT 5;
+        Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' ORDER BY count_star DESC LIMIT 5;
         +--------------------+--------------------------+------------+---------------+
         | digest             | SUBSTR(digest_text,0,25) | count_star | sum_time      |
         +--------------------+--------------------------+------------+---------------+
@@ -111,13 +111,13 @@ These results are based on a very busy proxysql instance running for several mon
         | 0x3DB4B9FA4B2CB36F | SELECT i.id as instancei | 1465274289 | 415565419867  |
         | 0xB4233552504E43B8 | SELECT ir.type as type,  | 1362906755 | 488974931108  |
         +--------------------+--------------------------+------------+---------------+
-        5 rows in set (0.00 sec)```
+        5 rows in set (0.00 sec)
 
     Hmm, can some of these queries can be cached? Maybe ProxySQL query cache can help!
 
 *   Find the top 5 queries based on maximum execution time:
 
-        ```Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count_star avg_time, min_time, max_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' ORDER BY max_time DESC LIMIT 5;
+        Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count_star avg_time, min_time, max_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' ORDER BY max_time DESC LIMIT 5;
         +--------------------+--------------------------+------------+--------------+----------+----------+-----------+
         | digest             | SUBSTR(digest_text,0,25) | count_star | sum_time     | avg_time | min_time | max_time  |
         +--------------------+--------------------------+------------+--------------+----------+----------+-----------+
@@ -127,14 +127,14 @@ These results are based on a very busy proxysql instance running for several mon
         | 0x6C03197B4A2C34BE | Select *, DateDiff(Date_ | 4796       | 748804483    | 156131   | 607      | 197881845 |
         | 0x1DEFCE9DEF3BDF87 | SELECT DISTINCT i.extid  | 592196     | 40209254260  | 67898    | 416      | 118055372 |
         +--------------------+--------------------------+------------+--------------+----------+----------+-----------+
-        5 rows in set (0.01 sec)```
+        5 rows in set (0.01 sec)
 
     This specific result shows that some query have a very high maximum execution time, while minimum execution time is very small, and average is reasonable slow as well.  
     For example, query with digest `0x36CE5295726DB5B4` has an average execution time of 1.27 seconds, a minimum execution time of 0.4ms , and a maximum execution time of 237.34 seconds. Maybe it is worth to investigate why this uneven execution time.
 
 *   Find the top 5 queries ordered by total execution time, and with a minimum execution time of at least 1 millisecond:
 
-        ```Admin> SELECT digest,SUBSTR(digest_text,0,20),count_star,sum_time,sum_time/count_star avg_time, min_time, max_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' AND min_time > 1000 ORDER BY sum_time DESC LIMIT 5;
+        Admin> SELECT digest,SUBSTR(digest_text,0,20),count_star,sum_time,sum_time/count_star avg_time, min_time, max_time FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' AND min_time > 1000 ORDER BY sum_time DESC LIMIT 5;
         +--------------------+--------------------------+------------+-------------+----------+----------+----------+
         | digest             | SUBSTR(digest_text,0,20) | count_star | sum_time    | avg_time | min_time | max_time |
         +--------------------+--------------------------+------------+-------------+----------+----------+----------+
@@ -144,11 +144,11 @@ These results are based on a very busy proxysql instance running for several mon
         | 0x08B23A268C35C08E | SELECT id as reward      | 49401      | 244088592   | 4940     | 1237     | 1483791  |
         | 0x437C846F935344F8 | SELECT Distinct i.e      | 164        | 163873101   | 999226   | 1383     | 7905811  |
         +--------------------+--------------------------+------------+-------------+----------+----------+----------+
-        5 rows in set (0.01 sec)```
+        5 rows in set (0.01 sec)
 
 *   Find the top 5 queries ordered by total execution time, with an average execution time of at least 1 second. Also show the percentage of the total execution time:
 
-        ```Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count_star avg_time, ROUND(sum_time*100.00/(SELECT SUM(sum_time) FROM stats_mysql_query_digest),3) pct FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' AND sum_time/count_star > 1000000 ORDER BY sum_time DESC LIMIT 5;
+        Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count_star avg_time, ROUND(sum_time*100.00/(SELECT SUM(sum_time) FROM stats_mysql_query_digest),3) pct FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' AND sum_time/count_star > 1000000 ORDER BY sum_time DESC LIMIT 5;
         +--------------------+--------------------------+------------+--------------+----------+-------+
         | digest             | SUBSTR(digest_text,0,25) | count_star | sum_time     | avg_time | pct   |
         +--------------------+--------------------------+------------+--------------+----------+-------+
@@ -156,11 +156,11 @@ These results are based on a very busy proxysql instance running for several mon
         | 0xD38895B4F4D2A4B3 | SELECT instance.name as  | 9783       | 12409642528  | 1268490  | 0.141 |
         | 0x8C1B0405E1AAB9DB | SELECT COUNT(*) as total | 1194       | 1356742749   | 1136300  | 0.015 |
         +--------------------+--------------------------+------------+--------------+----------+-------+
-        3 rows in set (0.00 sec)```
+        3 rows in set (0.00 sec)
 
 *   Find the top 5 queries ordered by total execution time, with an average execution time of at least 15 milliseconds. Also show the percentage of the total execution time:
 
-        ```Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count_star avg_time, ROUND(sum_time*100.00/(SELECT SUM(sum_time) FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%'),3) pct FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' AND sum_time/count_star > 15000 ORDER BY sum_time DESC LIMIT 5;
+        Admin> SELECT digest,SUBSTR(digest_text,0,25),count_star,sum_time,sum_time/count_star avg_time, ROUND(sum_time*100.00/(SELECT SUM(sum_time) FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%'),3) pct FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%' AND sum_time/count_star > 15000 ORDER BY sum_time DESC LIMIT 5;
         +--------------------+--------------------------+------------+---------------+----------+--------+
         | digest             | SUBSTR(digest_text,0,25) | count_star | sum_time      | avg_time | pct    |
         +--------------------+--------------------------+------------+---------------+----------+--------+
@@ -170,31 +170,31 @@ These results are based on a very busy proxysql instance running for several mon
         | 0xDA8C56B5644C0822 | SELECT COUNT(*) as total | 44130      | 24842335265   | 562935   | 0.295  |
         | 0x9EED412C6E63E477 | SELECT a.id as accountid | 961768     | 24116011513   | 25074    | 0.286  |
         +--------------------+--------------------------+------------+---------------+----------+--------+
-        5 rows in set (0.00 sec)```
+        5 rows in set (0.00 sec)
 
 All these queries need to be executed on master? If the average execution time of one query is above 1 second, probably the answer is no.  
 For some application, even a query running with an average execution time of 15ms perhaps can go to slave.
 
 After checking with application owner, we can for example decide that query with digest `0x38BE36BDFFDBE638` can go to slaves:
 
-    ```INSERT INTO mysql_query_rules (rule_id,active,digest,destination_hostgroup,apply)
+    INSERT INTO mysql_query_rules (rule_id,active,digest,destination_hostgroup,apply)
     VALUES
-    (1,1,'0x38BE36BDFFDBE638',20,1);```
+    (1,1,'0x38BE36BDFFDBE638',20,1);
 
 Similarly, after checking the output of this:
 
-    ```SELECT digest,digest_text,count_star,sum_time,sum_time/count_star avg_time, ROUND(sum_time*100.00/(SELECT SUM(sum_time) FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%'),3) pct FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT COUNT%' ORDER BY sum_time DESC;```
+    SELECT digest,digest_text,count_star,sum_time,sum_time/count_star avg_time, ROUND(sum_time*100.00/(SELECT SUM(sum_time) FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT%'),3) pct FROM stats_mysql_query_digest WHERE digest_text LIKE 'SELECT COUNT%' ORDER BY sum_time DESC;
 
 we agreed that all the queries starting with `SELECT COUNT(*)` can go to slaves:
 
-    ```INSERT INTO mysql_query_rules (rule_id,active,match_digest,destination_hostgroup,apply)
+    INSERT INTO mysql_query_rules (rule_id,active,match_digest,destination_hostgroup,apply)
     VALUES
-    (1,1,'^SELECT COUNT\(\*\)',20,1);```
+    (1,1,'^SELECT COUNT\(\*\)',20,1);
 
 Finally, load every rule to runtime:
 
-    ```LOAD MYSQL QUERY RULES TO RUNTIME;
-    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent```
+    LOAD MYSQL QUERY RULES TO RUNTIME;
+    SAVE MYSQL QUERY RULES TO DISK; # if you want this change to be permanent
 
 ## Conclusion
 
