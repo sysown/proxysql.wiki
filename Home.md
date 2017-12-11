@@ -1,4 +1,5 @@
-Welcome to the ProxySQL wiki!
+Getting started
+===============
 
 ### Installation
 Available from https://github.com/sysown/proxysql/releases.  
