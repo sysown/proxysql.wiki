@@ -1,6 +1,6 @@
 - [Getting started](Home)
 - [Configuring ProxySQL](Configuring-ProxySQL)
-  - [Servers configuration](Servers-configuration)
+  - [Server configuration](Server-configuration)
   - [Tables in Admin interface](./Tables-in-Admin-interface)
   - [Tables in main database (runtime)](Tables-in-main-database-(config))
   - [Tables in disk database (disk)](Tables-in-disk-database-(disk))
