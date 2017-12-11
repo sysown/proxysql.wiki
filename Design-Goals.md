@@ -1,6 +1,6 @@
 ProxySQL has been built with a few key design choices in mind.
 
-# Maximal uptime
+# Maximum uptime
 
 Since ProxySQL is a proxy, it's expected to be up there as close to 100% of
 the time as possible. This means that we should be handling differently the
@@ -19,7 +19,7 @@ In addition to this, an angel process has been implemented that monitors and
 restarts ProxySQL when needed, in order to keep downtimes to a minimum, if they
 end up occuring.
 
-# Maximal scalability
+# Maximum scalability
 
 There are several key scenarios that we wanted to run as fast as possible when
 interacting with ProxySQL:
