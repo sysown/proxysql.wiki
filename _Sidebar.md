@@ -8,7 +8,7 @@
   - [Scheduler](Scheduler)
   - [Query Logging](Query-Logging)
   - [The Admin schemas](./Tables-in-Admin-interface)
-    - [MAIN (runtime)](Tables-in-main-database-(config))
+    - [MAIN (runtime)](Main-(runtime))
     - [DISK (disk)](Tables-in-disk-database-(disk))
   - [ProxySQL Cluster](ProxySQL-Cluster)
   - [Clickhouse Support](ClickHouse-Support)
