@@ -1,14 +1,14 @@
 Configuring Backend MySQL Servers in ProxySQL
 =============================================
 
-Servers are configured in tables `mysql_servers` and (optionally) `mysql_replication_hostgroups`.
+MySQL Servers are configured in the `mysql_servers` and (optionally) `mysql_replication_hostgroups` tables.
 
-**Note**: Before proceeding reading the following section, please make sure you understand the [multi-layer configuration system](Multi-layer-configuration-system) used by ProxySQL.  
+**Note**: Before reading the following section, please make sure you understand the [multi-layer configuration system](Multi-layer-configuration-system) used by ProxySQL.  
 Specifically:
 * changes in `mysql_servers` and `mysql_replication_hostgroups` tables **do not take effect** without running `LOAD MYSQL SERVERS TO RUNTIME`
 * changes in `mysql_servers` and `mysql_replication_hostgroups` tables **are lost** after a restart/crash if not saved to disk running `SAVE MYSQL SERVERS TO DISK`
 
-All changes in `mysql_servers` and `mysql_replication_hostgroups` tables **do not take effect** immediately, neither are persistent.  
+All changes in `mysql_servers` and `mysql_replication_hostgroups` tables **do not take effect** until `LOAD MYSQL SERVERS TO RUNTIME` is executed, and are not persistent unless `SAVE MYSQL SERVERS TO DISK` is executed.  
 Changes to `mysql_servers` and `mysql_replication_hostgroups` are to be considered as editing a config file without saving it or reloading the service.
 **IMPORTANT**: all the examples below **do not take effect** until `LOAD MYSQL SERVERS TO RUNTIME` is executed.
 
