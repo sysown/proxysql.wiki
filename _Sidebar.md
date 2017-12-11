@@ -1,7 +1,7 @@
 - [Getting started](Home)
 - [Configuring ProxySQL](Configuring-ProxySQL)
   - [Global Variables](Global-variables)
-  - [Server configuration](Server-configuration)
+  - [Server configuration](MySQL-Server-Configuration)
   - [SSL configuration](SSL-Support)
   - [Users configuration](Users-configuration)
   - [Password management](Password-management)
