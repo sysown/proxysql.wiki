@@ -4,16 +4,23 @@ proxySQL is able to log queries that pass through.  Logging is configured with Q
 
 ## Setup
 First, enable logging globally 
-
-`SET mysql-eventslog_filename='queries.log'`
+```sql
+SET mysql-eventslog_filename='queries.log';
+```
+The variable needs to be loaded at runtime, and eventually saved to disk:
+```sql
+LOAD MYSQL VARIABLES TO RUNTIME;
+SAVE MYSQL VARIABLES TO DISK;
+```
 
 Next, create query rules to match your logging desires.  If you need to Log ALL queries, a simple rule will work:
-
-`INSERT INTO mysql_query_rules (rule_id, active, digest, log,apply) VALUES (1,1,'.',1,0);`
-
+```sql
+INSERT INTO mysql_query_rules (rule_id, active, match_digest, log,apply) VALUES (1,1,'.',1,0);
+```
 If you don't trust Bob, you can log all of Bob's queries:
-
-`INSERT INTO mysql_query_rules (rule_id, active, username, match_pattern, log,apply) VALUES (1, 1, 'Bob', '.', 1, 0);`
+```sql
+INSERT INTO mysql_query_rules (rule_id, active, username, match_pattern, log,apply) VALUES (1, 1, 'Bob', '.', 1, 0);
+```
 
 Now, make the rules active and persistent:
 ```SQL
