@@ -1946,6 +1946,14 @@ The number of connection errors tolerated to the same server within an interval 
         <td><b>Default</b></td>
         <td>5</td>
     </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>10000000</td>
+    </tr>
 </table>​
 
 ### `mysql-shun_recovery_time_sec`
@@ -1970,11 +1978,19 @@ Self tuning:
     <tr>
         <td valign="top" rowspan="4"><b>Permitted Values</b></td>
         <td><b>Type</b></td>
-        <td>Integer</td>
+        <td>Integer (seconds)</td>
     </tr>
     <tr>
         <td><b>Default</b></td>
         <td>10</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>31536000</td>
     </tr>
 </table>​
 
