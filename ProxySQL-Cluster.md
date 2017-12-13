@@ -300,7 +300,7 @@ SELECT writer_hostgroup, reader_hostgroup, comment FROM runtime_mysql_replicatio
 * delete the local configuration tables. For example:
 ```
 DELETE FROM mysql_servers;
-DELETE FROM mysql_replication_hostgroup;
+DELETE FROM mysql_replication_hostgroups;
 ```
 * insert into the local configuration tables what retrieved from remote peer
 * issue an internal `LOAD module_name TO RUNTIME` : this will increase version number and create a new checksum
