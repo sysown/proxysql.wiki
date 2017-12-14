@@ -78,6 +78,7 @@ If the database file is found, ProxySQL initializes its in-memory configuration 
 If the database file is not found and a config file exists, the config file is parsed and its content is loaded into the in-memory database, to then be both saved on-disk database and loaded at runtime.
 It is important to note that **if a database file is found, the config file is not parsed** . That is, during a normal start-up, ProxySQL initializes its in-memory configuration from the persisted on-disk database ONLY. 
 
+**Note**: ProxySQL 1.4.4 introduced 2 new [general variables](./Configuration-file#general-variables) that are always parsed from the config file.
 
 # Initial startup (or --initial flag)
 
