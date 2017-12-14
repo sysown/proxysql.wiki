@@ -9,6 +9,8 @@ Because each thread should never block for longer than `mysql-poll_timeout` mill
 `restart_on_missing_heartbeats` can only be configured in the global section of configuration file, and its default value is 10.  
 If `restart_on_missing_heartbeats` is set to 0, watchdogs will still perform checks and generates entries in the error log, but it will not assert and it will not restart proxysql.
 
+See [Configuration file](./Configuration-file) for details.
+
 ### Note on proxysql and gdb
 
 The watchdog module is extremely simple and lock free, therefore it should never block. Nonetheless, the watchdog module has is own heartbeat, therefore is able to detect if proxysql was intentionally blocked, for example with a `SIGSTOP` signal or `SIGINT` signal in `gdb`: if this happens, it will not assert.
