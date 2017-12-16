@@ -452,7 +452,7 @@ The default server charset to be used in the communication with the MySQL client
 
 ### `mysql-default_max_latency_ms`
 
-ProxySQL uses a mechanism to automatically ignore hosts if their latency is excessive. Note that hosts are not disabled, but only ignored: in other words, ProxySQL will prefer hosts with a smaller latency. It is possible to configure the maximum latency for each backend from `mysql_users` table, column `max_latency_ms`. If `mysql_users`.`max_latency_ms` is 0, the default value `mysql-default_max_latency_ms` applies.
+ProxySQL uses a mechanism to automatically ignore hosts if their latency is excessive. Note that hosts are not disabled, but only ignored: in other words, ProxySQL will prefer hosts with a smaller latency. It is possible to configure the maximum latency for each backend from `mysql_servers` table, column `max_latency_ms`. If `mysql_servers`.`max_latency_ms` is 0, the default value `mysql-default_max_latency_ms` applies.
 
 <table>
     <tr>
