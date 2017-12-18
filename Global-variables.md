@@ -28,8 +28,11 @@ Next, we're going to explain each type of variable in detail.
 
 ### `admin-admin_credentials`
 
-This is a list of semi-colon separated `user:password` pairs, that can be used to authenticate to the admin interface with read-write rights. For read-only credentials that can be used to connect to the admin, see the variable `admin-stats_credentials`. Note that the admin interface listens on a separate port from the main ProxySQL thread. This port is controlled through the variable `admin-mysql_ifaces`.
-Note: users in `admin-admin_credentials` cannot be used also in `mysql_users` table.
+This is a list of semi-colon separated `user:password` pairs, that can be used to authenticate to the admin interface with read-write rights. For read-only credentials that can be used to connect to the admin, see the variable `admin-stats_credentials`. Note that the admin interface listens on a separate port from the main ProxySQL thread. This port is controlled through the variable `admin-mysql_ifaces`. 
+
+It is important to note that:
+- the default `admin` user can only connect locally, in order to connect remotely a secondary user needs to be created by defining this in the `admin-admin_credentials` variable E.G. `admin-admin_credentials="admin:admin;radminuser:radminpass"`.
+- users in `admin-admin_credentials` cannot be used also in `mysql_users` table.
 
 <table>
     <tr>
@@ -54,7 +57,7 @@ Note: users in `admin-admin_credentials` cannot be used also in `mysql_users` ta
 
 ### `admin-mysql_ifaces`
 
-Semicolon-separated list of hostname:port entries for interfaces on which the admin interface should listen on. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine.
+Semicolon-separated list of hostname:port entries for interfaces on which the admin interface should listen on. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine E.G.: `SET admin-mysql_ifaces='127.0.0.1:6032;/tmp/proxysql_admin.sock'`. Please note that the default `admin` user can only connect locally, in order to connect remotely a secondary user needs to be created by defining this in the `admin-admin_credentials` variable E.G. `admin-admin_credentials="admin:admin;radminuser:radminpass"`. 
 
 <table>
     <tr>
@@ -72,12 +75,14 @@ Semicolon-separated list of hostname:port entries for interfaces on which the ad
         <td>String</td>
     </tr>
     <tr>
-        <td><b>Default</b></td>
+        <td><b>Default (up to 1.4.0)</b></td>
         <td>127.0.0.1:6032</td>
     </tr>
+    <tr>
+        <td><b>Default (from 1.4.1 onwards)</b></td>
+        <td>0.0.0.0:6032</td>
+    </tr>
 </table>​
-
-Example: `SET admin-mysql_ifaces='127.0.0.1:6032;/tmp/proxysql_admin.sock'`
 
 ### `admin-read_only`
 
