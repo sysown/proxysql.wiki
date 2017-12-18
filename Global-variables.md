@@ -366,7 +366,7 @@ Credentials to access the web interfaces are the same defined in `admin-stats_cr
 
 ### `admin-web_enabled`
 
-If `admin-web_enabled` is set to `true` (default), the web server is automatically enabled.  
+If `admin-web_enabled` is set to `true`, the web server is automatically enabled.  
 
 <table>
     <tr>
@@ -385,7 +385,7 @@ If `admin-web_enabled` is set to `true` (default), the web server is automatical
     </tr>
     <tr>
         <td><b>Default</b></td>
-        <td>true</td>
+        <td>false</td>
     </tr>
 </table>​
 
