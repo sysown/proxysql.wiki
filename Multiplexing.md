@@ -12,13 +12,16 @@ If `LOCK TABLE`, `LOCK TABLES` or `FLUSH TABLES WITH READ LOCK` is executed, mul
 
 If `GET_LOCK()` is executed, multiplexing is disabled and is never enabled again.
 
-* use of session/user variable
+* use of specific session/user variables
 
 All queries that have `@` in their query_digest will disable multiplexing, and it will never be enabled again.  
 Similarly happen if these commands are executed:
 - `SET SQL_SAFE_UPDATES=?,SQL_SELECT_LIMIT=?,MAX_JOIN_SIZE=?` (`mysql --safe-updates`)  
 - `SET FOREIGN_KEY_CHECKS`
 - `SET UNIQUE_CHECKS`
+- `SET AUTO_INCREMENT_INCREMENT` (v 1.4.4+)
+- `SET AUTO_INCREMENT_OFFSET` (v 1.4.4+)
+- `SET GROUP_CONCAT_MAX_LEN` (v 1.4.4+)
 
 There are 2 exceptions hardcoded that do not disable multiplexing:
 - `SELECT @@tx_isolation`
