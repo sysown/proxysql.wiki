@@ -205,6 +205,160 @@ This variable displays ProxySQL version. This variable is read only.
     </tr>
 </table>​
 
+## Admin historical statistics
+
+Since ProxySQL 1.4.4 Admin stores historical metrics in new database named `proxysql_stats.db` in the datadir.  
+Tables structures is subject to future changes.  
+
+### `admin-stats_mysql_connection_pool`
+
+The refresh interval (in seconds) to update the historical statistics of the connection pool.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-stats_mysql_connection_pool</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (seconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>60</td>
+    </tr>
+    <tr>
+        <td><b>Valid values</b></td>
+        <td>5, 10, 30, 60, 120, 300</td>
+    </tr>
+</table>​
+
+
+### `admin-stats_mysql_connections`
+
+The refresh interval (in seconds) to update the historical statistics of MySQL connections, both frontends and backends.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-stats_mysql_connections</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (seconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>60</td>
+    </tr>
+    <tr>
+        <td><b>Valid values</b></td>
+        <td>5, 10, 30, 60, 120, 300</td>
+    </tr>
+</table>​
+
+
+### `admin-stats_mysql_query_cache`
+
+The refresh interval (in seconds) to update the historical statistics of MySQL Query Cache.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-stats_mysql_query_cache</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (seconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>60</td>
+    </tr>
+    <tr>
+        <td><b>Valid values</b></td>
+        <td>5, 10, 30, 60, 120, 300</td>
+    </tr>
+</table>​
+
+### `admin-stats_system_cpu`
+
+The refresh interval (in seconds) to update the historical statistics of CPU usage.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-stats_system_cpu</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (seconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>60</td>
+    </tr>
+    <tr>
+        <td><b>Valid values</b></td>
+        <td>5, 10, 30, 60, 120, 300</td>
+    </tr>
+</table>​
+
+
+### `admin-stats_system_memory`
+
+The refresh interval (in seconds) to update the historical statistics of memory usage.  
+*Note*: These statistics are not available if ProxySQL is not compiled with jemalloc.  Note that all official packages are compiled with jemalloc.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-stats_mysql_system_memory</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (seconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>60</td>
+    </tr>
+    <tr>
+        <td><b>Valid values</b></td>
+        <td>5, 10, 30, 60, 120, 300</td>
+    </tr>
+</table>​
+
 ## MySQL Variables
 
 ### `mysql-client_found_rows`
