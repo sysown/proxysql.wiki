@@ -359,6 +359,65 @@ The refresh interval (in seconds) to update the historical statistics of memory 
     </tr>
 </table>​
 
+## Admin web interface
+
+ProxySQL 1.4.4 embeds an HTTP web server from where is possible to gather certain metrics.  
+Credentials to access the web interfaces are the same defined in `admin-stats_credentials`.  
+
+### `admin-web_enabled`
+
+If `admin-web_enabled` is set to `true` (default), the web server is automatically enabled.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-web_enabled</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="3"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>true</td>
+    </tr>
+</table>​
+
+
+### `admin-web_port`
+
+This variable defines on which port the web server is listening.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-web_port</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (microseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>6080</td>
+    </tr>
+</table>​
+
+
+
+
 ## MySQL Variables
 
 ### `mysql-client_found_rows`
