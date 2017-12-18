@@ -407,7 +407,7 @@ This variable defines on which port the web server is listening.
     <tr>
         <td valign="top" rowspan="4"><b>Permitted Values</b></td>
         <td><b>Type</b></td>
-        <td>Integer (microseconds)</td>
+        <td>Integer</td>
     </tr>
     <tr>
         <td><b>Default</b></td>
