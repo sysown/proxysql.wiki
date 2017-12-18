@@ -2032,6 +2032,64 @@ The stack size to be used with the background threads that the proxy uses to han
     </tr>
 </table>​
 
+### `mysql-stats_time_backend_query `
+
+Enables / disables collection of backend query CPU time statistics.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-stats_time_backend_query </td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default (up to 1.4.3)</b></td>
+        <td>true</td>
+    </tr>
+    <tr>
+        <td><b>Default (from 1.4.4 onwards)</b></td>
+        <td>false</td>
+    </tr>
+</table>​
+
+### `mysql-stats_time_query_processor`
+
+Enables / disables collection of query processor CPU time statistics.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-stats_time_query_processor </td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default (up to 1.4.3)</b></td>
+        <td>true</td>
+    </tr>
+    <tr>
+        <td><b>Default (from 1.4.4 onwards)</b></td>
+        <td>false</td>
+    </tr>
+</table>​
+
 ### `mysql-threads`
 
 The number of background threads that ProxySQL uses in order to process MySQL traffic. Note that there are other "administrative" threads on top of these, such as:
