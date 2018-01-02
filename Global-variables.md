@@ -1061,6 +1061,40 @@ The maximum number of TCP connections that the proxy can handle. After this numb
     </tr>
 </table>​
 
+### `max_stmts_per_connection`
+
+The threshold for the number of statements that can be prepared on a backend connection before that connection is closed (prior to version 1.4.3) or reset (starting version 1.4.4). This is evaluated when a connection is returned to the connection pool.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-max_stmts_per_connection</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>20</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>1024</td>
+    </tr>
+</table>​
+
+
 ### `mysql-max_transaction_time`
 
 Sessions with active transactions running more than this timeout are killed.
