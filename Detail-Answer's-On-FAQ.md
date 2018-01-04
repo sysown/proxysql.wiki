@@ -38,4 +38,77 @@ Number of idle connection in pool = (20 * 1000) / 100 = 200 Idle connection.
 
 
 
-### Question 2 : USE DBNAME
+### Question 2 : USE DBNAME 
+Some user has raised issue asking, why USE database will always succeed in ProxySQL even if database doesn't exist.
+Issue reported on GitHub : https://github.com/sysown/proxysql/issues/876
+
+`USE DBNAME` always succeed : Its behaviour of ProxySQL and its indeed correct.
+
+First think to note  : ProxySQL will never give error while executing "Use" Command , Error will arise during the execution of the query.(more details later on).\
+
+Let see what happens when MySQL CLI execute USE dbname:
+
+It sends a `COM_INIT_DB` command to change the database
+It sends a query `show tables`
+
+The superfluous `show tables` is not executed by ProxySQL. That request coming from the client (mysql cli) and ProxySQL is trying to forward.
+To suppress the `show tables` command, mysql cli should be executed using `-A` to disable auto-refresh
+
+When client issue a `USE` command , ProxySQL does not forward the request to any backend, it only internally track which one is the desired default schema for that specific client [mysql_users.default_schema].
+
+Assume you have two servers, with one schema each behind same ProxySQL:
+
+```
+employees DB on "172.17.0.1" [Hostgroup 0] 
+digital DB on "172.17.0.3" [Hostgroup 2] 
+```
+
+
+- Client has `employees` database as default schema and ProxySQL forwarding all queries to "172.17.0.1".
+- Now clients wants to run queries on `digital` schema but request cannot be executed on "172.17.0.1" because  digital Schema doesn't exist there.
+- In this case, ProxySQL will only reply OK to the client for "USE" command , and will wait for the client to sends a query. When the client sends a query, ProxySQL will decide what to do with it by checking the query rules, and if query rules match then it will send the request to "172.17.0.3".
+
+So the behavior we are seeing is expected. USE database will always succeed, but the queries will fail until a valid schema is selected.
+
+Below Example , Three hosts are present and belonging to different host group.
+
+```
+mysql> select hostgroup_id,hostname,port,status,weight,max_connections from mysql_servers;
++--------------+------------+------+--------+--------+-----------------+
+| hostgroup_id | hostname   | port | status | weight | max_connections |
++--------------+------------+------+--------+--------+-----------------+
+| 0            | 172.17.0.1 | 3306 | ONLINE | 100    | 1000            |
+| 2            | 172.17.0.3 | 3306 | ONLINE | 100    | 1000            |
+| 1            | 172.17.0.1 | 3306 | ONLINE | 100    | 1000            |
+| 1            | 172.17.0.2 | 3306 | ONLINE | 100    | 1000            |
++--------------+------------+------+--------+--------+-----------------+
+```
+Below user is used to connect to MySQL Servers through ProxySQL.
+so when every time same user connect to server , it will reach to default_hostgroup : 0 and default_schema =”employees”
+
+```
+mysql> select username,password,active,default_hostgroup,default_schema,max_connections from mysql_users;
++----------+----------+--------+-------------------+----------------+-----------------+
+| username | password | active | default_hostgroup | default_schema | max_connections |
++----------+----------+--------+-------------------+----------------+-----------------+
+| sysbench | sysbench | 1      | 0                 | employees      | 10000           |
++----------+----------+--------+-------------------+----------------+-----------------+
+```
+
+The reason why “use DB” doesn't through any error at ProxySQL client , because there are chances that selected DB is not present on default hostgroup for that user , but it is present on other hostgroup added behind same ProxySQL.
+
+In below example , we are looking for table “dept” which is present in “digital” database and database is present only on hostname “172.17.0.3”
+
+Query Rule is created to forward all queries on hostgroup : 2 which belongs to schema : digital
+
+```
+mysql> select rule_id,active,destination_hostgroup, apply,schemaname from mysql_query_rules;
++---------+--------+-----------------------+-------+------------+
+| rule_id | active | destination_hostgroup | apply | schemaname |
++---------+--------+-----------------------+-------+------------+
+| 1       | 1      | 0                     | 1     | employees  |
+| 2       | 1      | 2                     | 1     | digital    |
++---------+--------+-----------------------+-------+------------+
+
+```
+=======
