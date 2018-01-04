@@ -6,6 +6,6 @@ More information with example : [Connection pooling ](https://github.com/sysown/
 
 **2. How ProxySQL handle  `USE dbname` Command ?**
 
-Some user has raised issue asking, why `USE database` will always succeed in ProxySQL when database doesn't exist.
+Some user has raised issue asking, why `USE database` will always succeed in ProxySQL even when database doesn't exist.
 
 This document will explain , How ProxySQL deal with default schema and -D [dbname] : [USE databasename](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-2--use-dbname)
