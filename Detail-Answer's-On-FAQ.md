@@ -35,3 +35,7 @@ This is the workflow for connection pool :
 
 So with above given example :
 Number of idle connection in pool = (20 * 1000) / 100 = 200 Idle connection.
+
+
+
+### Question 2 : USE DBNAME
