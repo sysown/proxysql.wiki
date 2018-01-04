@@ -58,15 +58,15 @@ The reason why “USE DB” doesn't through any error at ProxySQL client , becau
 
 Please see below example: 
 
-Assume you have two servers, with one schema each behind same ProxySQL:
+Assume you have two servers with one schema each and both host behind same ProxySQL:
 
 ```
-employees DB on "172.17.0.1" [Hostgroup 0] 
-digital DB on "172.17.0.3" [Hostgroup 2] 
+employees DB on `172.17.0.1` [Hostgroup 0] 
+digital DB on `172.17.0.3` [Hostgroup 2] 
 ```
 
 
-- Client has `employees` database as default schema and ProxySQL forwarding all queries to "172.17.0.1".
+- User has `employees` database as default schema and ProxySQL forwarding all queries to `172.17.0.1`.
 - Now clients wants to run queries on `digital` schema but request cannot be executed on "172.17.0.1" because  digital Schema doesn't exist there.
 - In this case, ProxySQL will only reply OK to the client for "USE" command , and will wait for the client to sends a query. When the client sends a query, ProxySQL will decide what to do with it by checking the query rules, and if query rules match then it will send the request to "172.17.0.3".
 
