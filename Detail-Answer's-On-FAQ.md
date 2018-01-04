@@ -58,20 +58,18 @@ The reason why “USE DB” doesn't through any error at ProxySQL client , becau
 
 Please see below example: 
 
-Assume you have two servers with one schema each and both host behind same ProxySQL:
+Assume we have two servers with one schema each and both host behind same ProxySQL:
 
 ```
 employees DB on `172.17.0.1` [Hostgroup 0] 
 digital DB on `172.17.0.3` [Hostgroup 2] 
 ```
+1. User has `employees` database as default schema and ProxySQL forwarding all queries to `172.17.0.1`.
+2. Now user wants to run queries on `digital` schema but request cannot be executed on `172.17.0.1` because  `digital` Schema doesn't exist there.
+3. In this case, ProxySQL will only reply OK to the client for `USE` command , and will wait for the client to sends a query. When the client sends a query, ProxySQL will decide what to do with it by checking the query rules, and if query rules match then it will send the request to `172.17.0.3`.
 
 
-- User has `employees` database as default schema and ProxySQL forwarding all queries to `172.17.0.1`.
-- Now user wants to run queries on `digital` schema but request cannot be executed on `172.17.0.1` because  `digital` Schema doesn't exist there.
-- In this case, ProxySQL will only reply OK to the client for `USE` command , and will wait for the client to sends a query. When the client sends a query, ProxySQL will decide what to do with it by checking the query rules, and if query rules match then it will send the request to `172.17.0.3`.
-
-
-Three hosts are present and belonging to different host group.
+Two hosts are present and belonging to different host group.
 
 ```
 mysql> select hostgroup_id,hostname,port,status,weight,max_connections from mysql_servers;
@@ -80,8 +78,6 @@ mysql> select hostgroup_id,hostname,port,status,weight,max_connections from mysq
 +--------------+------------+------+--------+--------+-----------------+
 | 0            | 172.17.0.1 | 3306 | ONLINE | 100    | 1000            |
 | 2            | 172.17.0.3 | 3306 | ONLINE | 100    | 1000            |
-| 1            | 172.17.0.1 | 3306 | ONLINE | 100    | 1000            |
-| 1            | 172.17.0.2 | 3306 | ONLINE | 100    | 1000            |
 +--------------+------------+------+--------+--------+-----------------+
 ```
 User is used to connect to MySQL Servers through ProxySQL.
@@ -113,7 +109,7 @@ mysql> select rule_id,active,destination_hostgroup, apply,schemaname from mysql_
 ```
 
 
-Without any query rule :
+- Without any query rule :
 Query will hit on employees database on default host 172.17.0.1 2 and it fails due to DB not found.
 
 ```
@@ -127,7 +123,7 @@ ERROR 1049 (42000) at line 1: Unknown database 'digital'
 
 ```
 
-With query rule : It work successful
+- With query rule : It work successful
 1. Below query will hit the default host and default schema , which is employees DB on Host “172.17.0.1”
 2. Query rule get match because of `use digital` string found.
 3. After matching rule , next consecutive query will get reroute to server “172.17.0.3” and execution finished.
