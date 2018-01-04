@@ -1,0 +1,1 @@
+Moved to [Configuring ProxySQL](./Configuring-ProxySQL)
