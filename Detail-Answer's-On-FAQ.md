@@ -41,7 +41,7 @@ Number of idle connection in pool = (20 * 1000) / 100 = 200 Idle connection.
 ### Question 2 : USE DBNAME 
 
 `Answer` : Some users has raised question , why USE database will always succeed in ProxySQL even if database doesn't exist.
-          Issue reported on GitHub : https://github.com/sysown/proxysql/issues/876
+Issue reported on GitHub : https://github.com/sysown/proxysql/issues/876
 
 First think to note  : ProxySQL will never give error while executing "Use" Command , Error will arise during the execution of the query.(more details later on)
 
