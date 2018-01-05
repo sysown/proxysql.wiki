@@ -152,6 +152,24 @@ So the behaviour we are seeing is expected. `USE database` will always succeed, 
 
 ### Question 3 : Monitoring in ProxySQL
 
-`Answer`   : ProxySQL is quite unique in the way it performs failures detection: it can detect that a server is down not because its Monitoring system fails to check the status of a backend, but because queries are failing.
+`Answer`   : ProxySQL is quite unique when it performs failure detection: it can detect that a server is down not because its Monitoring system fails to check the status of a backend, but because queries are failing.
 That means that even if Monitor is disabled, ProxySQL is able to detect if a node is down when it tries to send queries to it.
+
+The core of ProxySQL works this way : (that means without Monitor enabled)
+
+1. Initially all nodes are online.
+2. when sending traffic to a node errors are generated, if more than `mysql-shun_on_failures` errors are generated in 1 second, the node is shunned for `mysql-shun_recovery_time_sec` seconds.
+3. After `mysql-shun_recovery_time_sec`, ProxySQL will bring the node back online and will try to send traffic to it
+4. If the condition described in point 2 happens again, the node is shunned again.
+
+One important thing to note about point 3 is that ProxySQL doesn't have a timer to bring the node back online after `mysql-shun_recovery_time_sec` seconds. The node is brought back online after `mysql-shun_recovery_time_sec` seconds only if there is activity in the connections pool for that specific hostgroup.
+
+All the above works without Monitor enabled!
+
+> Monitor module extends the functionality of the core of ProxySQL.
+
+For example, if there is a network issue, ProxySQL's core won't be able to understand if a database server is not replying because it is still running the query or because there is a network problem. Monitor will be able to detect this and inform ProxySQL's core that the backend seems unreachable.
+
+As said, this is not completely true.
+The core of ProxySQL can still detect that there is a problem if you send more traffic to ProxySQL and ProxySQL tries to open new connection to that backend. `connect()` will fail, and ProxySQL will shun that node. Although, the current connection won't be affected.
 
