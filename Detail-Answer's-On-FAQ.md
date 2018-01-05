@@ -150,3 +150,8 @@ root@8a9f96bb26f9:/#
 ```
 So the behaviour we are seeing is expected. `USE database` will always succeed, but the queries will fail until a valid schema is selected.
 
+### Question 3 : Monitoring in ProxySQL
+
+`Answer`   : ProxySQL is quite unique in the way it performs failures detection: it can detect that a server is down not because its Monitoring system fails to check the status of a backend, but because queries are failing.
+That means that even if Monitor is disabled, ProxySQL is able to detect if a node is down when it tries to send queries to it.
+
