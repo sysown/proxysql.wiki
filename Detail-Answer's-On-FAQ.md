@@ -152,7 +152,7 @@ So the behaviour we are seeing is expected. `USE database` will always succeed, 
 
 ### Question 3 : Monitoring in ProxySQL
 
-`Answer`   : ProxySQL is quite unique when it performs failure detection: it can detect that a server is down not because its Monitoring system fails to check the status of a backend, but because queries are failing.
+`Answer`   : ProxySQL is quite unique when it performs failure detection , It can detect that a server is down not because its Monitoring system fails to check the status of a backend, but because queries are failing.
 That means that even if Monitor is disabled, ProxySQL is able to detect if a node is down when it tries to send queries to it.
 
 The core of ProxySQL works this way : (that means without Monitor enabled)
