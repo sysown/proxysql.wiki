@@ -21,3 +21,17 @@ How to configure monitoring in ProxySQL: [Configure Monitoring](https://github.c
 And responsibilities has been documented: [here](https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration#configure-monitoring)
 
 More in detail : [click here ](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-3--monitoring-in-proxysql)
+
+
+**4. How ProxySQL handle database failover?**
+
+Important point to note that ProxySQL is an agent and it doesn't handle any kind of failover by its own.
+But it is developed to handle DB failovers initiated by external tools. 
+
+Below documents will explain how ProxySQL deal with failover to achieve high availability.
+
+[ ProxySQL and MHA integration](https://www.percona.com/blog/2016/09/13/proxysql-and-mha-integration/)
+
+[ProxySQL and mysqlrpladmin](https://planet.mysql.com/entry/?id=5992282)
+
+[Setup MHA](https://www.percona.com/blog/2016/09/02/mha-quickstart-guide/)
