@@ -13,6 +13,7 @@ This document will explain , How ProxySQL deal with default schema and -D [dbnam
 **3. Monitor module responsibilities more in details**
 
 The core of ProxySQL also observes success/failure of backend servers , but it has some limitation (More details later on)
+
 But the Monitor module extends the functionality of the core of ProxySQL.
 
 How to configure monitoring in ProxySQL: [Configure Monitoring](https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration#configure-monitoring)
