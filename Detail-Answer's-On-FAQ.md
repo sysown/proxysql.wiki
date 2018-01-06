@@ -173,3 +173,24 @@ For example, if there is a network issue, ProxySQL's core won't be able to under
 As said, this is not completely true.
 The core of ProxySQL can still detect that there is a problem if you send more traffic to ProxySQL and ProxySQL tries to open new connection to that backend. `connect()` will fail, and ProxySQL will shun that node. Although, the current connection won't be affected.
 
+### Question 5 : ProxySQL HA 
+
+`Answer` : No matter how highly available ProxySQL is, a crash is always possible due to unknown bugs.
+For this reason, ProxySQL has the ability to auto-restart by angel process in less than a second in case of failure .
+
+Below are some examples for how to integrate ProxySQL in our architectures.
+
+- One single ProxySQL instance
+- Multiple ProxySQL hosts
+- Multiple ProxySQL hosts + LB
+- One ProxySQL instance per application server
+- Silos approach
+- Keepalived + VIP + ProxySQL
+- Keepalived + VIP + LB
+- Keepalived + VIP + LVS
+- Multi-layer + Keepalived + VIP + LVS
+- Multi-layers
+- Silos + Multi-layers
+
+For reference : [slideshare](https://www.slideshare.net/Severalnines/webinar-slides-high-availability-in-proxysql?from_action=save)
+[webinar](https://www.youtube.com/watch?v=kzvazKEv4iY)
