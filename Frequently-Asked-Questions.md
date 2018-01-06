@@ -35,3 +35,12 @@ Below documents will explain how ProxySQL deal with failover to achieve high ava
 [ProxySQL and mysqlrpladmin](https://planet.mysql.com/entry/?id=5992282)
 
 [Setup MHA](https://www.percona.com/blog/2016/09/02/mha-quickstart-guide/)
+
+**5. How do we avoid the problem of ProxySQL being a single point of failure ?**
+
+ProxySQL itself doesn't have a built-in HA solution, but it is very easy to architecture its deployment in order to avoid SPOF.
+Few months back Percona published some articles where it is highlighted how to avoid single points of failure.
+https://www.percona.com/blog/2017/01/19/setup-proxysql-for-high-availability-not-single-point-failure/
+https://www.percona.com/blog/2016/09/16/consul-proxysql-mysql-ha/
+
+Few more example to implement MySQL HA (high-availability) solution : here
