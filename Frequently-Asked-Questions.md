@@ -42,6 +42,7 @@ ProxySQL itself doesn't have a built-in HA solution, but it is very easy to arch
 Few months back Percona published some articles where it is highlighted how to avoid single points of failure.
 
 https://www.percona.com/blog/2017/01/19/setup-proxysql-for-high-availability-not-single-point-failure/
+
 https://www.percona.com/blog/2016/09/16/consul-proxysql-mysql-ha/
 
 Few more example to implement MySQL HA (high-availability) solution : here
