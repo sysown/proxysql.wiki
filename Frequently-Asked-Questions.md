@@ -45,4 +45,4 @@ https://www.percona.com/blog/2017/01/19/setup-proxysql-for-high-availability-not
 
 https://www.percona.com/blog/2016/09/16/consul-proxysql-mysql-ha/
 
-Few more example to implement MySQL HA (high-availability) solution : here
+Few more example to implement MySQL HA (high-availability) solution : [here](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-5--proxysql-ha)
