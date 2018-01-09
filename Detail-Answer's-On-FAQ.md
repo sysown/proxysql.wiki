@@ -194,3 +194,26 @@ Below are some examples for how to integrate ProxySQL in our architectures.
 
 For reference : [slideshare](https://www.slideshare.net/Severalnines/webinar-slides-high-availability-in-proxysql?from_action=save)
 [webinar](https://www.youtube.com/watch?v=kzvazKEv4iY)
+
+
+### Question 6 : Mirroring in ProxySQL
+
+`Answer`   : 
+When we need a tool , To test our production queries on different or new platform we can make use of mirroning.
+
+This feature works similar to blackhole engine , It always execute query on server configured in `mirror_hostgroup` and log into its own binlogs.
+
+How to configure Mirroring : [In Detail](https://github.com/sysown/proxysql/blob/v1.4.3/doc/mirroring.md)
+
+Below are some use cases where you can actually take advantage of this feature without installing new plugin. 
+ 
+1. To test SQL queries performance on different MySQL forks (MySQL , Percona , MariaDB) :
+2. Try production queries on newer MySQL version [Validate SQL syntax]:
+3. Test `mysql_query_rules` configured in ProxySQL before making it live.
+
+How to validate MySQL queries : [Example](https://blog.pythian.com/using-proxysql-validate-mysql-updates/) 
+
+Important to note : ProxySQL mirroring should be only used for benchmarking ,testing, upgrade validation and any other activity that doesn't require correctness.
+The whole process is not free for a server , it increased CPU utilization on box. so if we have more number of ProxySQL configured, we can just configure mirroring on one-two proxy's to avoid extra cpu usage on every box.
+
+Benchmark test result : https://www.percona.com/blog/2017/05/25/proxysql-and-mirroring-what-about-it/
