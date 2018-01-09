@@ -46,3 +46,9 @@ https://www.percona.com/blog/2017/01/19/setup-proxysql-for-high-availability-not
 https://www.percona.com/blog/2016/09/16/consul-proxysql-mysql-ha/
 
 Few more example to implement MySQL HA (high-availability) solution : [here](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-5--proxysql-ha)
+
+**6. What is Mirroring in ProxySQL and when to use it ?**
+
+ProxySQL’s mirror feature allows us to send real application traffic to a completely separate server without touching the application.
+
+For more information: [In detail](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-6--mirroring-in-proxysql)
