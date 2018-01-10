@@ -54,13 +54,13 @@ ProxySQL’s mirror feature allows us to send real application traffic to a comp
 For more information: [In detail](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-6--mirroring-in-proxysql)
 
 
-**7. How to avoid performance drop , If you have multiple query rules inside `mysql_query_rule` ?**
+**7. How to use `flagIN`, `flagOUT`, `apply` to improve performance , If you have multiple query rules ?**
 
 If you have more query rules , Then all your queries has to match against all of them and this has serious impact on performance . How can we avoid that?
 
 `flagIN`, `flagOUT`, `apply` - It works together and apply logic into your rules so that even if you have more rules, you will get better performance.
 
-> flagIN, flagOUT, apply - these allow us to create "chains of rules" that get applied one after the other. An input flag
+> flagIN, flagOUT, apply - these allow us to create "chain of rules" that get applied one after the other. An input flag
 value is set to 0, and only rules with flagIN=0 are considered at the beginning. When a matching rule is found for a
 specific query, flagOUT is evaluated and if NOT NULL the query will be flagged with the specified flag in flagOUT. If
 flagOUT differs from flagIN , the query will exit the current chain and enters a new chain of rules having flagIN as the
@@ -68,3 +68,6 @@ new input flag. If flagOUT matches flagIN, the query will be re-evaluate again a
 This happens until there are no more matching rules, or apply is set to 1 (which means this is the last rule to be
 applied)
 
+Benchmark Result : [Too many query rules](https://www.percona.com/blog/2017/04/10/proxysql-rules-do-i-have-too-many/) 
+
+How to create chain of rules : [example ](https://www.percona.com/blog/2017/04/12/proxysql-applying-and-chaining-the-rules/)
