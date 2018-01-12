@@ -50,8 +50,8 @@ Other alias accepted:
 
 ## Using encrypted passwords
 
-ProxySQL supports hashed passwords, and a detailed description is available [here](Passwords-management)  
-In the examples below passwords are in clear text. Although this is acceptable for testing, it is not suitable for production. For production you should only use [hashed passwords](Passwords-management#hashed-passwords-and-authentication)
+ProxySQL supports hashed passwords, and a detailed description is available [here](Password-management)  
+In the examples below passwords are in clear text. Although this is acceptable for testing, it is not suitable for production. For production you should only use [hashed passwords](Password-management#hashed-passwords-and-authentication)
 
 ## Creating a new user
 
