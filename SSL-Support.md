@@ -3,6 +3,7 @@
 ProxySQL supports SSL connections to the backends since version v1.2.0e . Attempts to configure an older version will fails.
 
 **NOTE: SSL is supported only for backends. Clients cannot use use SSL to connect to ProxySQL**
+
 **NOTE2: As of v1.4.5, because ProxySQL uses mariadb-connector-c-2.3.1 only SSL/TLSv1.0 is supported right now: https://mariadb.com/kb/en/library/mariadb-connector-c-300-release-notes/.**
 
 To enabled SSL connections you need to:
