@@ -41,6 +41,8 @@ How to configure MHA [Setup MHA](https://www.percona.com/blog/2016/09/02/mha-qui
 ProxySQL itself doesn't have a built-in HA solution, but it is very easy to architecture its deployment in order to avoid SPOF.
 Few months back Percona published some articles where it is highlighted how to avoid single points of failure.
 
+http://proxysql.com/blog/multiple-proxysql-on-same-ports
+
 https://www.percona.com/blog/2017/01/19/setup-proxysql-for-high-availability-not-single-point-failure/
 
 https://www.percona.com/blog/2016/09/16/consul-proxysql-mysql-ha/
