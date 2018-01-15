@@ -73,3 +73,8 @@ applied)
 Benchmark Result : [Too many query rules](https://www.percona.com/blog/2017/04/10/proxysql-rules-do-i-have-too-many/) 
 
 How to create chain of rules : [example ](https://www.percona.com/blog/2017/04/12/proxysql-applying-and-chaining-the-rules/)
+
+
+**8. Any monitoring tool available to get statistic report for ProxySQL servers ?**
+
+This feature is documented in detail , Kindly refer [document](http://www.proxysql.com/blog/proxysql-http-server-initial-release) 
