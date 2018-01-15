@@ -78,3 +78,10 @@ How to create chain of rules : [example ](https://www.percona.com/blog/2017/04/1
 **8. Any monitoring tool available to get statistic report for ProxySQL servers ?**
 
 This feature is documented in detail , Kindly refer [document](http://www.proxysql.com/blog/proxysql-http-server-initial-release) 
+
+
+**9. How to manage ProxySQL configuration across multiple servers ?**
+
+Actually it is easy to reconfigure ProxySQL at runtime , we can use a variety of approaches.. like using a configuration management tool (Puppet, Chef, Ansible, Salt etc..) or a service discovery tools (Consul, Etcd, zookeeper) to automatically reconfigure ProxySQL if needed. 
+
+But now it got more simpler using [ProxySQL Cluster](http://proxysql.com/blog/proxysql-cluster)
