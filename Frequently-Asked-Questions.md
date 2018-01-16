@@ -85,3 +85,14 @@ This feature is documented in detail , Kindly refer [document](http://www.proxys
 Actually it is easy to reconfigure ProxySQL at runtime , we can use a variety of approaches.. like using a configuration management tool (Puppet, Chef, Ansible, Salt etc..) or a service discovery tools (Consul, Etcd, zookeeper) to automatically reconfigure ProxySQL if needed. 
 
 But now it got more simpler using [ProxySQL Cluster](http://proxysql.com/blog/proxysql-cluster)
+
+
+**10. How to gracefully shutdown ProxySQL process ?**
+
+kill is the right way to graceful shutdown of proxysql.
+
+When we execute `kill` command , Internally it send SIGTERM signal to ProxySQL process.
+
+*SIGTERM	15 - Software termination signal (sent by kill by default)* 
+
+More details : [click here](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-10--stopshutdown-proxysql) 
