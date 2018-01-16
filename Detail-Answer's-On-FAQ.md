@@ -217,3 +217,24 @@ Important to note : ProxySQL mirroring should be only used for benchmarking ,tes
 The whole process is not free for a server , it increased CPU utilization on box. so if we have more number of ProxySQL configured, we can just configure mirroring on one-two proxy's to avoid extra cpu usage on every box.
 
 Benchmark test result : https://www.percona.com/blog/2017/05/25/proxysql-and-mirroring-what-about-it/
+
+
+-----
+
+### Question 6 : Stop/Shutdown ProxySQL
+
+`Answer`   : 
+
+Once the process receives `SIGTERM` signal , a few different things can happen:
+
+- the process may stop immediately
+- the process may stop after a short delay after cleaning up resources
+- the process may keep running indefinitely
+
+The application can determine what it wants to do once a SIGTERM is received. While most applications will clean up their resources and stop, some may not.
+
+See what ProxySQL does with [Kill](https://github.com/sysown/proxysql/blob/v1.4.4/etc/init.d/proxysql#L109)
+
+`killall` - *kill processes by name*
+
+killall sends a signal to all processes running any of the specified commands . If no signal name is specified, SIGTERM is sent. To terminate all ProxySQL process (child and parent), enter : killall proxysql
