@@ -219,9 +219,7 @@ The whole process is not free for a server , it increased CPU utilization on box
 Benchmark test result : https://www.percona.com/blog/2017/05/25/proxysql-and-mirroring-what-about-it/
 
 
------
-
-### Question 6 : Stop/Shutdown ProxySQL
+### Question 10 : Stop/Shutdown ProxySQL
 
 `Answer`   : 
 
