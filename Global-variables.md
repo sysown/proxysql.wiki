@@ -1061,7 +1061,7 @@ The maximum number of TCP connections that the proxy can handle. After this numb
     </tr>
 </table>​
 
-### `max_stmts_per_connection`
+### `mysql-max_stmts_per_connection`
 
 The threshold for the number of statements that can be prepared on a backend connection before that connection is closed (prior to version 1.4.3) or reset (starting version 1.4.4). This is evaluated when a connection is returned to the connection pool.
 
