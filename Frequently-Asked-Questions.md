@@ -1,16 +1,16 @@
-**1. How to configure connection pooling in ProxySQL ?**
+### 1. How to configure connection pooling in ProxySQL ?**
 
 Variable has been documented here : [mysql-free_connections_pct](https://github.com/sysown/proxysql/wiki/Global-variables#mysql-free_connections_pct)
 
 More information with example : [Connection pooling ](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-1--connection-pooling-in-proxysql)
 
-**2. How ProxySQL handle  `USE dbname` Command ?**
+### 2. How ProxySQL handle  `USE dbname` Command ?**
 
 Some user has raised question asking, why `USE database` will always succeed in ProxySQL even when database doesn't exist.
 
 This document will explain , How ProxySQL deal with default schema and -D [dbname] : [USE databasename](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-2--use-dbname)
 
-**3. Monitor module responsibilities more in details**
+### 3. Monitor module responsibilities more in details**
 
 The core of ProxySQL also observes success/failure of backend servers , but it has some limitation (More details later on)
 
@@ -23,7 +23,7 @@ And responsibilities has been documented: [here](https://github.com/sysown/proxy
 More in detail : [click here ](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-3--monitoring-in-proxysql)
 
 
-**4. How ProxySQL handle database failover?**
+### 4. How ProxySQL handle database failover?**
 
 Important point to note that ProxySQL is an agent and it doesn't handle any kind of failover by its own.
 But it is developed to handle DB failovers initiated by external tools. 
@@ -36,7 +36,7 @@ ProxySQL + mysqlrpladmin [ProxySQL and mysqlrpladmin](https://planet.mysql.com/e
 
 How to configure MHA [Setup MHA](https://www.percona.com/blog/2016/09/02/mha-quickstart-guide/)
 
-**5. How do we avoid the problem of ProxySQL being a single point of failure ?**
+### 5. How do we avoid the problem of ProxySQL being a single point of failure ?**
 
 ProxySQL itself doesn't have a built-in HA solution, but it is very easy to architecture its deployment in order to avoid SPOF.
 Few months back Percona published some articles where it is highlighted how to avoid single points of failure.
@@ -49,14 +49,14 @@ https://www.percona.com/blog/2016/09/16/consul-proxysql-mysql-ha/
 
 Few more example to implement MySQL HA (high-availability) solution : [here](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-5--proxysql-ha)
 
-**6. What is Mirroring in ProxySQL and when to use it ?**
+### 6. What is Mirroring in ProxySQL and when to use it ?**
 
 ProxySQL’s mirror feature allows us to send real application traffic to a completely separate server without touching the application.
 
 For more information: [In detail](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-6--mirroring-in-proxysql)
 
 
-**7. How to use `flagIN`, `flagOUT`, `apply` to improve performance , If you have multiple query rules ?**
+### 7. How to use `flagIN`, `flagOUT`, `apply` to improve performance , If you have multiple query rules ?**
 
 If you have more query rules , Then all your queries has to match against all of them and this has serious impact on performance . How can we avoid that?
 
@@ -75,19 +75,19 @@ Benchmark Result : [Too many query rules](https://www.percona.com/blog/2017/04/1
 How to create chain of rules : [example ](https://www.percona.com/blog/2017/04/12/proxysql-applying-and-chaining-the-rules/)
 
 
-**8. Any monitoring tool available to get statistic report for ProxySQL servers ?**
+### 8. Any monitoring tool available to get statistic report for ProxySQL servers ?**
 
 This feature is documented in detail , Kindly refer [document](http://www.proxysql.com/blog/proxysql-http-server-initial-release) 
 
 
-**9. How to manage ProxySQL configuration across multiple servers ?**
+### 9. How to manage ProxySQL configuration across multiple servers ?**
 
 Actually it is easy to reconfigure ProxySQL at runtime , we can use a variety of approaches.. like using a configuration management tool (Puppet, Chef, Ansible, Salt etc..) or a service discovery tools (Consul, Etcd, zookeeper) to automatically reconfigure ProxySQL if needed. 
 
 But now it got more simpler using [ProxySQL Cluster](http://proxysql.com/blog/proxysql-cluster)
 
 
-**10. How to gracefully shutdown ProxySQL process ?**
+### 10. How to gracefully shutdown ProxySQL process ?**
 
 kill is the right way to graceful shutdown of proxysql.
 
@@ -98,7 +98,7 @@ When we execute `kill` command , Internally it send SIGTERM signal to ProxySQL p
 More details : [click here](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-10--stopshutdown-proxysql) 
 
 
-**10. No Hostgrop 0 has been configured , then why we get "Max connect timeout reached while reaching hostgroup 0 after 10000ms"  ?**
+### 11. No Hostgrop 0 has been configured , then why we get "Max connect timeout reached while reaching hostgroup 0 after 10000ms"  ?**
 
 This is how MySQL Query Rules work while selecting hostgroups.
 
