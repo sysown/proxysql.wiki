@@ -96,3 +96,6 @@ When we execute `kill` command , Internally it send SIGTERM signal to ProxySQL p
 *SIGTERM	15 - Software termination signal (sent by kill by default)* 
 
 More details : [click here](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-10--stopshutdown-proxysql) 
+
+
+**10. No Hostgrop 0 has been configured , then why we get "Max connect timeout reached while reaching hostgroup 0 after 10000ms"  ?**
