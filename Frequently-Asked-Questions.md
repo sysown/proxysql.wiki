@@ -99,3 +99,11 @@ More details : [click here](https://github.com/sysown/proxysql/wiki/Detail-Answe
 
 
 **10. No Hostgrop 0 has been configured , then why we get "Max connect timeout reached while reaching hostgroup 0 after 10000ms"  ?**
+
+This is how MySQL Query Rules work while selecting hostgroups.
+
+1. When you set any query rules inside table `mysql_query_rules` , Then your query get analyzed by the Query Processor to decide which destination hostgroup it should forward. (according to mysql_query_rules.destination_hostgroup)
+
+2. When your Query Processor doesn't find any query matching to query rule then the default hostgroup for the specific user is applied (according to mysql_users.default_hostgroup)
+
+Example : [Default Hostgroup for User](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-11--configure-default-hostgroup)
