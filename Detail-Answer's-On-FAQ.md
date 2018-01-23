@@ -236,3 +236,48 @@ See what ProxySQL does with [Kill](https://github.com/sysown/proxysql/blob/v1.4.
 `killall` - *kill processes by name*
 
 killall sends a signal to all processes running any of the specified commands . If no signal name is specified, SIGTERM is sent. To terminate all ProxySQL process (child and parent), enter : killall proxysql
+
+
+### Question 11 : Configure Default Hostgroup. 
+
+`Answer`   : : In below example user doesn't have any host configured for `hostgroup 0`
+
+```
+mysql> select hostgroup_id,hostname,port,status,weight from mysql_servers;
++--------------+------------+------+--------+--------+
+| hostgroup_id | hostname   | port | status | weight |
++--------------+------------+------+--------+--------+
+| 2            | 172.17.0.2 | 3306 | ONLINE | 100    |
+| 3            | 172.17.0.3 | 3306 | ONLINE | 100    |
+| 1            | 172.17.0.1 | 3306 | ONLINE | 100    |
++--------------+------------+------+--------+--------+
+
+ mysql> select * from mysql_replication_hostgroups;
++------------------+------------------+---------+
+| writer_hostgroup | reader_hostgroup | comment |
++------------------+------------------+---------+
+| 1                | 2                | stag1   |
++------------------+------------------+---------+
+
+mysql> select rule_id, match_digest,destination_hostgroup,apply from mysql_query_rules;
++---------+---------------------+-----------------------+-------+
+| rule_id | match_digest        | destination_hostgroup | apply |
++---------+---------------------+-----------------------+-------+
+| 11      | ^SELECT.*           | 2                     | 0     |
+| 12      | ^SELECT.*FOR UPDATE | 1                     | 1     |
++---------+---------------------+-----------------------+-------+
+```
+But still user facing error : 
+> Max connect timeout reached while reaching hostgroup 0 after 10000ms
+
+This is because user forgot to change default_hostgroup in mysql_users.
+```
+mysql> select username,password,active,default_hostgroup,default_schema,max_connections, max_connections from mysql_users;
++----------+----------+--------+-------------------+----------------+-----------------+-----------------+
+| username | password | active | default_hostgroup | default_schema | max_connections | max_connections |
++----------+----------+--------+-------------------+----------------+-----------------+-----------------+
+| sysbench | sysbench | 1      | 0                 | NULL           | 10000           | 10000           |
++----------+----------+--------+-------------------+----------------+-----------------+-----------------+
+1 row in set (0.00 sec)
+```
+
