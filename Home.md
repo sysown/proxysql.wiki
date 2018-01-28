@@ -35,7 +35,7 @@ Adding repository:
 cat <<EOF | tee /etc/yum.repos.d/proxysql.repo
 [proxysql_repo]
 name= ProxySQL YUM repository
-baseurl=http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/$releasever
+baseurl=http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/\$releasever
 gpgcheck=1
 gpgkey=http://repo.proxysql.com/ProxySQL/repo_pub_key
 EOF
