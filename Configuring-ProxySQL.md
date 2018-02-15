@@ -181,6 +181,8 @@ For handling admin variables:
   * loads admin variables from the on-disk database to the in-memory database
 * [4] SAVE ADMIN VARIABLES FROM MEMORY / SAVE ADMIN VARIABLES TO DISK
   * persists the admin variables from the in-memory database to the on-disk database
+* [5] LOAD ADMIN VARIABLES FROM CONFIG
+  * loads the configuration file admin variables into the in-memory database
 
 Note: the above commands allow the following shortcuts:
 * **MEM** for **MEMORY**
