@@ -177,7 +177,7 @@ Create Table: CREATE TABLE mysql_query_rules (
 
 The fields have the following semantics:
 * `rule_id` - the unique id of the rule. Rules are processed in rule_id order
-* `active` - only rules with active=1 will be considered by the query processing module
+* `active` - only rules with active=1 will be considered by the query processing module and only active rules are loaded into runtime. 
 * `username` - filtering criteria matching username. If is non-NULL, a query will match only if the connection is made with the correct username
 * `schemaname` - filtering criteria matching schemaname. If is non-NULL, a query will match only if the connection uses `schemaname` as default schema (in mariadb/mysql schemaname is equivalent to databasename)
 * `flagIN`, `flagOUT`, `apply` - these allow us to create "chains of rules" that get applied one after the other. An input flag value is set to 0, and only rules with flagIN=0 are considered at the beginning. When a matching rule is found for a specific query, flagOUT is evaluated and if NOT NULL the query will be flagged with the specified flag in flagOUT. If flagOUT differs from flagIN , the query will exit the current chain and enters a new chain of rules having flagIN as the new input flag. If flagOUT matches flagIN, the query will be re-evaluate again against the first rule with said flagIN. This happens until there are no more matching rules, or apply is set to 1 (which means this is the last rule to be applied)
