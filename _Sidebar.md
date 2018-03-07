@@ -26,3 +26,4 @@
 - [Packaging](Packaging)
 - [Design Goals](Design-Goals)
 - [FAQ](FAQ)
+  - [Frequently Asked Questions](Frequently-Asked-Questions)
