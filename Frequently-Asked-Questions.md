@@ -52,6 +52,7 @@ Few more example to implement MySQL HA (high-availability) solution : [here](htt
 ### 6. What is Mirroring in ProxySQL and when to use it ?**
 
 ProxySQL’s mirror feature allows us to send real application traffic to a completely separate server without touching the application.
+Mirroring functionality is not like replication topology in MySQL , But it has some use cases. 
 
 For more information: [In detail](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-6--mirroring-in-proxysql)
 
