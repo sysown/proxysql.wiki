@@ -107,3 +107,25 @@ This is how MySQL Query Rules work while selecting hostgroups.
 2. When your Query Processor doesn't find any query matching to query rule then the default hostgroup for the specific user is applied (according to mysql_users.default_hostgroup)
 
 Example : [Default Hostgroup for User](https://github.com/sysown/proxysql/wiki/Detail-Answer's-On-FAQ#question-11--configure-default-hostgroup)
+
+### 12. What is Multiplexing and How it works (enable/disable) ?**
+
+Multiplexing - Reduce the number of connections against mysqld.
+Many clients connections (tens of thousands) can use few backend connections (few hundreds)
+So there is possibility that the requests coming from a single client are evenly distributed among all the backends of the same hostgroup. 
+
+But at same time ProxySQL understand the requirement of transactions execution.
+if a transaction is running then multiplexing will get disabled until the transaction would rollback or commit.
+So in that case , ProxySQL make clients to remember the backend and execute all queries on same backend server.
+
+Default value for `mysql-multiplexing` is true
+```
+mysql> select * from global_variables where variable_name like '%multiplexing%';
++--------------------+----------------+
+| variable_name      | variable_value |
++--------------------+----------------+
+| mysql-multiplexing | true           |
++--------------------+----------------+
+1 row in set (0.01 sec)
+```
+More on multiplexing : [Here](https://github.com/sysown/proxysql/wiki/Multiplexing)  
