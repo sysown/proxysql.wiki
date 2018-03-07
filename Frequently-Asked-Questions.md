@@ -155,7 +155,7 @@ This feature is depend on reader/writer hostgroup which we configured in table `
 
 Note : `LOAD MYSQL SERVERS TO RUNTIME` processes both `mysql_servers` and `mysql_replication_hostgroups` tables.
 
-### 15. How can I kill a frontend connection ? 
+### 15. How can I kill a connection ? 
 
 You can find the processlist information in the ProxySQL Admin stats table by executing `select * from stats_mysql_processlist;`. This table contains the following fields
 
