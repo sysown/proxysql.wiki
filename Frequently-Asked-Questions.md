@@ -140,3 +140,16 @@ proxysql --initial -f -c /etc/proxysql.cnf
 ```
 
 Few things you should know before using this flag : [Initial flag](https://github.com/sysown/proxysql/wiki/Configuring-ProxySQL#startup) 
+
+
+### 14. Why entries in mysql_servers get duplicated ? 
+
+Few user raised question on why writer host get duplicates into reader hostgroup.
+
+Okay , So this behaviour is intensional !
+Ans it is controlled by `mysql-monitor_writer_is_also_reader` in [Monitor Module](https://github.com/sysown/proxysql/wiki/Monitor-Module)
+
+When we load `MYSQL SERVERS` , Our writer host also get configured in reader hostgroup automatically by ProxySQL to handle all those queries which are redirected to reader hostgroup in case no slaves are online.
+This feature is depend on reader/writer hostgroup which we configured in table `mysql_replication_hostgroups`.
+
+Note : `LOAD MYSQL SERVERS TO RUNTIME` processes both `mysql_servers` and `mysql_replication_hostgroups` tables.
