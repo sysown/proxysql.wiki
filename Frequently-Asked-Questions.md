@@ -154,3 +154,30 @@ When we load `MYSQL SERVERS` , Our writer host also get configured in reader hos
 This feature is depend on reader/writer hostgroup which we configured in table `mysql_replication_hostgroups`.
 
 Note : `LOAD MYSQL SERVERS TO RUNTIME` processes both `mysql_servers` and `mysql_replication_hostgroups` tables.
+
+### 15. How can I kill a frontend connection ? 
+
+You can find the processlist information in the ProxySQL Admin stats table by executing `select * from stats_mysql_processlist;`. This table contains the following fields
+
+```
+  ThreadID: Thread Identifier
+ SessionID: Session Identifier
+      user: Authentication User
+        db: Connected Database
+  cli_host: Client host / IP
+  cli_port: Client port
+ hostgroup: Hostgroup Identifier
+l_srv_host: Listening host / IP (ProxySQL)
+l_srv_port: Listening port (ProxySQL
+  srv_host: MySQL host / IP (Backend MySQL instance)
+  srv_port: MySQL port (Backend MySQL instance)
+   command: Command State
+   time_ms: Execution time
+      info: SQL Statement executing
+```
+
+From here you can identify the `SessionID` and `KILL CONNECTION` e.g.:
+
+```
+ProxySQL Admin> KILL CONNECTION 1; 
+```
