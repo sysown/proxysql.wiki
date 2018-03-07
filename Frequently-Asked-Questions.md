@@ -128,4 +128,15 @@ mysql> select * from global_variables where variable_name like '%multiplexing%';
 +--------------------+----------------+
 1 row in set (0.01 sec)
 ```
-More on multiplexing : [Here](https://github.com/sysown/proxysql/wiki/Multiplexing)  
+More on multiplexing : [Here](https://github.com/sysown/proxysql/wiki/Multiplexing)
+
+### 13. How to configure ProxySQL using config file ?
+
+Yes , Option is available to start proxysql from config file using `--initial` flag.
+
+Example : 
+```
+proxysql --initial -f -c /etc/proxysql.cnf
+```
+
+Few things you should know before using this flag : [Initial flag](https://github.com/sysown/proxysql/wiki/Configuring-ProxySQL#startup) 
