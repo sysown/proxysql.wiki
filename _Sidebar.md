@@ -27,3 +27,4 @@
 - [Design Goals](Design-Goals)
 - [FAQ](FAQ)
   - [Frequently Asked Questions](Frequently-Asked-Questions)
+     - [FAQ Answer's In Detail](Detail-Answer's-On-FAQ)
