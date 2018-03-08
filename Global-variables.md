@@ -1371,6 +1371,39 @@ How long the Monitor module will wait for a ping reply.
     </tr>
 </table>​
 
+### `mysql-monitor_read_only_max_timeout_count`
+
+When the monitor thread performs a read_only check, AND the check exceeds `mysql-monitor_read_only_timeout`, repeat the read_only check up to `mysql-monitor_read_only_max_timeout_count` times before setting the slave to OFFLINE HARD.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_read_only_max_timeout_count</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>3</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>999999</td>
+    </tr>
+</table>​
+
 ### `mysql-monitor_query_interval`
 
 Currently unused. Will be used by the Monitor module in order to collect data about the global status of the backend servers.
