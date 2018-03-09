@@ -201,7 +201,7 @@ The fields have the following semantics:
 * `sticky_conn` - not implemented yet
 * `multiplex` - If 0, multiplex will be disabled. If 1, multiplex could be re-enabled if there are is not any other conditions preventing this (like user variables or transactions). If 2, multiplexing is not disabled for just the current query. See [wiki](./Multiplexing#ad-hoc-enabledisable-of-multiplexing) Default is `NULL`, thus not modifying multiplexing policies
 * `log` - query will be logged
-* `apply` - when set to `1` no further queries will be evaluated after this rule is matched and processed (note: `mysql_query_rules_fast_routing` rules will not be evaluated afterwards
+* `apply` - when set to `1` no further queries will be evaluated after this rule is matched and processed (note: `mysql_query_rules_fast_routing` rules will not be evaluated afterwards)
 * `comment` - free form text field, usable for a descriptive comment of the query rule
 
 ### mysql_query_rules_fast_routing
