@@ -137,7 +137,7 @@ Note: users in `mysql_users` shouldn't be used also for `admin-admin_credentials
 
 ### mysql_query_rules
 
-Table `mysql_query_rules` defines [routing policies and attributes](MySQL-Query-Rules).
+Table `mysql_query_rules` defines routing policies and attributes.
 ```mysql
 Admin> SHOW CREATE TABLE mysql_query_rules\G
 *************************** 1. row ***************************
@@ -201,6 +201,30 @@ The fields have the following semantics:
 * `sticky_conn` - not implemented yet
 * `multiplex` - If 0, multiplex will be disabled. If 1, multiplex could be re-enabled if there are is not any other conditions preventing this (like user variables or transactions). If 2, multiplexing is not disabled for just the current query. See [wiki](./Multiplexing#ad-hoc-enabledisable-of-multiplexing) Default is `NULL`, thus not modifying multiplexing policies
 * `log` - query will be logged
+* `comment` - free form text field, usable for a descriptive comment of the query rule
+
+### mysql_query_rules_fast_routing
+
+Table `mysql_query_rules_fast_routing` is an extension of mysql_query_rules and is evaluated afterwards for fast routing policies and attributes (**only available in ProxySQL 1.4.7+**).
+```mysql
+Admin> SHOW CREATE TABLE mysql_query_rules_fast_routing\G
+*************************** 1. row ***************************
+       table: mysql_query_rules_fast_routing
+Create Table: CREATE TABLE mysql_query_rules_fast_routing (
+    username VARCHAR NOT NULL,
+    schemaname VARCHAR NOT NULL,
+    flagIN INT NOT NULL DEFAULT 0,
+    destination_hostgroup INT CHECK (destination_hostgroup >= 0) NOT NULL,
+    comment VARCHAR NOT NULL,
+    PRIMARY KEY (username, schemaname, flagIN) )
+1 row in set (0,00 sec)
+```
+
+The fields have the following semantics:
+* `username` - filtering criteria matching username, a query will match only if the connection is made with the correct username
+* `schemaname` - filtering criteria matching schemaname, a query will match only if the connection uses `schemaname` as default schema (in mariadb/mysql schemaname this is equivalent to databasename)
+* `flagIN` - evaluated in the same way as `flagin` is in `mysql_query_rules` and correlates to the `flagout` / `apply` specified in the `mysql_query_rules` table
+* `destination_hostgroup` - route matched queries to this hostgroup. This happens unless there is a started transaction and the logged in user has the transaction_persistent flag set to 1 (see `mysql_users` table)
 * `comment` - free form text field, usable for a descriptive comment of the query rule
 
 ### global_variables
