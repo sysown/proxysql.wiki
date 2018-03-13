@@ -181,3 +181,23 @@ From here you can identify the `SessionID` and `KILL CONNECTION` e.g.:
 ```
 ProxySQL Admin> KILL CONNECTION 1; 
 ```
+
+### 16. When query routing get disable?
+
+When we enable `transaction_persistent` for specific user and application execute `transactions` , it will always use same host to execute all queries to get more accurate result.
+To achieve this it disable query routing.
+
+```
+Admin> SELECT username, default_hostgroup, transaction_persistent, fast_forward FROM mysql_users;
++----------+-------------------+------------------------+--------------+
+| username | default_hostgroup | transaction_persistent | fast_forward |
++----------+-------------------+------------------------+--------------+
+| root     | 0                 | 1                      | 0            |
++----------+-------------------+------------------------+--------------+
+```
+
+More Detail : [Example](https://github.com/sysown/proxysql/wiki/Users-configuration#disabling-routing-across-hostgroups-once-a-transaction-has-started-for-a-specific-user)
+ 
+Note - By default sysbench use `transactions` and `prepared statements`.
+To disable transactions and ps make use of `--oltp-test-mode=nontrx` and `--db-ps-mode=disable` respectively.
+ 
