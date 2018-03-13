@@ -4,6 +4,7 @@ Mirroring in ProxySQL should be considered experimental:
 * specifications can change at any time.
 * this hasn't been extensively tested
 * upgrades from previous versions that do not support mirroring will lose any previously defined query rules
+* It doesn't support prepared statements
 
 ### Extensions to mysql_query_rules
 
@@ -524,5 +525,3 @@ Great! We know that the query was rewritten, but actually not sent anywhere:
 * `sum_time=0` because the response was immediate
 * `hostgroup=-1` has the special meaning of "not sent anywhere"
 
-
-Note : ProxySQL Mirroring doesn't support prepared statements. If you are running sysbench test don't forget to add `--db-ps-mode=disable`
