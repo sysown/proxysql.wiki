@@ -523,3 +523,6 @@ Admin> SELECT * from stats_mysql_query_rules;                                   
 Great! We know that the query was rewritten, but actually not sent anywhere:
 * `sum_time=0` because the response was immediate
 * `hostgroup=-1` has the special meaning of "not sent anywhere"
+
+
+Note : ProxySQL Mirroring doesn't support prepared statements. If you are running sysbench test don't forget to add `--db-ps-mode=disable`
