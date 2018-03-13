@@ -217,6 +217,9 @@ How to validate MySQL queries : [Example](https://blog.pythian.com/using-proxysq
 Important to note : ProxySQL mirroring should be only used for benchmarking ,testing, upgrade validation and any other activity that doesn't require correctness.
 The whole process is not free for a server , it increased CPU utilization on box. so if we have more number of ProxySQL configured, we can just configure mirroring on one-two proxy's to avoid extra cpu usage on every box.
 
+
+Note : ProxySQL Mirroring doesn't support prepared statements. If you are running sysbench test don't forget to add `--db-ps-mode=disable`
+
 Benchmark test result : https://www.percona.com/blog/2017/05/25/proxysql-and-mirroring-what-about-it/
 
 
