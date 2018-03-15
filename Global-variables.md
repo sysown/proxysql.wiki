@@ -10,7 +10,7 @@ Also, there are 2 types of global variables, depending on which part of ProxySQL
 * admin variables, which control the behaviour of the admin interface. Their names begin with the token "admin-"
 * mysql variables, which control the MySQL functionality of the proxy. Their names begin with the token "mysql-"
 
-These global variables are stored in a per-thread fashion inside of the proxy in order to speed up access to them, as they are used extremely frequently. They control the behaviour of the proxy in terms of memory footprint or the number of connections accepted, and other essential aspects. Whenever a `LOAD MYSQL VARIABLES TO RUNTIME` command is issued, all the threads using the variables are notified that they have to update their values.
+These global variables are stored in a per-thread fashion inside of the proxy in order to speed up access to them, as they are used extremely frequently. They control the behaviour of the proxy in terms of memory footprint or the number of connections accepted, and other essential aspects. Whenever a `LOAD MYSQL VARIABLES TO RUNTIME` or `LOAD ADMIN VARIABLES TO RUNTIME` command is issued, all the threads using the mysql or admin variables are notified that they have to update their values.
 
 To change the value of a global variable either use an `UPDATE` statement:
 ```
