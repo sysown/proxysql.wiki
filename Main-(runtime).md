@@ -28,6 +28,15 @@ Admin> SHOW TABLES FROM main;
 
 # Key Configuration Tables
 
+- [MySQL Servers](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_servers)
+- [MySQL Replication Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_replication_hostsgroups)
+- [MySQL Query Rules](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules)
+- [MySQL Query Rules Fast Routing](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules_fast_routing)
+- [Global Variables](https://github.com/sysown/proxysql/wiki/Main-(runtime)#global_variables)
+- [Scheduler](https://github.com/sysown/proxysql/wiki/Main-(runtime)#scheduler)
+- [MySQL Collations](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_collations)
+- [Runtime Tables](https://github.com/sysown/proxysql/wiki/Main-(runtime)#runtime-tables)
+
 ### mysql_servers
 
 Table `mysql_servers` defines all the MySQL servers:
