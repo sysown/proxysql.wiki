@@ -1,4 +1,4 @@
-# SSL configuration
+# SSL configuration for backends
 
 ProxySQL supports SSL connections to the backends since version v1.2.0e . Attempts to configure an older version will fails.
 
@@ -103,3 +103,39 @@ Query OK, 58 rows affected (0.00 sec)
 
 
 Happy SSLing!
+
+
+# SSL configuration for frontends
+
+Available since 2.0, and enabled by default.
+
+Supported protocol:
+```
+SSLv2
+SSLv3
+TLSv1
+TLSv1.1
+TLSv1.2
+```
+Supported ciphers:
+```
+DHE-RSA-AES256-GCM-SHA384
+DHE-RSA-AES256-SHA256
+DHE-RSA-AES256-SHA
+DHE-RSA-CAMELLIA256-SHA
+AES256-GCM-SHA384
+AES256-SHA256
+AES256-SHA
+CAMELLIA256-SHA
+DHE-RSA-AES128-GCM-SHA256
+DHE-RSA-AES128-SHA256
+DHE-RSA-AES128-SHA
+DHE-RSA-SEED-SHA
+DHE-RSA-CAMELLIA128-SHA
+AES128-GCM-SHA256
+AES128-SHA256
+AES128-SHA
+SEED-SHA
+CAMELLIA128-SHA
+DES-CBC3-SHA
+```
