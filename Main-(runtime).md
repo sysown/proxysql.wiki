@@ -140,6 +140,8 @@ Fast forward notes:
 * it doesn't require a different port : full features proxy logic and "fast forward" logic is implemented in the same code/module
 * fast forward is implemented on a per-user basis : depending from the user that connects to ProxySQL , fast forward is enabled or disabled
 * fast forward algorithm is enabled after authentication : the client still authenticates to ProxySQL, and ProxySQL will create a connection when the client will start sending traffic. This means that connections' errors are still handled during connect phase.
+* fast forward does NOT support SSL
+* if using compression, it must be enabled in both ends
 
 Note: users in `mysql_users` shouldn't be used also for `admin-admin_credentials` and `admin-stats_credentials`
 
