@@ -31,11 +31,11 @@ These exceptions are hardcooded because many applications run these in every con
 
 * use of `SQL_CALC_FOUND_ROWS`
 
-If a query contains `SQL_CALC_FOUND_ROWS`, multiplexing is disabled and is never enabled again.
+If a query contains `SQL_CALC_FOUND_ROWS`, multiplexing is disabled and is never enabled again on the connection.
 
-* temporary table
+* Temporary tables
 
-- If `CREATE TEMPORARY TABLE` is executed, multiplexing is disabled and is never enabled again.
+If `CREATE TEMPORARY TABLE` is executed, multiplexing is disabled and is never enabled again on the connection.
 
 * use of `PREPARE`
 
