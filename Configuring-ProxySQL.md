@@ -212,7 +212,7 @@ SAVE ADMIN VARIABLES TO DISK;
 
 # Troubleshooting
 
-Note that final validation is only done when values are loaded to runtime. You cam set a value that won't rais any kind of warning or error when saved to memory, or even saved to disk. Change are however reverted to their previously saved state when a load to runtime is executed.  In this occurs you should check the defined error log. 
+Note that final validation is only done when values are loaded to runtime. You can set a value that won't raise any kind of warning or error when saved to memory, or even saved to disk. Changes are however reverted to their previously saved state when a load to runtime is executed.  If this occurs you should check the defined error log. 
 
 For example, 
 ```[WARNING] Impossible to set variable monitor_read_only_interval with value "0". Resetting to current "1500".```
