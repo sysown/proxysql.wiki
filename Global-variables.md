@@ -1030,7 +1030,7 @@ Threshold for counting queries passing through the proxy as 'slow'. The total nu
 
 ### `mysql-max_connections`
 
-The maximum number of TCP connections that the proxy can handle. After this number is reached, new connections will be rejected with the `#HY000` error, and the error message `Too many connections`.
+The maximum number of client connections that the proxy can handle. After this number is reached, new connections will be rejected with the `#HY000` error, and the error message `Too many connections`.
 
 <table>
     <tr>
@@ -1049,7 +1049,7 @@ The maximum number of TCP connections that the proxy can handle. After this numb
     </tr>
     <tr>
         <td><b>Default</b></td>
-        <td>10000</td>
+        <td>2048</td>
     </tr>
     <tr>
         <td><b>Minimum</b></td>
