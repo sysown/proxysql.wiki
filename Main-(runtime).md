@@ -77,9 +77,9 @@ The fields have the following semantics:
 * `max_latency_ms` - ping time is regularly monitored. If a host has a ping time greater than `max_latency_ms` it is excluded from the connection pool (although the server stays *ONLINE*)
 * `comment` - text field that can be used for any purposed defined by the user. Could be a description of what the host stores, a reminder of when the host was added or disabled, or a JSON processed by some checker script.
 
-### mysql_replication_hostsgroups
+### mysql_replication_hostgroups
 
-Table `mysql_replication_hostsgroups` defines [replication hostgroups](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#mysql_replication_hostgroups).
+Table `mysql_replication_hostgroups` defines [replication hostgroups](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#mysql_replication_hostgroups).
 
 
 ```mysql
