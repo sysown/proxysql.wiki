@@ -200,13 +200,13 @@ As an optimization, Purging thread doesn't perform any purging if the current me
 
 ### Limitations
 
-There are currently multiple knows limitations in Query Cache.  
+There are currently multiple known limitations in Query Cache.  
 Some are simple to implement, other less.  
 There is not a defined priority list: and priorites will be defined based on user requests.
 
 Current known limitations:
 * it is not possible to define query cache invalidation other than by cache_ttl;
-* it doesn't exist a command to immediately purge the whole content of the query cache
+* there is no command to immediately purge the whole content of the query cache
 * `mysql-query_cache_size_MB` is not stricly enforced, but only used a metrics to trigger automatic purging of expired entries;
 * although `access_ms` is recorded, it is not used as a metric to expire unused metric when `mysql-query_cache_size_MB` is achieved;
 * Query Cache does not support Prepared Statements.
