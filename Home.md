@@ -109,6 +109,8 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 Admin>
 ```
 
+note: If your MySQL client version is version 8.04 or higher add `--default-auth=mysql_native_password` to the above command to connect to the admin interface.
+
 Once connected to the admin interface, you will have a list of databases and tables at your disposal that can be queried using the SQL language:
 ```mysql
 Admin> SHOW DATABASES;
