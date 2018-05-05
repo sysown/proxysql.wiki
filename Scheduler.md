@@ -10,7 +10,7 @@ Scheduler allows ProxySQL to run custom scripts at regular interval for multiple
 
 ## Implementation
 
-The current implementation is suppsted by two tables:
+The current implementation is supported by two tables:
 ```sql
 Admin> SHOW TABLES LIKE '%scheduler%';
 +-------------------+
