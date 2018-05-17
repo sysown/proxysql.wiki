@@ -662,7 +662,7 @@ Admin> SELECT hostgroup hg, sum_time, count_star, digest_text FROM stats_mysql_q
 11 rows in set (0.00 sec)
 ```
 
-As expected, the top 2 queries are not sent to hostgroup2 (the slaves).
+As expected, the top 2 queries are sent to hostgroup2 (the slaves).
 Table `stats_mysql_query_digest` allows to aggregate results, for example:
 
 ``` sql
