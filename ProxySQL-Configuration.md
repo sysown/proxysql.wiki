@@ -731,7 +731,7 @@ Admin> SELECT hostgroup hg, sum_time, count_star, digest_text FROM stats_mysql_q
 It is possible to see that what used to be the top 2 queries and being sent to the hostgroup2 , now:
 * they are still sent to hostgroup2
 * if they present in the query cache, they aren’t sent to any hostgroup and marked with a special hostgroup -1
-* tthe total execution time for the queries cached is 0 (this means that the request was served within the same events loop
+* tthe total execution time for the queries cached is 0 (this means that the request was served within the same events loop)
 
 Note: currently it is not possible to define the maximum amount of memory used by the query cache, neither is possible to force a selective or complete flush of the query cache.
 Right now, it is possible to control the memory footprint and the life of result set only through `cache_ttl` in `mysql_query_rules` : choose `cache_ttl` wisely until more control over query cache will be available.
