@@ -151,7 +151,8 @@ Query OK, 1 row affected (0.00 sec)
 Admin> INSERT INTO mysql_query_rules (rule_id,active,match_pattern,destination_hostgroup,mirror_hostgroup,apply) VALUES (5,1,'^SELECT',1,2,1);
 Query OK, 1 row affected (0.00 sec)
 
-Admin> LOAD MYSQL QUERY RULES TO RUNTIME;                                                                                                                                 Query OK, 0 rows affected (0.00 sec)
+Admin> LOAD MYSQL QUERY RULES TO RUNTIME;
+Query OK, 0 rows affected (0.00 sec)
 ```
 
 We also empty `stats_mysql_query_digest` to have a fresh stats:
