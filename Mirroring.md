@@ -375,7 +375,8 @@ Although mirroring wasn't initially designed for that, it can answer this questi
 
 In this example, we will write a rule to match all the `SELECT` , "mirror" them , and try to rewrite them .
 ``` sql
-Admin> DELETE FROM mysql_query_rules;                                                                                                                                        Query OK, 2 rows affected (0.00 sec)
+Admin> DELETE FROM mysql_query_rules;
+Query OK, 2 rows affected (0.00 sec)
 
 Admin> INSERT INTO mysql_query_rules (rule_id,active,match_pattern,destination_hostgroup,mirror_flagOUT,apply) VALUES (5,1,'^SELECT ',2,100,1);
 Query OK, 1 row affected (0.00 sec)
