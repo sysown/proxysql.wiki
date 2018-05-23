@@ -9,10 +9,10 @@ Although external caching is very efficient, it requires development efforts and
 
 ## Caching on the wire
 
-ProxySQL introduced a new paradigma to query caching. According to configuration (details below) resultsets are cached on the wire, while queries are executed and the resultset is returned to the application.
-If the application will re-executed the same query, the resultset will be returned by the embedded Query Cache.
+ProxySQL introduced a new paradigm to query caching. According to configuration (details below) resultsets are cached on the wire, while queries are executed and the resultset is returned to the application.
+If the application will re-execute the same query, the resultset will be returned by the embedded Query Cache.
 
-It is a quite common scenarios to identify database load caused by not-optimal SELECT statements that generate a resultset that should be cached for few seconds.
+It is a quite common scenario to identify database load caused by not-optimal SELECT statements that generate a resultset that should be cached for few seconds.
 To implement a code change can be a long process (developers should write new code, build it, testing in staging, then deploy on production), and this is often not a suitable option during an emergency.
 As the configuration of the database proxy layer (ProxySQL in this case) falls under the responsibility of DBAs, to enable caching DBAs won't require developers to make changes to the application.  
 Therefore this is a feature that empowers the DBAs.
@@ -23,8 +23,8 @@ Therefore this is a feature that empowers the DBAs.
 To define what traffic need to be cached we need to define [query rules](./admin_tables.md#mysql_query_rules) that 
 match incoming traffic, and define a cache_ttl for it.
 
-As pointed in the [documentation](./admin_tables.md#mysql_query_rules), there are many ways to define matches for incoming traffic.
-All we need to do to cache resultset is to define matching criteria and timeout.
+As described in the [documentation](./admin_tables.md#mysql_query_rules), there are many ways to define matches for incoming traffic.
+All we need to do to cache a resultset is to define matching criteria and timeout.
 
 ### Caching example
 
