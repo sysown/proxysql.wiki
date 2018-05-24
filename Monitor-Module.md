@@ -44,7 +44,7 @@ Connect variables:
 
 * *mysql-monitor_connect_timeout*
 
-  Connection timeout in milliseconds. The current implementation rounds this value to an integer number of seconds less or equal to the original interval, with 1 second as minimum. This lazy rouding is done because SSL connections are blocking calls.
+  Connection timeout in milliseconds. The current implementation rounds this value to an integer number of seconds less or equal to the original interval, with 1 second as minimum. This lazy rounding is done because SSL connections are blocking calls.
 
 Ping variables:
 * *mysql-monitor_ping_interval*
@@ -57,7 +57,7 @@ Ping variables:
 
 * *mysql-monitor_ping_max_failures*
 
-  If a host misses *mysql-monitor_ping_max_failures* pings in a row, MySQL_Monitor informs MySQL_Hostgroup_Manager that the node is unreacheable and that should immediately kill all connections.
+  If a host misses *mysql-monitor_ping_max_failures* pings in a row, MySQL_Monitor informs MySQL_Hostgroup_Manager that the node is unreachable and that should immediately kill all connections.
   It is important to note that in case a connection to the backend is not available, MySQL_Monitor will first try to connect in order to ping, therefore the time to detect a node down could be one of the two:
   * *mysql-monitor_ping_max_failures* * *mysql-monitor_connect_timeout*
   * *mysql-monitor_ping_max_failures* * *mysql-monitor_ping_timeout*
