@@ -802,6 +802,40 @@ The default schema to be used for incoming MySQL client connections which do not
     </tr>
 </table>​
 
+### `mysql-default_sql_mode`
+
+When a client requires to change `sql_mode`, ProxySQL needs to track the change to ensure that the needed `sql_mode` is the same on every backend connection used by that specific client.
+When ProxySQL establish a new connection to a backend it doesn't know the current `sql_mode`. Although it is possible to query the backend to retrieve `sql_mode` and other variables, querying the backend has a latency cost. For this reason ProxySQL doesn't query the backend to know the value of `sql_mode`, and instead it assumes that all the backend connections have by default the `sql_mode` defined in `mysql-default_sql_mode`.  
+If a client changes `sql_mode` to a value different than `mysql-default_sql_mode`, ProxySQL will ensure to change `sql_mode` on every connection used by that client.  
+On the other hand, if a client set `sql_mode` to the same value specified in `mysql-default_sql_mode`, ProxySQL won't change the `sql_mode` on the backend connection because it assumes that the `sql_mode` is already correct.  
+Misconfigured `mysql-default_sql_mode` can lead to unexpected results. For example, if `mysql-default_sql_mode=''` (the default in ProxySQL, and also the default for MySQL <= 5.6.5) while the backend has `sql_mode` different than `''`, if a client executes `set session sql_mode=''` ProxySQL won't change the `sql_mode` on backend.  
+
+This variable needs to configured as the default `sql_mode` across all backends. If backends have different `sql_mode` or if you want ProxySQL to always enforce the `sql_mode` specified by the client, `mysql-default_sql_mode` can be configured using an invalid `sql_mode`. This will force ProxySQL to always change the `sql_mode` on backend to whatever value specific by the client.
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-default_sql_mode</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>''</td>
+    </tr>
+    <tr>
+        <td><b>Valid Values</b></td>
+        <td>Any valid or invalid sql_mode</td>
+    </tr>
+</table>​
+
 ### `mysql-enforce_autocommit_on_reads`
 
 ProxySQL tracks the status of `autocommit` as specified by the client, and ensures that `autocommit` is set correct on backend connections. This implementation is problematic if a client starts a transaction using autocommit, and read/write split is implemented via query rules. In fact, if a read is sent to a slave and ProxySQL sets `autocommit=0` on slave, this will result in 2 transactions (one on master and one on slave). To prevent this to happen, if `mysql-enforce_autocommit_on_reads=false` (the default), ProxySQL won't change the value of `autocommit` on backend connections for `SELECT` stataments.
