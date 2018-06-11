@@ -608,7 +608,7 @@ See also [mysql-shun_recovery_time_sec](#mysql-shun_recovery_time_sec)
 
 ### `mysql-connection_delay_multiplex_ms`
 
-Disable multiplexing for a short period of time
+Disable multiplexing for a short period of time on a connection, this will allow a frontend connection to re-use the same backend connection for successive queries (e.g. when batching queries). The delay is measured for the time there is no activity on the connection.
 
 <table>
     <tr>
