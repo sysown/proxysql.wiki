@@ -6,8 +6,8 @@ Released packages can be found here: https://github.com/sysown/proxysql/releases
 
 Just download a package and use your systems package manager to install it:
 ```bash
-wget https://github.com/sysown/proxysql/releases/download/v1.4.7/proxysql_1.4.7-ubuntu16_amd64.deb
-dpkg -i proxysql_1.4.7-ubuntu16_amd64.deb
+wget https://github.com/sysown/proxysql/releases/download/v1.4.9/proxysql_1.4.9-ubuntu16_amd64.deb
+dpkg -i proxysql_1.4.9-ubuntu16_amd64.deb
 ```
 
 Alternatively you can also use the available repositories:
@@ -60,8 +60,8 @@ service proxysql stop
 ### Upgrades
 Just install the new package and restart ProxySQL:
 ```bash
-wget https://github.com/sysown/proxysql/releases/download/v1.4.7/proxysql_1.4.7-ubuntu16_amd64.deb
-dpkg -i proxysql_1.4.7-ubuntu16_amd64.deb
+wget https://github.com/sysown/proxysql/releases/download/v1.4.9/proxysql_1.4.9-ubuntu16_amd64.deb
+dpkg -i proxysql_1.4.9-ubuntu16_amd64.deb
 service proxysql restart
 ```
 
@@ -70,7 +70,7 @@ service proxysql restart
 $ proxysql --version
 ```
 ```bash
-ProxySQL version v1.4.7-1.1, codename Truls
+ProxySQL version v1.4.9-1.1, codename Truls
 ```
 A debug version has `_DEBUG` in its version string.
 It is slower than non-debug version, but easier to debug in case of failures.
@@ -79,7 +79,7 @@ $ proxysql --version
 ```
 ```bash
 Main init phase0 completed in 0.000146 secs.
-ProxySQL version v1.4.7-1.1_DEBUG, codename Truls
+ProxySQL version v1.4.9-1.1_DEBUG, codename Truls
 ```
 
 ### Configuring ProxySQL via the `admin interface`
