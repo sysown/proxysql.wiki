@@ -8,8 +8,7 @@ ProxySQL supports SSL connections to the backends since version v1.2.0e . Attemp
 
 To enabled SSL connections you need to:
 * update `mysql_servers`.`use_ssl` for the server you want to use SSL;
-* update associated global variables.
-
+* update associated global variables (only required in ProxySQL v1.x releases, not required for ProxySQL v2.x)
 
 If you want to connect to the same server with both SSL and non-SSL you need to configure the same server in two different hostgroups, and define access rules.
 For example, to configure SSL on one server:
@@ -52,10 +51,9 @@ mysql> SELECT * FROM runtime_mysql_servers;
 
 ```
 
-At this stage, trying to connect to host 127.0.0.1 and port 21891 **will not** use SSL because no key and no certificate are configured. Instead, normal non-SSL connections will be established.
+At this stage, in ProxySQL v1.x, trying to connect to host 127.0.0.1 and port 21891 **will not** use SSL because no key and no certificate are configured. Instead, normal non-SSL connections will be established. In ProxySQL v2.x, if `use_ssl=1` then all new connections will use SSL (by means of MySQL's builtin key/certs).
 
-
-The next step to use SSL connections is to configure key and certificate.
+The next step to use SSL connections in ProxySQL 1.x is to configure key and certificate (this can also be applied to ProxySQL v2.x in case you would like to use a specific key and certificate).
 
 ```sql
 mysql> SELECT * FROM global_variables WHERE variable_name LIKE 'mysql%ssl%';
