@@ -9,7 +9,7 @@
   - [The Admin Schemas](The-Admin-Schemas)
     - [MAIN (runtime)](Main-(runtime))
       - [Servers](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_servers)
-      - [Replication Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_replication_hostsgroups)
+      - [Replication Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_replication_hostgroups)
       - [Query Rules](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules)
       - [Query Rules Fast Routing](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules_fast_routing)
       - [Global Variables](https://github.com/sysown/proxysql/wiki/Main-(runtime)#global_variables)
