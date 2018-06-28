@@ -79,7 +79,7 @@ The fields have the following semantics:
 
 ### mysql_replication_hostgroups
 
-Table `mysql_replication_hostgroups` defines [replication hostgroups](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md#mysql_replication_hostgroups).
+Table `mysql_replication_hostgroups` defines replication hostgroups for use with traditional master / slave ASYNC or SEMI-SYNC replication. In case Group Replication / InnoDB Cluster or Galera / Percona XtraDB Cluster is used for replication the `mysql_group_replication_hostgroups` or `mysql_galera_hostgroups` should be used instead.
 
 
 ```mysql
@@ -96,6 +96,83 @@ Create Table: CREATE TABLE mysql_replication_hostgroups (
 Each row in mysql_replication_hostgroups represent a pair of writer_hostgroup and reader_hostgroup .
 ProxySQL will monitor the value of `read_only` for all the servers in specified hostgroups, and based on the value of `read_only` will assign the server to the writer or reader hostgroups.
 The field comment can be used to store any arbitrary data.
+
+The fields have the following semantics:
+* `writer_hostgroup` - the hostgroup that all traffic will be sent to by default, nodes that have `read_only=0` in MySQL will be assigned to this hostgroup.
+* `reader_hostgroup` - the hostgroup that read traffic should be sent to, query rules or a separate read only user should be defined to route traffic to this hostgroup, nodes that have `read_only=1` will be assigned to this hostgroup.
+* `comment` - text field that can be used for any purposed defined by the user. Could be a description of what the cluster stores, a reminder of when the hostgroup was added or disabled, or a JSON processed by some checker script.
+
+### mysql_group_replication_hostgroups
+
+Table `mysql_group_replication_hostgroups` defines hostgroups for use with Oracle Group Replication / InnoDB Cluster
+
+
+```
+Admin> show create table mysql_group_replication_hostgroups\G
+*************************** 1. row ***************************
+       table: mysql_group_replication_hostgroups
+Create Table: CREATE TABLE mysql_group_replication_hostgroups (
+    writer_hostgroup INT CHECK (writer_hostgroup>=0) NOT NULL PRIMARY KEY,
+    backup_writer_hostgroup INT CHECK (backup_writer_hostgroup>=0 AND backup_writer_hostgroup<>writer_hostgroup) NOT NULL,
+    reader_hostgroup INT NOT NULL CHECK (reader_hostgroup<>writer_hostgroup AND backup_writer_hostgroup<>reader_hostgroup AND reader_hostgroup>0),
+    offline_hostgroup INT NOT NULL CHECK (offline_hostgroup<>writer_hostgroup AND offline_hostgroup<>reader_hostgroup AND backup_writer_hostgroup<>offline_hostgroup AND offline_hostgroup>=0),
+    active INT CHECK (active IN (0,1)) NOT NULL DEFAULT 1,
+    max_writers INT NOT NULL CHECK (max_writers >= 0) DEFAULT 1,
+    writer_is_also_reader INT CHECK (writer_is_also_reader IN (0,1)) NOT NULL DEFAULT 0,
+    max_transactions_behind INT CHECK (max_transactions_behind>=0) NOT NULL DEFAULT 0,
+    comment VARCHAR,
+    UNIQUE (reader_hostgroup),
+    UNIQUE (offline_hostgroup),
+    UNIQUE (backup_writer_hostgroup))
+1 row in set (0.00 sec)
+```
+
+The fields have the following semantics:
+* `writer_hostgroup` - the hostgroup that all traffic will be sent to by default, nodes that have `read_only=0` in MySQL will be assigned to this hostgroup.
+* `backup_writer_hostgroup` - if the cluster has multiple nodes with `read_only=0` and `max_writers`, ProxySQL will put the additional nodes (in excess of `max_writes`) in the `backup_writer_hostgroup`.
+* `reader_hostgroup` - the hostgroup that read traffic should be sent to, query rules or a separate read only user should be defined to route traffic to this hostgroup, nodes that have `read_only=1` will be assigned to this hostgroup.
+* `offline_hostgroup` - when ProxySQL's monitoring determines a node is `OFFLINE` it will be put into the `offline_hostgroup`.
+* `active` - when enabled, ProxySQL monitors the hostgroups and moves nodes between the appropriate hostgroups.
+* `max_writers' - this value determines the maximum number of nodes that should be allowed in the `writer_hostgroup`, nodes in excess of this value will be put into the `backup_writer_hostgroup`
+* `writer_is_also_reader` - determines if a node should be added to the `reader_hostgroup` as well as the `writer_hostgroup` after it is promoted.
+* `max_transactions_behind` - determines the maximum number of transactions behind the writers that ProxySQL should allow before shunning the node to prevent stale reads (this is determined by querying the `transactions_behind` field of the `sys.gr_member_routing_candidate_status` table in MySQL).
+* `comment` - text field that can be used for any purposed defined by the user. Could be a description of what the cluster stores, a reminder of when the hostgroup was added or disabled, or a JSON processed by some checker script.
+
+### mysql_galera_hostgroups
+
+Table `mysql_galera_hostgroups` defines hostgroups for use with Galera Cluster / Percona XtraDB Cluster.
+
+
+```
+Admin> show create table mysql_galera_hostgroups\G
+*************************** 1. row ***************************
+       table: mysql_galera_hostgroups
+Create Table: CREATE TABLE mysql_galera_hostgroups (
+    writer_hostgroup INT CHECK (writer_hostgroup>=0) NOT NULL PRIMARY KEY,
+    backup_writer_hostgroup INT CHECK (backup_writer_hostgroup>=0 AND backup_writer_hostgroup<>writer_hostgroup) NOT NULL,
+    reader_hostgroup INT NOT NULL CHECK (reader_hostgroup<>writer_hostgroup AND backup_writer_hostgroup<>reader_hostgroup AND reader_hostgroup>0),
+    offline_hostgroup INT NOT NULL CHECK (offline_hostgroup<>writer_hostgroup AND offline_hostgroup<>reader_hostgroup AND backup_writer_hostgroup<>offline_hostgroup AND offline_hostgroup>=0),
+    active INT CHECK (active IN (0,1)) NOT NULL DEFAULT 1,
+    max_writers INT NOT NULL CHECK (max_writers >= 0) DEFAULT 1,
+    writer_is_also_reader INT CHECK (writer_is_also_reader IN (0,1)) NOT NULL DEFAULT 0,
+    max_transactions_behind INT CHECK (max_transactions_behind>=0) NOT NULL DEFAULT 0,
+    comment VARCHAR,
+    UNIQUE (reader_hostgroup),
+    UNIQUE (offline_hostgroup),
+    UNIQUE (backup_writer_hostgroup))
+1 row in set (0.00 sec)
+```
+
+The fields have the following semantics:
+* `writer_hostgroup` - the hostgroup that all traffic will be sent to by default, nodes that have `read_only=0` in MySQL will be assigned to this hostgroup.
+* `backup_writer_hostgroup` - if the cluster has multiple nodes with `read_only=0` and `max_writers`, ProxySQL will put the additional nodes (in excess of `max_writes`) in the `backup_writer_hostgroup`.
+* `reader_hostgroup` - the hostgroup that read traffic should be sent to, query rules or a separate read only user should be defined to route traffic to this hostgroup, nodes that have `read_only=1` will be assigned to this hostgroup.
+* `offline_hostgroup` - when ProxySQL's monitoring determines a host is `OFFLINE` it will be put into the `offline_hostgroup`
+* `active` - when enabled, ProxySQL monitors the hostgroups and moves servers between the appropriate hostgroups.
+* `max_writers' - this value determines the maximum number of nodes that should be allowed in the `writer_hostgroup`, nodes in excess of this value will be put into the `backup_writer_hostgroup`
+* `writer_is_also_reader` - determines if a node should be added to the `reader_hostgroup` as well as the `writer_hostgroup` after it is promoted.
+* `max_transactions_behind` - determines the maximum number of writesets behind the cluster that ProxySQL should allow before shunning the node to prevent stale reads (this is determined by querying the `wsrep_local_recv_queue` Galera variable).
+* `comment` - text field that can be used for any purposed defined by the user. Could be a description of what the cluster stores, a reminder of when the hostgroup was added or disabled, or a JSON processed by some checker script.
 
 ### mysql_users
 
