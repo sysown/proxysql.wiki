@@ -43,6 +43,8 @@ Few months back Percona published some articles where it is highlighted how to a
 
 http://proxysql.com/blog/multiple-proxysql-on-same-ports
 
+http://proxysql.com/blog/how-to-run-multiple-proxysql-instances
+
 https://www.percona.com/blog/2017/01/19/setup-proxysql-for-high-availability-not-single-point-failure/
 
 https://www.percona.com/blog/2016/09/16/consul-proxysql-mysql-ha/
