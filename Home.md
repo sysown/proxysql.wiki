@@ -47,7 +47,8 @@ yum install proxysql OR yum install proxysql-version
 ```
 
 ### Service management
-Once the software is installed, you can use the `service` command to start or stop it.  
+Once the software is installed, you can use the `service` command to control the process:  
+
 #### Starting ProxySQL:
 ```bash
 service proxysql start
@@ -55,6 +56,54 @@ service proxysql start
 #### Stopping ProxySQL:
 ```bash
 service proxysql stop
+```
+
+Or alternatively via the Admin interface:
+```
+$ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
+Warning: Using a password on the command line interface can be insecure.
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 4
+Server version: 5.5.30 (ProxySQL Admin Module)
+
+Copyright (c) 2000, 2016, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+Admin> proxysql stop
+```
+
+#### Restarting ProxySQL:
+```bash
+service proxysql restart
+```
+
+Or alternatively via the Admin interface:
+```
+$ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
+Warning: Using a password on the command line interface can be insecure.
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 4
+Server version: 5.5.30 (ProxySQL Admin Module)
+
+Copyright (c) 2000, 2016, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+Admin> proxysql restart
+```
+
+#### Reinitializing ProxySQL from the config file (after first startup the DB file is used instead of the config file):
+```bash
+service proxysql initial
 ```
 
 ### Upgrades
