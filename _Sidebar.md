@@ -41,3 +41,4 @@
 - [Design Goals](Design-Goals)
 - [FAQ](FAQ)
   - [More FAQ](Frequently-Asked-Questions)
+- [MySQL 8.0](MySQL-8.0)
