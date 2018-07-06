@@ -187,7 +187,7 @@ ProxySQL Admin> KILL CONNECTION 1;
 ### 16. When query routing get disable?
 
 When we enable `transaction_persistent` for specific user and application execute `transactions` , it will always use same host to execute all queries to get more accurate result.
-To achieve this it disable query routing.
+Please note it disable query routing.
 
 ```
 Admin> SELECT username, default_hostgroup, transaction_persistent, fast_forward FROM mysql_users;
