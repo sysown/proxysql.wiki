@@ -24,7 +24,7 @@ Field mysql_query_rules.client_addr  can be used to filter traffic based on clie
 The catch here is that the filtering is done on the queries only: clients not in the "whitelist" can still be able to connect to ProxySQL, although their queries will be blocked. 
   
 check out also:  
-https://github.com/sysown/proxysql/wiki/MySQL-Query-Rules
+https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration#mysql-query-rules
 
 *** 
 ### Are requests load balance for a single connection? 
