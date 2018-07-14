@@ -2550,7 +2550,7 @@ Default value: `4194304` (bytes, the equivalent of 4 MB)
 
 ### `mysql-wait_timeout`
 
-If a proxy session (which is a conversation between a MySQL client and a backend MySQL server) has been idle for more than this threshold, the proxy will kill the session.
+If a proxy session (which is a conversation between a MySQL client and a ProxySQL) has been idle for more than this threshold, the proxy will kill the session.
 
 <table>
     <tr>
@@ -2565,7 +2565,7 @@ If a proxy session (which is a conversation between a MySQL client and a backend
     <tr>
         <td valign="top" rowspan="4"><b>Permitted Values</b></td>
         <td><b>Type</b></td>
-        <td>Integer (bytes)</td>
+        <td>Integer (milliseconds)</td>
     </tr>
     <tr>
         <td><b>Default</b></td>
