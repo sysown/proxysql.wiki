@@ -1,4 +1,4 @@
-Note: ProxySQL Cluster features are subject to changes because not all the features in the roadmap have been implemented yet.
+Note: The ProxySQL Cluster implementation is subject to changes because not all the features in the roadmap have been implemented yet.
 
 
 ## Preface
