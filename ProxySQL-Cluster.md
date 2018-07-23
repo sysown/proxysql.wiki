@@ -1,4 +1,4 @@
-Those features are EXPERIMENTAL and subject to changes, especially because not all the features in the roadmap are implemented yet.
+Note: ProxySQL Cluster features are subject to changes because not all the features in the roadmap have been implemented yet.
 
 
 ## Preface
@@ -14,7 +14,7 @@ Although it has some drawback too:
 * converge time it is not predictable
 * there is no protection against network split
 
-For this reason, ProxySQL 1.4.x attempts to support clustering natively. As pointed already, these features are EXPERIMENTAL and subject to changes, especially because not all the features in the roadmap are implemented yet.
+For this reason, ProxySQL 1.4.x attempts to support clustering natively. As pointed already, these features are subject to changes as not all the features in the roadmap are implemented yet.
 
 
 Currently there are two main components in the ProxySQL clustering solution:
@@ -99,7 +99,7 @@ This table is a configuration table, and defines a list of ProxySQL peers.
 
 Entries for `proxysql_servers` can be loaded form configuration file.  
 
-Below an example of how to cofigure `proxysql_servers` from config file:
+Below an example of how to configure `proxysql_servers` from config file:
 ```
 proxysql_servers =
 (
