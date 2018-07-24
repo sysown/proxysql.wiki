@@ -20,10 +20,10 @@ Therefore this is a feature that empowers the DBAs.
 
 # Define traffic that needs to be cached
 
-To define what traffic need to be cached we need to define [query rules](./admin_tables.md#mysql_query_rules) that 
+To define what traffic need to be cached we need to define [query rules](./Main-(runtime)#mysql_query_rules) that 
 match incoming traffic, and define a cache_ttl for it.
 
-As described in the [documentation](./admin_tables.md#mysql_query_rules), there are many ways to define matches for incoming traffic.
+As described in the [documentation](./Main-(runtime)#mysql_query_rules), there are many ways to define matches for incoming traffic.
 All we need to do to cache a resultset is to define matching criteria and timeout.
 
 ### Caching example
