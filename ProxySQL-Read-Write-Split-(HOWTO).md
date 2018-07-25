@@ -64,6 +64,8 @@ Now routing will work as follow:
 
 Note that I believe the above is not a good approach to read/write split.  
 I often used this example to describe how to configure rules, and it was often misinterpreted as the way to configure read/write split.  
+**DO NOT USE THE ABOVE EXAMPLE IN PRODUCTION**
+
 In the next paragraph I will show a better approach.
 
 For now, let's remove all rules:
