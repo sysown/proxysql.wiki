@@ -2,7 +2,7 @@
 
 This database contains metrics gathered by ProxySQL with respect to its internal functioning. Here you will find information on how often certain counters get triggered and the execution times of the queries that pass through ProxySQL.
 
-A user that connects to Admin with `admin-stats_credentials` credentials can only access to this schema.
+A user that connects to Admin with `admin-stats_credentials` credentials can only access this schema.
 
 Generally, the tables from this database are populated on the fly when the SQL query against them is execute, by examining in-memory data structures.
 
