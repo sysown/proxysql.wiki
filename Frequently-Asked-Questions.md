@@ -119,7 +119,7 @@ So there is possibility that the requests coming from a single client are evenly
 
 But at same time ProxySQL understand the requirement of transactions execution.
 if a transaction is running then multiplexing will get disabled until the transaction would rollback or commit.
-So in that case , ProxySQL make clients to remember the backend and execute all queries on same backend server.
+So in that case, ProxySQL make clients to remember the backend and execute all queries on same backend server.
 
 Default value for `mysql-multiplexing` is true
 ```
