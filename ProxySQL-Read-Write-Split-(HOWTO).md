@@ -205,4 +205,4 @@ Finally, load every rule to runtime:
 ## Conclusion
 
 ProxySQL can be efficiently used to be very selective with query routing.  
-While for some applications it is acceptable to send all the SELECTs to readers/slaves while everything else to writer/master, for many other applications/workloads is not as simple. A DBA should be able to configure ProxySQL iwith complex rules to send only the queries that do not need to be executed on master to the slaves, without any application changes.
+While for some applications it is acceptable to send all the SELECTs to readers/slaves while everything else to writer/master, for many other applications/workloads is not as simple. A DBA should be able to configure ProxySQL with complex rules to send only the queries that do not need to be executed on master to the slaves, without any application changes.
