@@ -263,7 +263,8 @@ Admin> SELECT * FROM mysql_servers;
 Let's load `mysql_replication_hostgroups` at runtime using the same `LOAD` command for MYSQL SERVERS : in fact `LOAD MYSQL SERVERS TO RUNTIME` processes both `mysql_servers` and `mysql_replication_hostgroups` tables.
 
 ``` sql
-Admin> LOAD MYSQL SERVERS TO RUNTIME;                                                                                                              Query OK, 0 rows affected (0.00 sec)
+Admin> LOAD MYSQL SERVERS TO RUNTIME;
+Query OK, 0 rows affected (0.00 sec)
 ```
 
 Wait few seconds, and check again the status:
