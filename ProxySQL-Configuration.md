@@ -269,7 +269,8 @@ Admin> LOAD MYSQL SERVERS TO RUNTIME;                                           
 Wait few seconds, and check again the status:
 
 ``` sql
-Admin> SELECT * FROM monitor.mysql_server_read_only_log ORDER BY time_start_us DESC LIMIT 10;                                                         +-----------+-------+------------------+--------------+-----------+-------+
+Admin> SELECT * FROM monitor.mysql_server_read_only_log ORDER BY time_start_us DESC LIMIT 10;
++-----------+-------+------------------+--------------+-----------+-------+
 | hostname  | port  | time_start_us       | success_time | read_only | error |
 +-----------+-------+------------------+--------------+-----------+-------+
 | 127.0.0.1 | 21891 | 1456969634783579 | 762          | 0         | NULL  |
@@ -287,7 +288,7 @@ Admin> SELECT * FROM monitor.mysql_server_read_only_log ORDER BY time_start_us D
 ```
 
 Allright, ProxySQL is monitoring the `read_only` value for the servers.
-And also created hostgroup2 where it moved servers with `read_only=1` (readers) from hostgroup1 .
+And also created hostgroup2 where it moved servers with `read_only=1` (readers) from hostgroup1.
 
 ``` sql
 Admin> SELECT * FROM mysql_servers;
