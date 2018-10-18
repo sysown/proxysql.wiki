@@ -15,7 +15,10 @@ If `GET_LOCK()` is executed, multiplexing is disabled and is never enabled again
 * use of specific session/user variables
 
 All queries that have `@` in their query_digest will disable multiplexing, and it will never be enabled again.  
-Similarly happen if these commands are executed:
+
+NOTE: If you are selecting a variable (e.g. select @test_var) and you are not getting results as you expected, its most probably due to a query rule which is routing your statement to a different hostgroup (review your query rules for this).
+
+Similarly, the same happens if these commands are executed:
 - `SET SQL_SAFE_UPDATES=?,SQL_SELECT_LIMIT=?,MAX_JOIN_SIZE=?` (`mysql --safe-updates`)  
 - `SET FOREIGN_KEY_CHECKS`
 - `SET UNIQUE_CHECKS`
