@@ -62,7 +62,7 @@ Create Table: CREATE TABLE mysql_servers (
 ```
 
 The fields have the following semantics:
-* `hostgroup_id`: the hostgroup in which this mysqld instance is included. Notice that the same instance can be part as more than one hostgroup
+* `hostgroup_id`: the hostgroup in which this mysqld instance is included. Notice that the same instance can be part of more than one hostgroup
 * `hostname`, `port`: the TCP endpoint at which the mysqld instance can be contacted
 * `status`:
   * *ONLINE* - backend server is fully operational
