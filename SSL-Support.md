@@ -107,7 +107,7 @@ Happy SSLing!
 
 # SSL configuration for frontends
 
-Available since 2.0, although disabled by default.
+Available since 2.0, although disabled by default.   
 To enable SSL for frontend connections, you need to enable `mysql-have_ssl=true`
 
 Supported protocol:
