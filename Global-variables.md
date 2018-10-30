@@ -1230,7 +1230,7 @@ The interval at which the Monitor module of the proxy will try to connect to all
 
 ### `mysql-monitor_connect_timeout`
 
-Connection timeout in milliseconds. The current implementation rounds this value to an integer number of seconds less or equal to the original interval, with 1 second as minimum. This lazy rouding is done because SSL connections are blocking calls.
+Connection timeout in milliseconds. The current implementation rounds this value to an integer number of seconds less or equal to the original interval, with 1 second as minimum. This lazy rounding is done because SSL connections are blocking calls.
 
 <table>
     <tr>
