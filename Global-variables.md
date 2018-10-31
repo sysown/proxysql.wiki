@@ -1002,7 +1002,11 @@ Currently unused.
 
 ### `mysql-interfaces`
 
-Semicolon-separated list of hostname:port entries for interfaces for incoming MySQL traffic. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine.
+Semicolon-separated list of hostname:port entries for interfaces for incoming MySQL traffic. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine.  
+Note that changing this value has no effect at runtime, if you need to change it you have to restart the proxy.  
+After changing `mysql-threads`, you should not run `LOAD MYSQL VARIABLES TO RUNTIME` because this variable cannot be loaded at runtime. Attempt to load them at runtime will cause their reset.  
+In other words, after changing `mysql-threads`, you need to run `SAVE MYSQL VARIABLES TO DISK` and then restart proxysql (for example using `PROXYSQL RESTART`).  
+
 
 <table>
     <tr>
@@ -1028,6 +1032,7 @@ Semicolon-separated list of hostname:port entries for interfaces for incoming My
         <td>IP / hostname with ':' seperated port and ';' separated socket filename</td>
     </tr>
 </table>​
+
 
 ### `mysql-long_query_time`
 
@@ -2445,7 +2450,9 @@ The number of background threads that ProxySQL uses in order to process MySQL tr
 * occasional temporary threads created in order to kill long running queries that have become unresponsive
 * background threads used by the libmariadbclient library in order to make certain interactions with MySQL servers async
 
-Note that changing this value has no effect at runtime, if you need to change it you have to restart the proxy.
+Note that changing this value has no effect at runtime, if you need to change it you have to restart the proxy.  
+After changing `mysql-threads`, you should not run `LOAD MYSQL VARIABLES TO RUNTIME` because this variable cannot be loaded at runtime. Attempt to load them at runtime will cause their reset.  
+In other words, after changing `mysql-threads`, you need to run `SAVE MYSQL VARIABLES TO DISK` and then restart proxysql (for example using `PROXYSQL RESTART`).  
 
 <table>
     <tr>
