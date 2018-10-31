@@ -1004,8 +1004,8 @@ Currently unused.
 
 Semicolon-separated list of hostname:port entries for interfaces for incoming MySQL traffic. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine.  
 Note that changing this value has no effect at runtime, if you need to change it you have to restart the proxy.  
-After changing `mysql-threads`, you should not run `LOAD MYSQL VARIABLES TO RUNTIME` because this variable cannot be loaded at runtime. Attempt to load them at runtime will cause their reset.  
-In other words, after changing `mysql-threads`, you need to run `SAVE MYSQL VARIABLES TO DISK` and then restart proxysql (for example using `PROXYSQL RESTART`).  
+After changing `mysql-interfaces`, you should not run `LOAD MYSQL VARIABLES TO RUNTIME` because this variable cannot be loaded at runtime. Attempt to load them at runtime will cause their reset.  
+In other words, after changing `mysql-interfaces`, you need to run `SAVE MYSQL VARIABLES TO DISK` and then restart proxysql (for example using `PROXYSQL RESTART`).  
 
 
 <table>
