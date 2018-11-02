@@ -896,7 +896,7 @@ ProxySQL tracks the status of `autocommit` as specified by the client, and ensur
 
 ### `mysql-eventslog_filename`
 
-If this variable is set, ProxySQL will log all traffic to the specified filename. Note that the log file is not a text file, but a binary log with encodided traffic. The value of this variable can be set to an absolute pathname (e.g. "/data/events_log/events_log" or else a filename (e.g. "events_log") will be written to the defined data directory. A sequential number will always be suffixed in the file's extension (e.g. "events_log.00000001").
+If this variable is set, ProxySQL will log all traffic to the specified filename. Note that the log file is not a text file, but a binary log with encoded traffic. The value of this variable can be set to an absolute pathname (e.g. "/data/events_log/events_log" or else a filename (e.g. "events_log") will be written to the defined data directory. A sequential number will always be suffixed in the file's extension (e.g. "events_log.00000001").
 
 <table>
     <tr>
@@ -1849,7 +1849,7 @@ The timeout used in order to detect incoming/outgoing traffic after a connection
 
 When this variable is set to true, the proxy analyzes the queries passing through it and divides them into classes of queries having different values for the same parameters. It computes a couple of metrics for these classes of queries, all found in the `stats_mysql_query_digest` table. For more details, please refer to the [admin tables documentation](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules).  
 It is also very important to note that query digest is required to determine when multiplexing needs to be disabled, for example in case of `TEMPORARY` tables, `SQL_CALC_FOUND_ROWS` , `GET_LOCK`, etc.  
-Do not disabled `mysql-query_digests` unless you are really sure it won't break your application.
+Do not disable `mysql-query_digests` unless you are really sure it won't break your application.
 
 <table>
     <tr>
@@ -1874,7 +1874,7 @@ Do not disabled `mysql-query_digests` unless you are really sure it won't break 
 
 ### `mysql-query_digests_lowercase`
 
-When this variable is set to true, query digest is automatically converted to lowercase other when false query digests are case sensitive.
+When this variable is set to true, query digest is automatically converted to lowercase otherwise when false, query digests are case sensitive.
 
 <table>
     <tr>
@@ -2013,7 +2013,7 @@ This variable defines which regex engine to use:
 
 Before version v1.4.0, only RE2 was available, *CASELESS* was always enabled, and *GLOBAL* was always disabled.  
 Starting from v1.4.0, both PCRE and RE2 are available. Now both PCRE and RE2 support *CASELESS* and *GLOBAL* using [re_modifiers](MySQL-Query-Rules).  
-Although, RE2 doesn't support both *CASELESS* and *GLOBAL* at the same time if they are both configured in [re_modifiers](MySQL-Query-Rules). For this reason, the default regex engine was change to PCRE.
+Although, RE2 doesn't support both *CASELESS* and *GLOBAL* at the same time if they are both configured in [re_modifiers](MySQL-Query-Rules). For this reason, the default regex engine was changed to PCRE.
 
 <table>
     <tr>
@@ -2048,7 +2048,7 @@ Although, RE2 doesn't support both *CASELESS* and *GLOBAL* at the same time if t
 
 ### mysql-query_retries_on_failure
 
-In case of failures while running a query, the same can be retries `mysql-query_retries_on_failure` times.
+In case of failures while running a query, the same can be retried `mysql-query_retries_on_failure` times.
 
 <table>
     <tr>
