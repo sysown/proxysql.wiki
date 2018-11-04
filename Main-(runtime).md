@@ -79,7 +79,7 @@ The fields have the following semantics:
 
 ### mysql_replication_hostgroups
 
-Table `mysql_replication_hostgroups` defines replication hostgroups for use with traditional master / slave ASYNC or SEMI-SYNC replication. In case Group Replication / InnoDB Cluster or Galera / Percona XtraDB Cluster is used for replication the `mysql_group_replication_hostgroups` or `mysql_galera_hostgroups` should be used instead.
+Table `mysql_replication_hostgroups` defines replication hostgroups for use with traditional master / slave ASYNC or SEMI-SYNC replication. In case Group Replication / InnoDB Cluster or Galera / Percona XtraDB Cluster is used for replication the `mysql_group_replication_hostgroups` or `mysql_galera_hostgroups` (available in version 2.x) should be used instead.
 
 
 ```mysql
@@ -140,7 +140,7 @@ The fields have the following semantics:
 
 ### mysql_galera_hostgroups
 
-Table `mysql_galera_hostgroups` defines hostgroups for use with Galera Cluster / Percona XtraDB Cluster.
+Table `mysql_galera_hostgroups` (available in 2.x) defines hostgroups for use with Galera Cluster / Percona XtraDB Cluster.
 
 
 ```
