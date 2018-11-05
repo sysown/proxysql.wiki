@@ -5,7 +5,7 @@ Read/write split is perhaps one of the most common query routing used, while the
 ## Read/write split using different ports
 
 If you are using a proxy like HAProxy you can configure it to listen onto two ports: one as an endpoint for writes, while the second port as an endpoint for reads.  
-People has often asked how to configure ProxySQL using the same approach, and routing queries based on incoming port.
+People have often asked how to configure ProxySQL using the same approach, and routing queries based on incoming port.
 
 Here is an example on how to implement query routing based on incoming port, running the follow on ProxySQL's Admin. I will assume you already have master and slaves configured in the right hostgroups: MySQL writer in hostgroup 10, and MySQL readers in hostgroup 20\. A similar approach will apply if you are using Galera or Group Replication. The steps are the follow:
 
