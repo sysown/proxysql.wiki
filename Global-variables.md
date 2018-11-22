@@ -4,7 +4,7 @@ The behaviour of ProxySQL can be tweaked using global variables. These can be co
 * at runtime, using the admin interface (preferred)
 * at startup, using the dedicated section in the configuration file
 
-ProxySQL supports maximal uptime by allowing most variables to change at runtime and take effect immediately, without having to restart the daemon. There are only 2 variables that cannot be changed at runtime - `mysql-threads` and `mysql-stacksize`.
+ProxySQL supports maximal uptime by allowing most variables to change at runtime and take effect immediately, without having to restart the daemon. There are only 3x variables that cannot be changed at runtime - `mysql-interfaces`, `mysql-threads` and `mysql-stacksize`.
 
 Also, there are 2 types of global variables, depending on which part of ProxySQL they control:
 * admin variables, which control the behaviour of the admin interface. Their names begin with the token "admin-"
@@ -67,7 +67,7 @@ Semicolon-separated list of hostname:port entries for interfaces on which the ad
     </tr>
     <tr>
         <td><b>Dynamic</b></td>
-        <td>No</td>
+        <td>Yes</td>
     </tr>
     <tr>
         <td valign="top" rowspan="3"><b>Permitted Values</b></td>
