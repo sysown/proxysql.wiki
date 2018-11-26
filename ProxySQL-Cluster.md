@@ -97,7 +97,7 @@ This table is a configuration table, and defines a list of ProxySQL peers.
 
 ##### Support for config file
 
-Entries for `proxysql_servers` can be loaded form configuration file.  
+Entries for `proxysql_servers` can be loaded from the configuration file.  
 
 Below an example of how to configure `proxysql_servers` from config file:
 ```
@@ -117,13 +117,6 @@ proxysql_servers =
     }
 )
 ```
-
-Note: ProxySQL reads from config file only if the database file doesn't exist, or if executed with `--initial`
-
-
-* configuration file doesn't support this table yet!
-* because this feature is still experimental, the table is not automatically loaded from disk
-
 
 #### Table `runtime_proxysql_servers`
 
