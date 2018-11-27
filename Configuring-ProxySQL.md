@@ -80,6 +80,8 @@ It is important to note that **if a database file is found, the config file is n
 
 **Note**: ProxySQL 1.4.4 introduced 2 new [general variables](./Configuration-file#general-variables) that are always parsed from the config file.
 
+**Note**: ProxySQL 2.0.0 introduced another new [general variable](./Configuration-file#general-variables) which is always parsed from the config file.
+
 # Initial startup (or --initial flag)
 
 At the initial start-up, the memory and runtime configurations are populated from the config file. Thereafter the configuration is persisted in ProxySQL's embedded SQLite database. It is possible to force the initial configuration to re-occur by running proxysql with the --initial flag, which will reset the SQLite database file to its original state (i.e. the state defined in the config file) and rename the existing SQLite database file in case a rollback is required (check the defined data directory for the older file if required).
