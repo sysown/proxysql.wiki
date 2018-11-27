@@ -9,10 +9,11 @@ Please refer to [Startup](./Configuring-ProxySQL#startup) for a description of w
 
 ## General variables
 
-Configuration file has 3 variables that are always parsed even if a database file is present:
+Configuration file has 4 variables that are always parsed even if a database file is present:
 * `datadir` : it defines the path of ProxySQL datadir, where database file, logs and other files are stored
 * `restart_on_missing_heartbeats` (new in 1.4.4) : if MySQL threads miss `restart_on_missing_heartbeats` heartbeats, proxysql will raise a `SIGABRT` signal and restart. Default is 10 . See [watchdog](./Watchdog) .
 * `execute_on_exit_failure` (new in 1.4.4) : if set, ProxySQL parent process will execute the defined script every time ProxySQL crashes. It is recommended to use this setting to generate an alert or log the event. Note that proxysql is able to restart in few milliseconds in case of crash, therefore it is possible that a normal failure is not detected by other monitoring tools.
+* `errorlog` (new in 2.0.0) : if set, ProxySQL will use the defined file as error-log. In case such variable is not passed, the errolog will be located in *`datadir`/proxysql.log*
 
 ## Modules variables
 
