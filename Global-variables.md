@@ -693,7 +693,7 @@ The default server charset to be used in the communication with the MySQL client
     </tr>
     <tr>
         <td><b>Default</b></td>
-        <td>utf8</td>
+        <td>utf8mb4</td>
     </tr>
     <tr>
         <td><b>Valid Values</b></td>
