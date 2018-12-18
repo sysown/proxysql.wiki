@@ -2046,7 +2046,7 @@ Although, RE2 doesn't support both *CASELESS* and *GLOBAL* at the same time if t
     </tr>
 </table>​
 
-### mysql-query_retries_on_failure
+### `mysql-query_retries_on_failure`
 
 In case of failures while running a query, the same can be retried `mysql-query_retries_on_failure` times.
 
