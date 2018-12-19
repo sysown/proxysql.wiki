@@ -1381,6 +1381,8 @@ Specifies the password that the Monitor module will use to connect to the backen
 
 The interval at which the Monitor module should ping the backend servers by using the [mysql_ping](https://dev.mysql.com/doc/refman/5.0/en/mysql-ping.html) API.
 
+Before version 1.4.14, the default was 60000 (1 minute).  
+
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
@@ -1398,7 +1400,7 @@ The interval at which the Monitor module should ping the backend servers by usin
     </tr>
     <tr>
         <td><b>Default</b></td>
-        <td>60000 (1 min)</td>
+        <td>8000</td>
     </tr>
     <tr>
         <td><b>Minimum</b></td>
