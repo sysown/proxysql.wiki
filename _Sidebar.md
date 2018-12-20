@@ -36,6 +36,7 @@
 - [Monitor Module](Monitor-Module)
 - [Mirroring](Mirroring)
 - [Memory Leak Detection](Memory-leak-detection)
+- [How to report a crash bug](How-to-report-a-crash-bug)
 - [Error Codes](Error-codes)
 - [Packaging](Packaging)
 - [Design Goals](Design-Goals)
