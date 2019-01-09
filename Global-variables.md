@@ -55,6 +55,94 @@ It is important to note that:
     </tr>
 </table>​
 
+### `admin-checksum_mysql_query_rules`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-checksum_mysql_servers`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-checksum_mysql_users`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_check_interval_ms`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_check_status_frequency`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_mysql_query_rules_diffs_before_sync`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_mysql_query_rules_save_to_disk`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_mysql_servers_diffs_before_sync`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_mysql_servers_save_to_disk`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_mysql_users_diffs_before_sync`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_mysql_users_save_to_disk`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_password`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_proxysql_servers_diffs_before_sync`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_proxysql_servers_save_to_disk`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-cluster_username`
+
+See [ProxySQL Cluster](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster)
+
+### `admin-hash_passwords`
+
+ProxySQL v1.2.3 introduced a new global boolean variable, `admin-hash_passwords`, enabled by default.
+When `admin-hash_passwords=true`, password are automatically hashed at RUNTIME when running `LOAD MYSQL USERS TO RUNTIME`. Passwords in mysql_users tables are not automatically hashed and require you to run `SAVE MYSQL USERS FROM RUNTIME`.
+
+See [Password Management](https://github.com/sysown/proxysql/wiki/Password-management#variable-admin-hash_passwords) for further details.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>admin-hash_passwords</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="3"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>true</td>
+    </tr>
+</table>​
+
 ### `admin-mysql_ifaces`
 
 Semicolon-separated list of hostname:port entries for interfaces on which the admin interface should listen on. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine E.G.: `SET admin-mysql_ifaces='127.0.0.1:6032;/tmp/proxysql_admin.sock'`. Please note that the default `admin` user can only connect locally, in order to connect remotely a secondary user needs to be created by defining this in the `admin-admin_credentials` variable E.G. `admin-admin_credentials="admin:admin;radminuser:radminpass"`. 
@@ -416,9 +504,90 @@ This variable defines on which port the web server is listening.
 </table>​
 
 
-
-
 ## MySQL Variables
+
+### `mysql-autocommit_false_is_transaction`
+
+If `mysql-autocommit_false_is_transaction=true` (false by default), a connection with `autocommit=0` is treated as a transaction. If `forward_autocommit=true` (false by default), the same behavior applies.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-autocommit_false_is_transaction</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>false</td>
+    </tr>
+</table>​
+
+### `mysql-autocommit_false_not_reusable`
+
+When set to `true`, a connection with `autocommit=0` is not re-used and is destroyed when the connection is returned to the connection pool.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-autocommit_false_not_reusable</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>false</td>
+    </tr>
+</table>​
+
+### `mysql-binlog_reader_connect_retry_msec`
+
+Controls the connect retry timeout for the binlog reader (introduced in ProxySQL 2.0).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-binlog_reader_connect_retry_msec</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>3000</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>200</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>120000</td>
+    </tr>
+</table>​
 
 ### `mysql-client_found_rows`
 
@@ -429,6 +598,31 @@ When set to `true`, client flag `CLIENT_FOUND_ROWS` is set when connecting to My
         <td valign="top" rowspan="2"><b>System Variable</b></td>
         <td><b>Name</b></td>
         <td>mysql-client_found_rows</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>true</td>
+    </tr>
+</table>​
+
+### `mysql-client_multi_statements`
+
+When set to `true`, client flag `CLIENT_MULTI_STATEMENTS` is set when connecting to MySQL backends. 
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-client_multi_statements</td>
     </tr>
     <tr>
         <td><b>Dynamic</b></td>
@@ -672,6 +866,39 @@ When `mysql-connection_max_age_ms` is set to a value greater than 0, inactive co
     </tr>
 </table>​
 
+### `mysql-connpoll_reset_queue_length`
+
+PoxySQL 1.4.0 introduced a background thread (HGCU_thread_run()) responsible for resetting connections instead of dropping them when MySQL_HostGroups_Manager::destroy_MyConn_from_pool() is called. There could be cases in which this behavior is not beneficial. In ProxySQL 1.4.4 `mysql-connpoll_reset_queue_length` allows this behavior to be configurable by destroying the connection when the defined threshold is reached.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-connpoll_reset_queue_length</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>50</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>1000</td>
+    </tr>
+</table>​
+
 ### `mysql-default_charset`
 
 The default server charset to be used in the communication with the MySQL clients. Note that this is the defult for client connections, not for backend connections.
@@ -837,13 +1064,16 @@ The default schema to be used for incoming MySQL client connections which do not
 
 ### `mysql-default_sql_mode`
 
-When a client requires to change `sql_mode`, ProxySQL needs to track the change to ensure that the needed `sql_mode` is the same on every backend connection used by that specific client.
-When ProxySQL establish a new connection to a backend it doesn't know the current `sql_mode`. Although it is possible to query the backend to retrieve `sql_mode` and other variables, querying the backend has a latency cost. For this reason ProxySQL doesn't query the backend to know the value of `sql_mode`, and instead it assumes that all the backend connections have by default the `sql_mode` defined in `mysql-default_sql_mode`.  
+When a client requires a different `sql_mode`, ProxySQL needs to track the change to ensure that the needed `sql_mode` is the same on every backend connection used by that specific client.
+When ProxySQL establishes a new connection to a backend it doesn't know the current `sql_mode`. Although it is possible to query the backend to retrieve `sql_mode` and other variables, querying the backend has a latency cost. For this reason ProxySQL doesn't query the backend to know the value of `sql_mode`, and instead it assumes that all the backend connections have by default the `sql_mode` defined in `mysql-default_sql_mode`.
+
 If a client changes `sql_mode` to a value different than `mysql-default_sql_mode`, ProxySQL will ensure to change `sql_mode` on every connection used by that client.  
 On the other hand, if a client set `sql_mode` to the same value specified in `mysql-default_sql_mode`, ProxySQL won't change the `sql_mode` on the backend connection because it assumes that the `sql_mode` is already correct.  
-Misconfigured `mysql-default_sql_mode` can lead to unexpected results. For example, if `mysql-default_sql_mode=''` (the default in ProxySQL, and also the default for MySQL <= 5.6.5) while the backend has `sql_mode` different than `''`, if a client executes `set session sql_mode=''` ProxySQL won't change the `sql_mode` on backend.  
+
+A misconfigured `mysql-default_sql_mode` can lead to unexpected results. For example, if `mysql-default_sql_mode=''` (the default in ProxySQL, and also the default for MySQL <= 5.6.5) while the backend has `sql_mode` different than `''`, if a client executes `set session sql_mode=''` ProxySQL won't change the `sql_mode` on backend.  
 
 This variable needs to configured as the default `sql_mode` across all backends. If backends have different `sql_mode` or if you want ProxySQL to always enforce the `sql_mode` specified by the client, `mysql-default_sql_mode` can be configured using an invalid `sql_mode`. This will force ProxySQL to always change the `sql_mode` on backend to whatever value specific by the client.
+
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
@@ -869,9 +1099,41 @@ This variable needs to configured as the default `sql_mode` across all backends.
     </tr>
 </table>​
 
-### `mysql-enforce_autocommit_on_reads`
+### `mysql-default_time_zone`
 
-ProxySQL tracks the status of `autocommit` as specified by the client, and ensures that `autocommit` is set correct on backend connections. This implementation is problematic if a client starts a transaction using autocommit, and read/write split is implemented via query rules. In fact, if a read is sent to a slave and ProxySQL sets `autocommit=0` on slave, this will result in 2 transactions (one on master and one on slave). To prevent this to happen, if `mysql-enforce_autocommit_on_reads=false` (the default), ProxySQL won't change the value of `autocommit` on backend connections for `SELECT` stataments.
+If a client doesn't specify any time_zone, the time zone assigned to the client is whatever time zone currently assigned to `mysql-default_time_zone`. When a client requires a different `time_zone`, ProxySQL needs to track the change to ensure that the needed `time_zone` is the same on every backend connection used by that specific client. When ProxySQL establishes a new connection to a backend it doesn't know the current `time_zone`. Although it is possible to query the backend to retrieve `time_zone` and other variables, querying the backend has a latency cost. For this reason ProxySQL doesn't query the backend to know the value of `time_zone`, and instead it assumes that all the backend connections have by default the `time_zone` defined in `mysql-default_time_zone`.
+
+If a client changes `time_zone` to a value different than `mysql-default_time_zone`, ProxySQL will ensure to change `time_zone` on every connection used by that client.  
+On the other hand, if a client set `time_zone` to the same value specified in `mysql-default_time_zone`, ProxySQL won't change the `time_zone` on the backend connection because it assumes that the `time_zone` is already correct.  
+
+A misconfigured `mysql-default_time_zone` can lead to unexpected results so this variable needs to configured as the default `time_zone` across all backends. If backends have different `time_zone` or if you want ProxySQL to always enforce the `time_zone` specified by the client, `mysql-default_time_zone` can be configured using an invalid `time_zone`. This will force ProxySQL to always change the `time_zone` on backend to whatever value specific by the client.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-default_time_zone</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>SYSTEM</td>
+    </tr>
+    <tr>
+        <td><b>Valid Values</b></td>
+        <td>Any valid or invalid MySQL time_zone</td>
+    </tr>
+</table>​
+
+### `mysql-enforce_autocommit_on_reads`
 
 <table>
     <tr>
@@ -956,6 +1218,33 @@ This variable specifies the maximum size of files created by ProxySQL logger as 
     </tr>
 </table>​
 
+### `mysql-forward_autocommit`
+
+When `mysql-forward_autocommit=false` (the default), ProxySQL will track (and remember) the autocommit value that the client wants and change `autocommit` on a backend connection as needed. For example, if a client sends `set autcommit=0`, ProxySQL will just reply OK. When the client sends a DDL, proxysql will get a connection to target hostgroup, and change `autocommit` before running the DDL.
+
+If mysql-forward_autocommit=true, `SET autocommit=0` is forwarded to the backend. `SET autocommit=0` doesn't start any transaction, the connection is set in the connection pool, and queries may execute on a different connection. If you set `mysql-forward_autocommit=true`, you should also set `mysql-autocommit_false_not_reusable=true` to prevent the connection to be returned to the connection pool. In other words, setting `mysql-forward_autocommit=false` will prevent this behaviour since the autocommit state is tracked.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-forward_autocommit</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>false</td>
+    </tr>
+</table>​
+
 ### `mysql-free_connections_pct`
 
 ProxySQL uses a connection pool to connect to backend servers.  
@@ -1000,6 +1289,93 @@ A connection is idle if it hasn't used since the last round of pings. The time i
 
 Currently unused.
 
+### `mysql-have_ssl`
+
+Introduced in ProxySQL v2.0, enables frontend SSL support (see [SSL Support](https://github.com/sysown/proxysql/wiki/SSL-Support) for more information).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-have_ssl</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>false</td>
+    </tr>
+</table>​
+
+### `mysql-hostgroup_manager_verbose`
+
+Enable verbose logging of hostgroup manager details in ProxySQL logs (e.g. when running `LOAD MYSQL SERVERS TO RUNTIME`).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-hostgroup_manager_verbose</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>2</td>
+    </tr>
+</table>​
+
+### `mysql-init_connect`
+
+String containing one or more SQL statements, separated by semicolons, that will be executed by the ProxySQL for each backend connection when created or initialised e.g. `SET WAIT_TIMEOUT=28800` (works similarly to MySQL's `init_connect` variable).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-init_connect</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>empty string, not set</td>
+    </tr>
+    <tr>
+        <td><b>Valid Values</b></td>
+        <td>String containing one or more SQL statements, separated by semicolons</td>
+    </tr>
+</table>​
+
 ### `mysql-interfaces`
 
 Semicolon-separated list of hostname:port entries for interfaces for incoming MySQL traffic. Note that this also supports UNIX domain sockets for the cases where the connection is done from an application on the same machine.  
@@ -1033,6 +1409,30 @@ In other words, after changing `mysql-interfaces`, you need to run `SAVE MYSQL V
     </tr>
 </table>​
 
+### `mysql-kill_backend_connection_when_disconnect`
+
+When enabled the backend connection for a client connection is killed when the client disconnects (introduced in ProxySQL v2.0).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-kill_backend_connection_when_disconnect</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>true</td>
+    </tr>
+</table>​
 
 ### `mysql-long_query_time`
 
@@ -1200,6 +1600,72 @@ Sessions with active transactions running more than this timeout are killed.
     </tr>
 </table>​
 
+### `mysql-mirror_max_concurrency`
+
+ToDo
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-mirror_max_concurrency</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>16</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>8192</td>
+    </tr>
+</table>​
+
+### `mysql-mirror_max_queue_length`
+
+ToDo
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-mirror_max_queue_length</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>32000</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>1048576</td>
+    </tr>
+</table>​
+
 ### `mysql-monitor_connect_interval`
 
 The interval at which the Monitor module of the proxy will try to connect to all the MySQL servers in order to check whether they are available or not.
@@ -1291,6 +1757,138 @@ It enables or disables MySQL Monitor.
     </tr>
 </table>​
 
+### `mysql-monitor_galera_healthcheck_interval`
+
+The interval at which the proxy should connect to the backend servers in order to monitor the Galera staus of a node. Nodes can be temporarily shunned if their status is not available which is controlled by the `mysql_galera_hostgroups`.`max_transactions_behind` column in the admin interface, at a per-hostgroup level (introduced in ProxySQL v2.0).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_galera_healthcheck_timeout</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>5000</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>50</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>604800000</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_galera_healthcheck_timeout`
+
+How long the Monitor module will wait for a Galera status check reply (introduced in ProxySQL v2.0).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_galera_healthcheck_timeout</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>800</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>50</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>600000</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_groupreplication_healthcheck_interval`
+
+The interval at which the proxy should connect to the backend servers in order to monitor the Group Replication staus of a node. Nodes can be temporarily shunned if their status is not available which is controlled by the `mysql_group_replication_hostgroups`.`max_transactions_behind` column in the admin interface, at a per-hostgroup level.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_groupreplication_healthcheck_timeout</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>5000</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>50</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>604800000</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_groupreplication_healthcheck_timeout`
+
+How long the Monitor module will wait for a Group Replication status check reply.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_groupreplication_healthcheck_timeout</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>800</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>50</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>600000</td>
+    </tr>
+</table>​
+
 ### `mysql-monitor_history`
 
 The duration for which the events for the checks made by the Monitor module are kept. Such events include connecting to backend servers (to check for connectivity issues), querying them with a simple query (in order to check that they are running correctly) or checking their replication lag. These logs are kept in the following admin tables:
@@ -1324,31 +1922,6 @@ The duration for which the events for the checks made by the Monitor module are 
     <tr>
         <td><b>Maximum</b></td>
         <td>604800000</td>
-    </tr>
-</table>​
-
-### `mysql-monitor_username`
-
-Specifies the username that the Monitor module will use to connect to the backends. The user needs only `USAGE` privileges to connect, ping and check read_only. The user needs also `REPLICATION CLIENT` if it needs to monitor replication lag.
-
-<table>
-    <tr>
-        <td valign="top" rowspan="2"><b>System Variable</b></td>
-        <td><b>Name</b></td>
-        <td>mysql-monitor_username</td>
-    </tr>
-    <tr>
-        <td><b>Dynamic</b></td>
-        <td>Yes</td>
-    </tr>
-    <tr>
-        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
-        <td><b>Type</b></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td>monitor</td>
     </tr>
 </table>​
 
@@ -1412,6 +1985,39 @@ Before version 1.4.14, the default was 60000 (1 minute).
     </tr>
 </table>​
 
+### `mysql-monitor_ping_max_failures`
+
+The maximum number of ping failures the Monitor module should tolerate before sending a signal to MySQL_Hostgroups_Manager to kill all connections to the backend server.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_ping_max_failures</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>3</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>1000000</td>
+    </tr>
+</table>​
+
 ### `mysql-monitor_ping_timeout`
 
 How long the Monitor module will wait for a ping reply.
@@ -1442,39 +2048,6 @@ How long the Monitor module will wait for a ping reply.
     <tr>
         <td><b>Maximum</b></td>
         <td>600000</td>
-    </tr>
-</table>​
-
-### `mysql-monitor_read_only_max_timeout_count`
-
-When the monitor thread performs a read_only check, AND the check exceeds `mysql-monitor_read_only_timeout`, repeat the read_only check up to `mysql-monitor_read_only_max_timeout_count` times before setting the slave to OFFLINE HARD.
-
-<table>
-    <tr>
-        <td valign="top" rowspan="2"><b>System Variable</b></td>
-        <td><b>Name</b></td>
-        <td>mysql-monitor_read_only_max_timeout_count</td>
-    </tr>
-    <tr>
-        <td><b>Dynamic</b></td>
-        <td>Yes</td>
-    </tr>
-    <tr>
-        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
-        <td><b>Type</b></td>
-        <td>Integer (milliseconds)</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td>3</td>
-    </tr>
-    <tr>
-        <td><b>Minimum</b></td>
-        <td>1</td>
-    </tr>
-    <tr>
-        <td><b>Maximum</b></td>
-        <td>999999</td>
     </tr>
 </table>​
 
@@ -1511,31 +2084,6 @@ Currently unused. Will be used by the Monitor module in order to collect data ab
     </tr>
 </table>​
 
-### `mysql-monitor_query_status`
-
-Currently unused. Will be used by the Monitor module in order to collect data about the global status of the backend servers.
-
-<table>
-    <tr>
-        <td valign="top" rowspan="2"><b>System Variable</b></td>
-        <td><b>Name</b></td>
-        <td>mysql-monitor_query_status</td>
-    </tr>
-    <tr>
-        <td><b>Dynamic</b></td>
-        <td>Yes</td>
-    </tr>
-    <tr>
-        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
-        <td><b>Type</b></td>
-        <td>String</td>
-    </tr>
-    <tr>
-        <td><b>Default</b></td>
-        <td>SELECT * FROM INFORMATION_SCHEMA.GLOBAL_STATUS</td>
-    </tr>
-</table>​
-
 ### `mysql-monitor_query_timeout`
 
 Currently unused. Will be used by the Monitor module in order to collect data about the global status of the backend servers.
@@ -1561,15 +2109,15 @@ Currently unused. Will be used by the Monitor module in order to collect data ab
     </tr>
 </table>​
 
-### `mysql-monitor_query_variables`
+### `mysql-monitor_read_only_interval`
 
-Currently unused. Will be used by the Monitor module in order to collect data about the global status of the backend servers.
+Defines the frequency to check the Read Only status of a backend server (in milliseconds).
 
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
         <td><b>Name</b></td>
-        <td>mysql-monitor_query_variables</td>
+        <td>mysql-monitor_read_only_interval</td>
     </tr>
     <tr>
         <td><b>Dynamic</b></td>
@@ -1578,11 +2126,85 @@ Currently unused. Will be used by the Monitor module in order to collect data ab
     <tr>
         <td valign="top" rowspan="4"><b>Permitted Values</b></td>
         <td><b>Type</b></td>
-        <td>String</td>
+        <td>Integer (milliseconds)</td>
     </tr>
     <tr>
         <td><b>Default</b></td>
-        <td>SELECT * FROM INFORMATION_SCHEMA.GLOBAL_VARIABLES</td>
+        <td>1000 (1 sec)</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>100</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>604800000</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_read_only_max_timeout_count`
+
+When the monitor thread performs a read_only check, AND the check exceeds `mysql-monitor_read_only_timeout`, repeat the read_only check up to `mysql-monitor_read_only_max_timeout_count` times before setting the slave to OFFLINE HARD.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_read_only_max_timeout_count</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>3</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>999999</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_read_only_timeout`
+
+The timeout for a single attempt at checking the Read Only status on a backend server from the proxy. 
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_read_only_timeout</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (milliseconds)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>800</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>100</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>600000</td>
     </tr>
 </table>​
 
@@ -1652,6 +2274,31 @@ How long the Monitor module will wait for the output of `SHOW SLAVE STATUS` to b
     </tr>
 </table>​
 
+### `mysql-monitor_replication_lag_use_percona_heartbeat`
+
+This variable defines the `<schema>`.`<table>` where `pt-heartbeat` information is written, when this variable is defined replication lag checks are determined based on the values in this table rather than `SHOW SLAVE STATUS`. This is empty by default, when using `pt-heartbeat` the value is typically defined as `percona.heartbeat`.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_replication_lag_use_percona_heartbeat</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td></td>
+    </tr>
+</table>​
+
 ### `mysql-monitor_slave_lag_when_null`
 
 When replication check returns that `Seconds_Behind_Master=NULL` , the value of `mysql-monitor_slave_lag_when_null` (in seconds) is assumed to be the current replication lag. This allow to either shun or keep online a server where replication is broken/stopped.
@@ -1689,8 +2336,110 @@ When replication check returns that `Seconds_Behind_Master=NULL` , the value of 
     </tr>
 </table>​
 
+### `mysql-monitor_threads_max`
+
+Controls the maximum number of threads within the Monitor Module thread pool (introduced in ProxySQL v2.0).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_threads_max</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="5"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>128</td>
+    </tr>
+    <tr>
+        <td><b>Minimum (from 1.3.2 onwards)</b></td>
+        <td>4</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>256</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_threads_min`
+
+Controls the minimum number of threads within the Monitor Module thread pool (introduced in ProxySQL v2.0).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_threads_max</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="5"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>8</td>
+    </tr>
+    <tr>
+        <td><b>Minimum (from 1.3.2 onwards)</b></td>
+        <td>2</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>16</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_threads_queue_maxsize`
+
+ToDo
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_threads_max</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="5"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>128</td>
+    </tr>
+    <tr>
+        <td><b>Minimum (from 1.3.2 onwards)</b></td>
+        <td>4</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>256</td>
+    </tr>
+</table>​
+
+(introduced in ProxySQL v2.0)
 
 ### `mysql-monitor_timer_cached`
+
+`DEPRECATED`
 
 This variable controls whether ProxySQL should use a cached (and less accurate) value of wall clock time, or not. The actual API used for this is described [here](http://stuff.onse.fi/man?program=event_base_gettimeofday_cached&section=3).
 
@@ -1714,6 +2463,86 @@ This variable controls whether ProxySQL should use a cached (and less accurate) 
         <td>true</td>
     </tr>
 </table>​
+
+### `mysql-monitor_username`
+
+Specifies the username that the Monitor module will use to connect to the backends. The user needs only `USAGE` privileges to connect, ping and check read_only. The user needs also `REPLICATION CLIENT` if it needs to monitor replication lag.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_username</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>monitor</td>
+    </tr>
+</table>​
+
+### `mysql-monitor_wait_timeout`
+
+In order to avoid being disconnected the Monitor Module tunes wait_timeout on its connections to backend. This is generally a good thing, however it could become a problem if ProxySQL is acting as a "forwarder", when `mysql-monitor_wait_timeout` is set to `false` the feature is disabled.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_wait_timeout</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>true</td>
+    </tr>
+</table>​
+
+
+### `mysql-monitor_writer_is_also_reader`
+
+When a node change its read_only value from 1 to 0, this variable determines if the node should be present in both hostgroups or not:
+
+- `false` : the node will be moved in writer_hostgroup and removed from reader_hostgroup
+- `true` : the node will be copied in writer_hostgroup and stay also in reader_hostgroup
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-monitor_writer_is_also_reader</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>true</td>
+    </tr>
+</table>​
+
 
 ### `mysql-ping_interval_server_msec`
 
@@ -1844,6 +2673,65 @@ The timeout used in order to detect incoming/outgoing traffic after a connection
     <tr>
         <td><b>Maximum</b></td>
         <td>20000</td>
+    </tr>
+</table>​
+
+### `mysql-query_cache_size_MB`
+
+The total amount of memory used by the Query Cache, note: the current implementation of mysql-query_cache_size_MB doesn't impose a hard limit . Instead, it is used as an argument by the purging thread.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-query_cache_size_MB</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (MB)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>256</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>10485760</td>
+    </tr>
+</table>​
+
+
+### `mysql-query_cache_stores_empty_result`
+
+The variable controls if resultset withour rows will be cached or not (introduced in ProxySQL v2.0).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-query_cache_stores_empty_result</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Boolean</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>true</td>
     </tr>
 </table>​
 
@@ -2081,6 +2969,43 @@ In case of failures while running a query, the same can be retried `mysql-query_
     </tr>
 </table>​
 
+### `mysql-reset_connection_algorithm`
+
+When `reset_connection_algorithm = 2`, MySQL_Thread itself tries to reset connections instead of relying on connections purger HGCU_thread_run() (introduced in ProxySQL v2.0), `reset_connection_algorithm` can be set to:
+
+- `1` = legacy algorithm used in ProxySQL v1.x
+- `2` = algorithm new since ProxySQL v2.0 (new default)
+
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-reset_connection_algorithm</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>2</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>2</td>
+    </tr>
+</table>​
+
 ### `mysql-server_capabilities`
 
 The bitmask of MySQL capabilities (encoded as bits) with which the proxy will respond to clients connecting to it.  
@@ -2174,7 +3099,7 @@ Currently unused. Will be removed in a future version.
 
 ### `mysql-session_debug`
 
-Currently unused. Will be removed in a future version.
+`DEPRECATED`
 
 <table>
     <tr>
@@ -2350,6 +3275,106 @@ Self tuning:
     <tr>
         <td><b>Maximum</b></td>
         <td>31536000</td>
+    </tr>
+</table>​
+
+### `mysql-ssl_p2s_ca`
+
+SSL CA to be used for backend connections.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-ssl_p2s_ca</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="3"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td></td>
+    </tr>
+</table>​
+
+### `mysql-ssl_p2s_cert`
+
+SSL Certificate to be used for backend connections.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-ssl_p2s_cert</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="3"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td></td>
+    </tr>
+</table>​
+
+### `mysql-ssl_p2s_cipher`
+
+SSL Cipher to be used for backend connections (MySQL CIPHER list can be found [here](https://dev.mysql.com/doc/refman/8.0/en/encrypted-connection-protocols-ciphers.html)).
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-ssl_p2s_cipher</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="3"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td></td>
+    </tr>
+</table>​
+
+### `mysql-ssl_p2s_key`
+
+SSL Key to be used for backend connections.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-ssl_p2s_key</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="3"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>String</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td></td>
     </tr>
 </table>​
 
@@ -2556,6 +3581,18 @@ If a resultset returned by a backend server is bigger than this, proxysql will s
 </table>​
 
 Default value: `4194304` (bytes, the equivalent of 4 MB)
+
+### `mysql-throttle_connections_per_sec_to_hostgroup`
+
+ToDo
+
+### `mysql-throttle_max_bytes_per_second_to_client`
+
+ToDo
+
+### `mysql-throttle_ratio_server_to_client`
+
+ToDo
 
 ### `mysql-wait_timeout`
 
