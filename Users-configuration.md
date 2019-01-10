@@ -64,12 +64,21 @@ Empty set (0.00 sec)
 Admin> INSERT INTO mysql_users(username,password) VALUES ('user1','password1');
 Query OK, 1 row affected (0.00 sec)
 
-Admin> SELECT * FROM mysql_users;
-+----------+-----------+--------+---------+-------------------+----------------+---------------+------------------------+--------------+---------+----------+-----------------+
-| username | password  | active | use_ssl | default_hostgroup | default_schema | schema_locked | transaction_persistent | fast_forward | backend | frontend | max_connections |
-+----------+-----------+--------+---------+-------------------+----------------+---------------+------------------------+--------------+---------+----------+-----------------+
-| user1    | password1 | 1      | 0       | 0                 | NULL           | 0             | 0                      | 0            | 1       | 1        | 10000           |
-+----------+-----------+--------+---------+-------------------+----------------+---------------+------------------------+--------------+---------+----------+-----------------+
+Admin> SELECT * FROM mysql_users\G
+*************************** 1. row ***************************
+              username: user1
+              password: password1
+                active: 1
+               use_ssl: 0
+     default_hostgroup: 0
+        default_schema: NULL
+         schema_locked: 0
+transaction_persistent: 1
+          fast_forward: 0
+               backend: 1
+              frontend: 1
+       max_connections: 10000
+               comment: 
 1 row in set (0.00 sec)
 ```
 
