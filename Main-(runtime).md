@@ -6,16 +6,20 @@ Admin> SHOW TABLES FROM main;
 +--------------------------------------------+
 | global_variables                           |
 | mysql_collations                           |
+| mysql_galera_hostgroups                    |
 | mysql_group_replication_hostgroups         |
 | mysql_query_rules                          |
+| mysql_query_rules_fast_routing             |
 | mysql_replication_hostgroups               |
 | mysql_servers                              |
 | mysql_users                                |
 | proxysql_servers                           |
 | runtime_checksums_values                   |
 | runtime_global_variables                   |
+| runtime_mysql_galera_hostgroups            |
 | runtime_mysql_group_replication_hostgroups |
 | runtime_mysql_query_rules                  |
+| runtime_mysql_query_rules_fast_routing     |
 | runtime_mysql_replication_hostgroups       |
 | runtime_mysql_servers                      |
 | runtime_mysql_users                        |
@@ -23,7 +27,7 @@ Admin> SHOW TABLES FROM main;
 | runtime_scheduler                          |
 | scheduler                                  |
 +--------------------------------------------+
-18 rows in set (0.00 sec)
+22 rows in set (0.00 sec)
 ```
 
 # Key Configuration Tables
