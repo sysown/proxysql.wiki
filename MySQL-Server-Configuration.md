@@ -69,6 +69,7 @@ Admin> SELECT * FROM mysql_servers\G
        hostgroup_id: 0
            hostname: 172.16.0.1
                port: 3306
+          gtid_port: 0
              status: ONLINE
              weight: 1
         compression: 0
@@ -76,7 +77,7 @@ Admin> SELECT * FROM mysql_servers\G
 max_replication_lag: 0
             use_ssl: 0
      max_latency_ms: 0
-            comment:
+            comment: 
 1 row in set (0.00 sec)
 ```
 
