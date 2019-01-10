@@ -6,15 +6,15 @@ When connecting to the ProxySQL admin interface, we can see that there are a few
 
 ```bash
 mysql> show databases;
-+-----+---------+------------------+
-| seq | name    | file             |
-+-----+---------+------------------+
-| 0   | main    |                  |
-| 2   | disk    | /tmp/proxysql.db |
-| 3   | stats   |                  |
-| 4   | monitor |                  |
-| 5   | myhgm   |                  |
-+-----+---------+------------------+
++-----+---------------+-------------------------------------+
+| seq | name          | file                                |
++-----+---------------+-------------------------------------+
+| 0   | main          |                                     |
+| 2   | disk          | /var/lib/proxysql/proxysql.db       |
+| 3   | stats         |                                     |
+| 4   | monitor       |                                     |
+| 5   | stats_history | /var/lib/proxysql/proxysql_stats.db |
++-----+---------------+-------------------------------------+
 5 rows in set (0.00 sec)
 
 ```
