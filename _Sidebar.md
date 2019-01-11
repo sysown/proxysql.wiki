@@ -1,4 +1,3 @@
-<a><img src="https://proxysql.com/assets/images/sm-share-default.png" alt="ProxySQL"></a>
 - [Getting started](Home)
 - [Configuring ProxySQL](Configuring-ProxySQL)
   - [Global Variables](Global-variables)
