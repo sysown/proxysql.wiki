@@ -34,7 +34,7 @@ Admin> show tables from stats;
 18 rows in set (0.00 sec)
 ```
 
-### `stats.global_variables`
+### `global_variables`
 
 Table `stats.global_variables` exists only to facilitate connections from libraries that issues `SELECT @@max_allowed_packet` or similar. It content can be ignored:
 
@@ -48,7 +48,7 @@ Admin> SELECT * FROM stats.global_variables;
 1 row in set (0.00 sec)
 ```
 
-### `stats.stats_memory_metrics`
+### `stats_memory_metrics`
 
 ```
 Admin> SELECT * FROM stats.stats_memory_metrics;
@@ -91,7 +91,7 @@ Other memory metrics:
 * `SQLite3_memory_bytes` : memory used by the embedded SQLite
 * `query_digest_memory` : memory used to store data related to `stats_mysql_query_digest`
 
-### `stats.stats_mysql_commands_counters`
+### `stats_mysql_commands_counters`
 
 Table `stats_mysql_commands_counters` keep records of all type of queries executed, and collects statistics based on their execution time, grouping them into buckets:
 
@@ -124,7 +124,7 @@ The fields have the following semantics:
 
 Note: statistics for table `stats_mysql_commands_counters` are processed only if global variable `mysql-commands_stats` is set to `true` . This is the default, and used for other queries processing. It is recommended to **NOT** disable it.
 
-### `stats.stats_mysql_connection_pool`
+### `stats_mysql_connection_pool`
 
 Here is the statement used to create the `stats_mysql_connection_pool` table:
 ```sql
@@ -192,19 +192,19 @@ Admin> SELECT hostgroup hg, srv_host, Queries, Bytes_data_sent, Bytes_data_recv,
 
 In the above it is possible to note how multiplexing is efficient (few used connections).
 
-### `stats.stats_mysql_connection_pool_reset`
+### `stats_mysql_connection_pool_reset`
 
 Querying table `stats_mysql_connection_pool_reset` is equivalent to querying `stats_mysql_connection_pool`, with the only difference that all statistics are reset to 0 at the end of the  `SELECT` statement.
 
-### `stats.stats_mysql_errors`
+### `stats_mysql_errors`
 
 ToDo
 
-### `stats.stats_mysql_errors_reset`
+### `stats_mysql_errors_reset`
 
 ToDo
 
-### `stats.stats_mysql_global`
+### `stats_mysql_global`
 
 Here is the statement used to create the `stats_mysql_global` table:
 
@@ -237,7 +237,7 @@ Admin> select * from stats.stats_mysql_global;
 | Slow_queries                 | 0              |
 +------------------------------+----------------+
 ```
-### `stats.stats_mysql_gtid_executed`
+### `stats_mysql_gtid_executed`
 
 The “stats_mysql_gtid_executed” table provides statistics related to GTID tracking for consistent reads. The table shows the GTID sets and number of events executed on each backend node.
 
@@ -277,7 +277,7 @@ gtid_executed: 85c17137-4258-11e8-8090-0242ac130002:1-146300,8a093f5f-4258-11e8-
 gtid_executed: 85c17137-4258-11e8-8090-0242ac130002:1-146301,8a0ac961-4258-11e8-8003-0242ac130003:1-5
 
 ```
-### `stats.stats_mysql_prepared_statements_info`
+### `stats_mysql_prepared_statements_info`
 
 Because of multiplexing, it is possible that a client prepares a PS in a backend connection but that connection is not free when that same client wants to execute the PS.
 Furthermore, it is possible that multiple clients prepare the same PS.
@@ -305,7 +305,7 @@ Create Table: CREATE TABLE stats_mysql_prepared_statements_info (
 1 row in set (0.00 sec)
 ```
 
-### `stats.stats_mysql_processlist`
+### `stats_mysql_processlist`
 
 Here is the statement used to create the `stats_mysql_processlist` table:
 
@@ -359,7 +359,7 @@ mysql> select * from stats_mysql_processlist;
 
 **Note:** ProxySQL also supports the commands **SHOW PROCESSLIST** and **SHOW FULL PROCESSLIST** to return information related to current sessions.
 
-### `stats.stats_mysql_query_digest` and `stats.stats_mysql_query_digest_reset`
+### `stats_mysql_query_digest` and `stats.stats_mysql_query_digest_reset`
 
 Here is the statement used to create the `stats_mysql_query_digest` table:
 
@@ -413,12 +413,12 @@ Note that the times in this table refers to the time elapsed between the time in
 The `stats_mysql_query_digest_reset` table is identical in content and structure, but querying it also atomically resets the internal statistics to zero.
 
 
-### `stats.stats_mysql_query_digest_reset`
+### `stats_mysql_query_digest_reset`
 
 Table `stats_mysql_query_digest_reset` is identical to `stats_mysql_query_digest`, but reading from `stats_mysql_query_digest_reset` causes all statistics to be reset at the end of the `SELECT`.
 
 
-### `stats.stats_mysql_query_rules
+### `stats_mysql_query_rules
 
 Table `stats_mysql_query_rules` exports how many times query rules were matching traffic. Here is the statement used to create the `stats_mysql_query_rules` table:
 
@@ -435,7 +435,7 @@ The fields have the following semantics:
 
 Note that `hits` is reset every time query rules are loaded to runtime, either through explicit `LOAD MYSQL QUERY RULES TO RUNTIME` or through implicit resync via ProxySQL Cluster. 
 
-### `stats.stats_mysql_users`
+### `stats_mysql_users`
 
 Table `stats_mysql_users` reports a list of users, their current number of frontend connections, and the total number of frontend connections they can created (as defined in `mysql_users.max_connections`).
 
@@ -456,7 +456,7 @@ Admin> SELECT username, frontend_connections conns, frontend_max_connections max
 
 ```
 
-### `stats.stats_proxysql_servers_checksums`
+### `stats_proxysql_servers_checksums`
 
 ProxySQL instances that are part of a cluster regularly monitor each other to understand if a reconfiguration needs to be triggered.
 It is possible to query the current view of the Cluster through the table `stats_proxysql_servers_checksums`:
@@ -513,7 +513,7 @@ Admin> SELECT 'proxy'||SUBSTR(hostname,11,12) hostname,name,version v, epoch,SUB
 12 rows in set (0.00 sec)
 ```
 
-### `stats.stats_proxysql_servers_metrics`
+### `stats_proxysql_servers_metrics`
 
 ProxySQL instances in a Cluster regularly exchange global statuses.
 Some of these statuses are visible in `stats_proxysql_servers_metrics`:
@@ -551,7 +551,7 @@ Admin> SELECT 'proxy'||SUBSTR(hostname,11,12) hostname , response_time_ms rtt_ms
 3 rows in set (0.00 sec)
 ```
 
-### `stats.stats_proxysql_servers_status`
+### `stats_proxysql_servers_status`
 
 Currently unused - this table was created to show general statistics related to all the services configured in the `proxysql_servers` table.
 
