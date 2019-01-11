@@ -6,7 +6,7 @@
   - [Password management](Password-management)
   - [Scheduler](Scheduler)
   - [Query Logging](Query-Logging)
-  - [The Admin Schemas](The-Admin-Schemas)
+  - [Admin Schemas](The-Admin-Schemas)
     - [main (runtime)](Main-(runtime))
       - [Servers](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_servers)
       - [Replication Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_replication_hostgroups)
