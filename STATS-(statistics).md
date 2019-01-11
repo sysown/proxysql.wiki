@@ -206,6 +206,8 @@ ToDo
 
 ### `stats_mysql_global`
 
+One of the most important tables in “stats” schema is “stats_mysql_global” which exports counters related to various ProxySQL’s internals.
+
 Here is the statement used to create the `stats_mysql_global` table:
 
 ```sql
@@ -215,26 +217,31 @@ CREATE TABLE stats_mysql_global (
 )
 ```
 
-Each row represents a global statistic at the proxy level related to MySQL. Currently, the available variables are:
-* Client_Connections_aborted - number of frontend connections aborted due to invalid credential or max_connections reached
-* Client_Connections_connected - number of frontend connections currently connected
-* Client_Connections_created - number of frontend connections created so far
-* Questions - total number of queries sent from frontends
-* Slow_queries - number of queries that ran for longer than the threshold in milliseconds defined in global variable `mysql-long_query_time`
+Each row represents a global statistic at the proxy level related to MySQL including:
+* Key Memory Usage
+* Prepared Statements
+* Query Cache
+* Processing Time
+* Global Connections
+* Threads / Workers
+* Connection Pooling
+* Transactions
+* SQL Statements
+
 
 The same output is available using the **SHOW MYSQL STATUS** command.
 
 Example:
 ```sql
-Admin> select * from stats.stats_mysql_global;
+Admin> select * from stats.stats_mysql_global limit 5;
 +------------------------------+----------------+
 | Variable_Name                | Variable_Value |
 +------------------------------+----------------+
+| ProxySQL_Uptime              | 93382          |
+| Active_Transactions          | 0              |
 | Client_Connections_aborted   | 0              |
 | Client_Connections_connected | 4              |
 | Client_Connections_created   | 4              |
-| Questions                    | 36337716       |
-| Slow_queries                 | 0              |
 +------------------------------+----------------+
 ```
 ### `stats_mysql_gtid_executed`
