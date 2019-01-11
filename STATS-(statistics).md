@@ -34,7 +34,7 @@ Admin> show tables from stats;
 18 rows in set (0.00 sec)
 ```
 
-### table `stats.global_variables`
+### `stats.global_variables`
 
 Table `stats.global_variables` exists only to facilitate connections from libraries that issues `SELECT @@max_allowed_packet` or similar. It content can be ignored:
 
