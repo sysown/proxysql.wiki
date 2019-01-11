@@ -835,7 +835,8 @@ Disable multiplexing for a short period of time on a connection, this will allow
 
 ### `mysql-connection_max_age_ms`
 
-When `mysql-connection_max_age_ms` is set to a value greater than 0, inactive connections in the connection pool (therefore not currently used by any session) are closed if they were created more than `mysql-connection_max_age_ms` milliseconds ago. By default, connections aren't closed based on their age.
+When `mysql-connection_max_age_ms` is set to a value greater than 0, inactive connections in the connection pool (therefore not currently used by any session) are closed if they were created more than `mysql-connection_max_age_ms` milliseconds ago. By default, connections aren't closed based on their age.  
+When `mysql-connection_max_age_ms` is reached, connections are simply disconnected, without sending `COM_QUIT` command to the server, so this might result in 'Aborted connection' warnings showing up in your MySQL server logs (this behaviour is intended, see #1861).
 
 <table>
     <tr>
