@@ -1,3 +1,5 @@
+![ProxySQL](https://proxysql.com/assets/images/sm-share-default.png)
+
 Getting started
 ===============
 
