@@ -204,7 +204,7 @@ ToDo
 
 ToDo
 
-## `stats.stats_mysql_global`
+### `stats.stats_mysql_global`
 
 Here is the statement used to create the `stats_mysql_global` table:
 
