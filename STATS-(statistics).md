@@ -228,7 +228,6 @@ Each row represents a global statistic at the proxy level related to MySQL inclu
 * Transactions
 * SQL Statements
 
-
 The same output is available using the **SHOW MYSQL STATUS** command.
 
 Example:
@@ -244,6 +243,55 @@ Admin> select * from stats.stats_mysql_global limit 5;
 | Client_Connections_created   | 4              |
 +------------------------------+----------------+
 ```
+
+#### Variable description:
+
+* `ProxySQL_Uptime` – the total uptime of ProxySQL in seconds
+* `Active_Transactions` – provides a count of how many client connection are currently processing a transaction
+* `Client_Connections_aborted` - client failed connections (or closed improperly)
+* `Client_Connections_connected` - client connections that are currently connected
+* `Client_Connections_created` - total number of client connections created
+* `Server_Connections_aborted` - backend failed connections (or closed improperly)
+* `Server_Connections_connected` - backend connections that are currently connected
+* `Server_Connections_created` - total number of backend connections created
+* `Client_Connections_non_idle` - number of client connections that are currently handled by the main worker threads. If ProxySQL isn't running with "--idle-threads", Client_Connections_non_idle is always equal to "Client_Connections_connected"
+* `Backend_query_time_nsec` - time spent making network calls to communicate with the backends
+* `mysql_backend_buffers_bytes` - buffers related to backend connections if "fast_forward" is used (0 means `fast_forward` is not used)
+* `mysql_frontend_buffers_bytes` - buffers related to frontend connections (read/write buffers and other queues)
+* `mysql_session_internal_bytes` - other memory used by ProxySQL to handle MySQL Sessions
+* `Com_frontend_stmt_prepare / Com_frontend_stmt_execute / Com_frontend_stmt_close` - represent the number of “PREPARE / EXECUTE / CLOSE” executed by clients. It is common for clients to prepare a statement, execute the statement once, and then close it so these 3 metrics values are often almost identical.
+* `Com_backend_stmt_prepare / Com_backend_stmt_execute / Com_backend_stmt_close` - represent the number of “PREPARE” / “EXECUTE” / “CLOSE” executed by ProxySQL against the backends. Com_backend_stmt_execute should roughly match Com_frontend_stmt_execute. ProxySQL tracks and re-uses prepared statements across connections where possible so Com_backend_stmt_prepare is generally much smaller than Com_frontend_stmt_prepare. Com_backend_stmt_close is always 0 in the current implementation as ProxySQL never closes prepared statements as it is inefficient (a network round trip would be wasted). Instead, when "mysql-max_stmts_per_connection" is reached in a backend connection and the connection returns to the connection pool and is reset (implicitly closing all prepared statements)
+* `MySQL_Thread_Workers` - number of MySQL Thread workers i.e. “mysql-threads”
+* `MySQL_Monitor_Workers` - The number of monitor threads. By default it is twice the number of worker threads, initially capped to 16 yet more threads will be created checks are being queued. Monitor threads perform blocking network operations and do not consume much CPU
+* `ConnPool_get_conn_success` - number of requests where a connection was already available in the connection pool
+* `ConnPool_get_conn_failure` - number of requests where a connection was not available in the connection pool and either: a new connection had to be created or no backend was available
+* `ConnPool_get_conn_immediate` - number of connections that a MySQL Thread obtained from its own local connection pool cache. This value tends to be large only when there is high concurrency.
+* `Questions` - the total number of client requests / statements executed
+* `Slow_queries` - the total number of queries with an execution time greater than "mysql-long_query_time" milliseconds
+* `MyHGM_myconnpoll_get` – the number of requests made to the connection pool
+* `MyHGM_myconnpoll_get_ok` – the number of successful requests to the connection pool (i.e. where a connection was available)
+* `MyHGM_myconnpoll_push` – the number of connections returned to the connection pool
+* `MyHGM_myconnpoll_destroy` – the number of connections considered unhealthy and therefore closed
+* `MyHGM_myconnpoll_reset` – the number of connections that have been reset / re-initialized using "COM_CHANGE_USER"
+* `SQLite3_memory_bytes` - memory used by SQLite
+* `ConnPool_memory_bytes` - memory used by the connection pool to store connections metadata
+* `Stmt_Client_Active_Total` – the total number of prepared statements that are in use by clients
+* `Stmt_Client_Active_Unique` – this variable tracks the number of unique prepared statements currently in use by clients
+* `Stmt_Server_Active_Total` – the total number of prepared statements currently available across all backend connections
+* `Stmt_Server_Active_Unique` – the number of unique prepared statements currently available across all backend connections
+* `Stmt_Cached` - this is the number of global prepared statements for which proxysql has metadata
+* `Stmt_Max_Stmt_id` - when a new global prepared statement is created, a new "stmt_id" is used. Stmt_Max_Stmt_id represents the maximum "stmt_id" ever used. When metadata for a prepared statement is dropped, the "stmt_id" may be reused
+* `Query_Cache_Memory_bytes` - memory currently used by the query cache (more details later)
+* `Query_Cache_Entries` - number of entries currently stored in the query cache
+* `Query_Cache_Memory_bytes` - memory usage of the query cache
+* `Query_Cache_Purged` -  number of entries purged by the Query Cache due to TTL expiration
+* `Query_Cache_bytes_IN` - number of bytes sent into the Query Cache
+* `Query_Cache_bytes_OUT` - number of bytes read from the Query Cache
+* `Query_Cache_count_GET` - number of read requests
+* `Query_Cache_count_GET_OK` - number of successful read requests
+* `Query_Cache_count_SET` - number of write requests
+* `Query_Processor_time_nsec` - the time spent inside the Query Processor to determine what action needs to be taken with the query (internal module)
+
 ### `stats_mysql_gtid_executed`
 
 The “stats_mysql_gtid_executed” table provides statistics related to GTID tracking for consistent reads. The table shows the GTID sets and number of events executed on each backend node.
@@ -423,7 +471,6 @@ The `stats_mysql_query_digest_reset` table is identical in content and structure
 ### `stats_mysql_query_digest_reset`
 
 Table `stats_mysql_query_digest_reset` is identical to `stats_mysql_query_digest`, but reading from `stats_mysql_query_digest_reset` causes all statistics to be reset at the end of the `SELECT`.
-
 
 ### `stats_mysql_query_rules
 
