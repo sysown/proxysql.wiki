@@ -15,6 +15,7 @@
       - [Query Rules](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules)
       - [Query Rules Fast Routing](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules_fast_routing)
       - [Global Variables](https://github.com/sysown/proxysql/wiki/Main-(runtime)#global_variables)
+      - [ProxySQL Servers](https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster#table-proxysql_servers)
       - [Scheduler](https://github.com/sysown/proxysql/wiki/Main-(runtime)#scheduler)
       - [Collations](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_collations)
       - [Runtime Tables](https://github.com/sysown/proxysql/wiki/Main-(runtime)#runtime-tables)
