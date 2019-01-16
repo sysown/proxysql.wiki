@@ -29,7 +29,7 @@
       - [GTID](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_gtid_executed)
       - [Prepared Statements](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_prepared_statements_info)
       - [Processlist](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_processlist)
-      - [Query Digest](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_query_digest-and-stats_mysql_query_digest_reset)
+      - [Query Digest](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_query_digest-and-statsstats_mysql_query_digest_reset)
       - [Query Rules](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_query_rules)
       - [MySQL Users](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_users)
       - [ProxySQL Cluster Checksums](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_proxysql_servers_checksums)
