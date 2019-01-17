@@ -100,17 +100,43 @@ Query OK, 0 rows affected (0.01 sec)
 mysql> SAVE MYSQL VARIABLES TO DISK;
 Query OK, 58 rows affected (0.00 sec)
 ```
+To verify SSL is working as expected between ProxySQL and MySQL and to check the SSL CIPHER connect to ProxySQL and run `SHOW SESSION STATUS LIKE "Ssl_cipher"`, for example:
 
+```
+mysql -h127.0.0.1 -P6033 -uroot -psecret -e 'SHOW SESSION STATUS LIKE "Ssl_cipher"'
++---------------+----------------------+
+| Variable_name | Value                |
++---------------+----------------------+
+| Ssl_cipher    | ECDHE-RSA-AES256-SHA |
++---------------+----------------------+
+```
 
 Happy SSLing!
 
 
 # SSL configuration for frontends
 
-Available since 2.0, although disabled by default.   
-To enable SSL for frontend connections, you need to enable `mysql-have_ssl=true`
+Available since 2.0, although disabled by default. 
+  
+To enable SSL for frontend connections, you need to enable `mysql-have_ssl=true`. Once this variable has been enabled ProxySQL will generate the following files automatically in the datadir (`/var/lib/proxysql`):
 
-Supported protocol:
+```
+proxysql-ca.pem
+proxysql-cert.pem
+proxysql-key.pem
+```
+
+NOTE: These files can be replaced with your own if you would like to use a predefined configuration. Also be aware that only new connections will use SSL after the `mysql-have_ssl=true` variable is updated and `LOAD MYSQL VARIABLES TO RUNTIME` is executed.
+
+To verify SSL is working and to check the SSL CIPHER between your MySQL client and ProxySQL connect to ProxySQL and run `\s`, for example:
+
+```
+mysql -h127.0.0.1 -P6033 -uroot -psecret -e'\s' | grep -P 'SSL|Connection'
+SSL: Cipher in use is DHE-RSA-AES256-SHA
+Connection: 127.0.0.1 via TCP/IP
+```
+
+The supported protocols are:
 ```
 SSLv2
 SSLv3
@@ -118,7 +144,8 @@ TLSv1
 TLSv1.1
 TLSv1.2
 ```
-Supported ciphers:
+
+The supported ciphers are:
 ```
 DHE-RSA-AES256-GCM-SHA384
 DHE-RSA-AES256-SHA256
