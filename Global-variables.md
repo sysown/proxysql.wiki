@@ -506,6 +506,42 @@ This variable defines on which port the web server is listening.
 
 ## MySQL Variables
 
+### `mysql-auto_increment_delay_multiplex`
+
+Several applications rely, explicitly or implicitly, to the value returned by `LAST_INSERT_ID()`. If multiplexing is not configured correctly, or if the queries pattern is really unpredictable (for example if new queries are often deployed), it is possible that the query using `LAST_INSERT_ID()` uses a connection different than the connection where an auto-increment was used.  
+If `mysql-auto_increment_delay_multiplex` is set, after an OK packet with `last_insert_id` is received, multiplexing is temporary disabled for the same number of queries as specified in `mysql-auto_increment_delay_multiplex`.  
+Note that disabling multiplexing doesn't disable routing, so it is important to configure read/write split correctly.  
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-auto_increment_delay_multiplex</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer (count)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>5</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>1000000</td>
+    </tr>
+</table>​
+
+
 ### `mysql-autocommit_false_is_transaction`
 
 If `mysql-autocommit_false_is_transaction=true` (false by default), a connection with `autocommit=0` is treated as a transaction. If `forward_autocommit=true` (false by default), the same behavior applies.
