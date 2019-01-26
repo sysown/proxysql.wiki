@@ -8,8 +8,8 @@ Released packages can be found here: https://github.com/sysown/proxysql/releases
 
 Just download a package and use your systems package manager to install it:
 ```bash
-wget https://github.com/sysown/proxysql/releases/download/v1.4.9/proxysql_1.4.9-ubuntu16_amd64.deb
-dpkg -i proxysql_1.4.9-ubuntu16_amd64.deb
+wget https://github.com/sysown/proxysql/releases/download/v2.0.1/proxysql_2.0.1-ubuntu16_amd64.deb
+dpkg -i proxysql_2.0.1-ubuntu16_amd64.deb
 ```
 
 Alternatively you can also use the available repositories:
@@ -20,9 +20,10 @@ Adding repository:
 ```bash
 apt-get install -y lsb-release
 wget -O - 'http://repo.proxysql.com/ProxySQL/repo_pub_key' | apt-key add -
-echo deb http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/$(lsb_release -sc)/ ./ \
+echo deb http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/$(lsb_release -sc)/ ./ \
 | tee /etc/apt/sources.list.d/proxysql.list
 ```
+Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/$(lsb_release -sc)/ ./` instead.
 
 Installing:
 ```bash
@@ -37,11 +38,12 @@ Adding repository:
 cat <<EOF | tee /etc/yum.repos.d/proxysql.repo
 [proxysql_repo]
 name= ProxySQL YUM repository
-baseurl=http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/\$releasever
+baseurl=http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/centos/\$releasever
 gpgcheck=1
 gpgkey=http://repo.proxysql.com/ProxySQL/repo_pub_key
 EOF
 ```
+Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/$releasever` instead
 
 Installing:
 ```bash
