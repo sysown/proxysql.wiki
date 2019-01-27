@@ -1,9 +1,7 @@
 # Mirroring
 
-Mirroring in ProxySQL should be considered experimental:
-* specifications can change at any time.
-* this hasn't been extensively tested
-* upgrades from previous versions that do not support mirroring will lose any previously defined query rules
+Note that:
+* specifications can change at any time
 * It doesn't support prepared statements
 
 ### Extensions to mysql_query_rules
