@@ -50,6 +50,22 @@ Installing:
 yum install proxysql OR yum install proxysql-version
 ```
 
+Amazon Linux Servers (AMI v1):
+```bash
+vi /etc/yum.repos.d/proxysql.repo
+[proxysql_repo]
+name= ProxySQL YUM repository
+baseurl=http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/centos/latest
+gpgcheck=1
+gpgkey=http://repo.proxysql.com/ProxySQL/repo_pub_key
+```
+Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/latest` instead
+
+Installing:
+```bash
+yum install proxysql OR yum install proxysql-version
+```
+
 ### Service management
 Once the software is installed, you can use the `service` command to control the process:  
 
