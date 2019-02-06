@@ -23,7 +23,7 @@ wget -O - 'http://repo.proxysql.com/ProxySQL/repo_pub_key' | apt-key add -
 echo deb http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/$(lsb_release -sc)/ ./ \
 | tee /etc/apt/sources.list.d/proxysql.list
 ```
-Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/$(lsb_release -sc)/ ./` instead.
+Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/$(lsb_release -sc)/ ./` instead.
 
 Installing:
 ```bash
