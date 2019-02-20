@@ -22,7 +22,7 @@ MySQL worker threads listen all on the same port(s). When a new client connects,
 ## MySQL auxiliary threads
 
 These threads are also known as “idle threads”.  
-If `proxysql` is started with `—idle-threads` option, for each MySQL worker thread an auxiliary thread is started. Each MySQL worker thread and it auxiliary thread work together: the first thread handles active connections and assign to the second thread all idle connections, while the second thread only waits for an event (or a timeout) to happen on the idle connections and pass them back to the first thread if this happens.  
+If `proxysql` is started with `-idle-threads` option, for each MySQL worker thread an auxiliary thread is started. Each MySQL worker thread and it auxiliary thread work together: the first thread handles active connections and assign to the second thread all idle connections, while the second thread only waits for an event (or a timeout) to happen on the idle connections and pass them back to the first thread if this happens.  
 The use of “idle threads” is recommended when the number of active clients connections is very small compared to the number of idle clients connections.  
 This allows ProxySQL to handle hundreds of thousands of connections (tested up to 1 million connections).
 
