@@ -19,11 +19,11 @@ Alternatively you can also use the available repositories:
 Adding repository:
 ```bash
 apt-get install -y lsb-release
-wget -O - 'http://repo.proxysql.com/ProxySQL/repo_pub_key' | apt-key add -
-echo deb http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/$(lsb_release -sc)/ ./ \
+wget -O - 'https://repo.proxysql.com/ProxySQL/repo_pub_key' | apt-key add -
+echo deb https://repo.proxysql.com/ProxySQL/proxysql-2.0.x/$(lsb_release -sc)/ ./ \
 | tee /etc/apt/sources.list.d/proxysql.list
 ```
-Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/$(lsb_release -sc)/ ./` instead.
+Note: For 1.4.x series releases use `https://repo.proxysql.com/ProxySQL/proxysql-1.4.x/$(lsb_release -sc)/ ./` instead.
 
 Installing:
 ```bash
@@ -38,12 +38,12 @@ Adding repository:
 cat <<EOF | tee /etc/yum.repos.d/proxysql.repo
 [proxysql_repo]
 name= ProxySQL YUM repository
-baseurl=http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/centos/\$releasever
+baseurl=https://repo.proxysql.com/ProxySQL/proxysql-2.0.x/centos/\$releasever
 gpgcheck=1
-gpgkey=http://repo.proxysql.com/ProxySQL/repo_pub_key
+gpgkey=https://repo.proxysql.com/ProxySQL/repo_pub_key
 EOF
 ```
-Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/$releasever` instead
+Note: For 1.4.x series releases use `https://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/$releasever` instead
 
 Installing:
 ```bash
@@ -57,11 +57,11 @@ Adding repository:
 vi /etc/yum.repos.d/proxysql.repo
 [proxysql_repo]
 name= ProxySQL YUM repository
-baseurl=http://repo.proxysql.com/ProxySQL/proxysql-2.0.x/centos/latest
+baseurl=https://repo.proxysql.com/ProxySQL/proxysql-2.0.x/centos/latest
 gpgcheck=1
-gpgkey=http://repo.proxysql.com/ProxySQL/repo_pub_key
+gpgkey=https://repo.proxysql.com/ProxySQL/repo_pub_key
 ```
-Note: For 1.4.x series releases use `http://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/latest` instead
+Note: For 1.4.x series releases use `https://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/latest` instead
 
 Installing:
 ```bash
