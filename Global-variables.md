@@ -1950,7 +1950,7 @@ The duration for which the events for the checks made by the Monitor module are 
     </tr>
     <tr>
         <td><b>Default</b></td>
-        <td>600000 (100 seconds)</td>
+        <td>600000 (60 seconds)</td>
     </tr>
     <tr>
         <td><b>Minimum</b></td>
