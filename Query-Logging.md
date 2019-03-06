@@ -1,6 +1,6 @@
 # Query Logging
 
-proxySQL is able to log queries that pass through.  Logging is configured with Query Rules.  This allows very broad or granular logging.  
+ProxySQL is able to log queries that pass through.  Logging is configured with Query Rules.  This allows very broad or granular logging.  
 
 ## Setup
 First, enable logging globally 
