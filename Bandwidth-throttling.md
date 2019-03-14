@@ -4,7 +4,7 @@ ProxySQL 1.4.4 introduces 2 new bandwidth throttling:
 
 # Bandwidth throttling from ProxySQL to client
 
-In ProxySQL 1.4.4 a new global variable named [throttle_max_bytes_per_second_to_client](https://github.com/sysown/proxysql/wiki/Global-variables#mysql-throttle_max_bytes_per_second_to_client) was added. This variable defines the maximum number of bytes per second sent to a client.  
+In ProxySQL 1.4.4 a new global variable named [mysql-throttle_max_bytes_per_second_to_client](https://github.com/sysown/proxysql/wiki/Global-variables#mysql-throttle_max_bytes_per_second_to_client) was added. This variable defines the maximum number of bytes per second sent to a client.  
 Note that currently this is only a global variable: it affects every single client connection, no matter from where hostgroup the resultset is coming, neither how many clients are connected.  
 This feature is useful to limit the bandwidth used between the client and proxysql, for example to avoid the financial penalty of purchasing an expensive committed information rate from an Internet service provider.  
 * Minimum value: 1024       (1KB/s)  
