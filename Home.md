@@ -131,8 +131,8 @@ service proxysql initial
 ### Upgrades
 Just install the new package and restart ProxySQL:
 ```bash
-wget https://github.com/sysown/proxysql/releases/download/v1.4.9/proxysql_1.4.9-ubuntu16_amd64.deb
-dpkg -i proxysql_1.4.9-ubuntu16_amd64.deb
+wget https://github.com/sysown/proxysql/releases/download/v2.0.2/proxysql_2.0.2-ubuntu16_amd64.deb
+dpkg -i proxysql_2.0.2-ubuntu16_amd64.deb
 service proxysql restart
 ```
 
