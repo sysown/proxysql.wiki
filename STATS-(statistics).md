@@ -36,7 +36,7 @@ Admin> show tables from stats;
 
 ### `global_variables`
 
-Table `stats.global_variables` exists only to facilitate connections from libraries that issues `SELECT @@max_allowed_packet` or similar. It content can be ignored:
+Table `stats.global_variables` exists only to facilitate connections from libraries that issues `SELECT @@max_allowed_packet` or similar. Its content can be ignored:
 
 ```
 Admin> SELECT * FROM stats.global_variables;
