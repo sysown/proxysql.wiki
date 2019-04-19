@@ -1868,7 +1868,7 @@ The interval at which the proxy should connect to the backend servers in order t
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
         <td><b>Name</b></td>
-        <td>mysql-monitor_groupreplication_healthcheck_timeout</td>
+        <td>mysql-monitor_groupreplication_healthcheck_interval</td>
     </tr>
     <tr>
         <td><b>Dynamic</b></td>
@@ -2375,8 +2375,7 @@ When replication check returns that `Seconds_Behind_Master=NULL` , the value of 
 
 ### `mysql-monitor_threads_max`
 
-Controls the maximum number of threads within the Monitor Module thread pool (introduced in ProxySQL v2.0).
-
+Controls the maximum number of threads within the Monitor Module thread pool. Introduced in ProxySQL v2.0. From 1.3.2 and before 2.0 the minimum value was hardcoded.
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
@@ -2408,13 +2407,13 @@ Controls the maximum number of threads within the Monitor Module thread pool (in
 
 ### `mysql-monitor_threads_min`
 
-Controls the minimum number of threads within the Monitor Module thread pool (introduced in ProxySQL v2.0).
+Controls the minimum number of threads within the Monitor Module thread pool. Introduced in ProxySQL v2.0. From 1.3.2 and before 2.0 the minimum value was hardcoded.
 
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
         <td><b>Name</b></td>
-        <td>mysql-monitor_threads_max</td>
+        <td>mysql-monitor_threads_min</td>
     </tr>
     <tr>
         <td><b>Dynamic</b></td>
@@ -2441,13 +2440,13 @@ Controls the minimum number of threads within the Monitor Module thread pool (in
 
 ### `mysql-monitor_threads_queue_maxsize`
 
-ToDo
+The variable controls how many checks are queued before starting new monitor threads.
 
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
         <td><b>Name</b></td>
-        <td>mysql-monitor_threads_max</td>
+        <td>mysql-monitor_threads_queue_maxsize</td>
     </tr>
     <tr>
         <td><b>Dynamic</b></td>
@@ -2463,12 +2462,12 @@ ToDo
         <td>128</td>
     </tr>
     <tr>
-        <td><b>Minimum (from 1.3.2 onwards)</b></td>
-        <td>4</td>
+        <td><b>Minimum</b></td>
+        <td>16</td>
     </tr>
     <tr>
         <td><b>Maximum</b></td>
-        <td>256</td>
+        <td>1024</td>
     </tr>
 </table>​
 
@@ -2749,7 +2748,7 @@ The total amount of memory used by the Query Cache, note: the current implementa
 
 ### `mysql-query_cache_stores_empty_result`
 
-The variable controls if resultset withour rows will be cached or not (introduced in ProxySQL v2.0).
+The variable controls if resultset without rows will be cached or not (introduced in ProxySQL v2.0).
 
 <table>
     <tr>
