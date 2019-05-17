@@ -652,3 +652,4 @@ sys.gr_applier_queue_length() as transactions_behind, Count_Transactions_in_queu
 DELIMITER ;
 
 
+then grant select on sys.* to monitoring_user
