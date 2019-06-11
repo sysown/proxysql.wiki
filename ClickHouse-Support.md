@@ -1,6 +1,6 @@
 ### Preface
 
-ProxySQL Support for ClickHouse is experimental and subject to change.
+PrySQL Support for ClickHouse is experimental and subject to change.
 
 ### How to enable support for ClickHouse
 
