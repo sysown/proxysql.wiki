@@ -1,5 +1,6 @@
 - [Getting started](Home)
 - [Configuring ProxySQL](Configuring-ProxySQL)
+  - [Audit Log](Audit-log)
   - [Global Variables](Global-variables)
   - [MySQL Server configuration](MySQL-Server-Configuration)
   - [Users configuration](Users-configuration)
