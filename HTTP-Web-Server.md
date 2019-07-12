@@ -2,7 +2,7 @@ ProxySQL exports a lot of metrics, all visible in the `stats` schema and queryab
 This allows to ingest metrics into external monitoring tools, like Percona PMM, grafana, Severalnines ClusterControl, graphite, datadog, and others already existing or being under development.
 
 Although we believe these monitoring tools are great and they are the right way to monitor ProxySQL, we often faced the issue that ProxySQL isn’t monitored while still being evaluated. This makes very difficult the troubleshooting of performance and behavior in such scenarios.
-For this reason, ProxySQL version 1.4.4 introduces a new and experimental interface: a web UI to export some metrics.
+For this reason, ProxySQL version 1.4.4 introduces a new graphical stats interface: a web UI to export some metrics.
 This feature doesn't replace all the statistics already available through the Admin interface, but facilitate the troubleshooting while ProxySQL is still being evaluated and metrics are not collected into an external software.
 
 This feature is not final yet, only few metrics are available, and it is subject to changes in future.
