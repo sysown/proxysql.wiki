@@ -418,6 +418,7 @@ mysql> select * from stats_mysql_processlist;
 
 Here is the statement used to create the `stats_mysql_query_digest` table:
 
+* before 2.0
 ```sql
 CREATE TABLE stats_mysql_query_digest (
     hostgroup INT,
@@ -432,6 +433,46 @@ CREATE TABLE stats_mysql_query_digest (
     min_time INTEGER NOT NULL,
     max_time INTEGER NOT NULL,
     PRIMARY KEY(schemaname, username, digest)
+)
+```
+
+* since 2.0.0
+```sql
+CREATE TABLE stats_mysql_query_digest (
+    hostgroup INT,
+    schemaname VARCHAR NOT NULL,
+    username VARCHAR NOT NULL,
+    client_address VARCHAR NOT NULL,
+    digest VARCHAR NOT NULL,
+    digest_text VARCHAR NOT NULL,
+    count_star INTEGER NOT NULL,
+    first_seen INTEGER NOT NULL,
+    last_seen INTEGER NOT NULL,
+    sum_time INTEGER NOT NULL,
+    min_time INTEGER NOT NULL,
+    max_time INTEGER NOT NULL,
+    PRIMARY KEY(schemaname, username, client_address, digest)
+)
+```
+
+* since 2.0.6
+```sql
+CREATE TABLE stats_mysql_query_digest (
+    hostgroup INT,
+    schemaname VARCHAR NOT NULL,
+    username VARCHAR NOT NULL,
+    client_address VARCHAR NOT NULL,
+    digest VARCHAR NOT NULL,
+    digest_text VARCHAR NOT NULL,
+    count_star INTEGER NOT NULL,
+    first_seen INTEGER NOT NULL,
+    last_seen INTEGER NOT NULL,
+    sum_time INTEGER NOT NULL,
+    min_time INTEGER NOT NULL,
+    max_time INTEGER NOT NULL,
+    sum_rows_affected INTEGER NOT NULL,
+    sum_rows_sent INTEGER NOT NULL,
+    PRIMARY KEY(schemaname, username, client_address, digest)
 )
 ```
 
@@ -452,6 +493,7 @@ The fields have the following semantics:
 * hostgroup - the hostgroup where the query was sent. A value of `-1` represent a query hitting the Query Cache
 * schemaname - the schema that is currently being queried
 * username - the username with which the MySQL client connected to ProxySQL
+* client_address - the address of the client if `mysql-query_digests_track_hostname=true`
 * digest - a hexadecimal hash that uniquely represents a query with its parameters stripped
 * digest_text - the actual text with its parameters stripped
 * count_star - the total number of times the query has been executed (with different values for the parameters)
@@ -459,6 +501,8 @@ The fields have the following semantics:
 * last_seen - unix timestamp, the last moment (so far) when the query was routed through the proxy
 * sum_time - the total time in microseconds spent executing queries of this type. This is particularly useful to figure out where the most time is spent in your application's workload, and provides a good starting point for where to improve
 * min_time, max_time - the range of durations to expect when executing such a query. min_time is the minimal execution time seen so far, while max_time represents the maximal execution time, both in microseconds.
+* sum_rows_affected - the total number of rows affected
+* sum_rows_sent - the total number of rows sent. This doesn't currently count the number of rows returned from the Query Cache
 
 Note that the times in this table refers to the time elapsed between the time in which ProxySQL receives the query from the client, and the time in which ProxySQL is ready to send the query to the client. Therefore these timers represent the elapsted time as close as possible as seen from the client. To be more precise, it is possible that before executing a query, ProxySQL needs to change charset or schema, find a new backend if the current one is not available anymore, run the query on a different backend if the current one fails, or wait a connection to become free because currently all the connection are in use.
 
@@ -472,7 +516,7 @@ The `stats_mysql_query_digest_reset` table is identical in content and structure
 
 Table `stats_mysql_query_digest_reset` is identical to `stats_mysql_query_digest`, but reading from `stats_mysql_query_digest_reset` causes all statistics to be reset at the end of the `SELECT`.
 
-### `stats_mysql_query_rules
+### `stats_mysql_query_rules`
 
 Table `stats_mysql_query_rules` exports how many times query rules were matching traffic. Here is the statement used to create the `stats_mysql_query_rules` table:
 
