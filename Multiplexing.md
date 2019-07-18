@@ -54,6 +54,11 @@ Most of the session variables are not handled automatically.
 For example, if a client issues `SET TX_ISOLATION=?` , multiplexing is NOT disabled.  
 This is a bug if you have clients that use different `tx_isolation`, while it is a feature if all the clients specify the same `tx_isolation` that is also the default (this is the common case, in my experience).  
 
+### Handling of switchovers from nodes gaining OFFLINE_SOFT status
+
+When multiplexing is disabled due to any of the reasons described here, an active connection will remain connected to a node that has gone the OFFLINE_SOFT status. Queries will also remain to be routed to this node. If you use a connection pool mechanism in the application, make sure you recycle your connections often enough in a Galera cluster.
+If an active transaction was the reason for multiplexing to be disabled, the connection is moved after the transaction has finished.
+
 ### Ad-hoc enable/disable of multiplexing
 
 `mysql_query_rules`.`multiplexing` allows to enable or disable multiplexing based on matching criteria.  
