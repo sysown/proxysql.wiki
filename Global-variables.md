@@ -1173,7 +1173,7 @@ A misconfigured `mysql-default_time_zone` can lead to unexpected results so this
 ### `mysql-disable_multiplexing`
 
 Disable multiplexing by default. We recommend to leave multiplexing on.
-Please not that multiplexing can still be disabled for [other reasons](Multiplexing), enabling this parameters makes sure it never enabled.
+Please notE that multiplexing can still be disabled for [other reasons](Multiplexing), enabling this parameters makes sure it never enabled.
 
 <table>
     <tr>
