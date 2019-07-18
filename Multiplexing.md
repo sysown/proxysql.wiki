@@ -48,6 +48,10 @@ If `PREPARE` is executed (creation of prepared statements using the TEXT protoco
 
 If `SQL_LOG_BIN` is set to 0, multiplexing is disabled until `SQL_LOG_BIN` is set back to 1.
 
+* ProxySQL configuration
+
+If multiplexing is disabled by configuration (using the configuration parameter `mysql-disable_multiplexing`) multiplexing is disabled for all sessions.
+
 ### Not handled session variables
 
 Most of the session variables are not handled automatically.  
