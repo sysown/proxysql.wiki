@@ -1170,16 +1170,16 @@ A misconfigured `mysql-default_time_zone` can lead to unexpected results so this
     </tr>
 </table>​
 
-### `mysql-disable_multiplexing`
+### `mysql-multiplexing`
 
-Disable multiplexing by default. We recommend to leave multiplexing on.
-Please notE that multiplexing can still be disabled for [other reasons](Multiplexing), enabling this parameters makes sure it never enabled.
+Enable multiplexing by default. We recommend to leave multiplexing on (the default).
+Please note that multiplexing can still be disabled for [other reasons](Multiplexing), enabling this parameters makes sure it never enabled.
 
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
         <td><b>Name</b></td>
-        <td>mysql-disable_multiplexing</td>
+        <td>mysql-multiplexing</td>
     </tr>
     <tr>
         <td><b>Dynamic</b></td>
@@ -1192,7 +1192,7 @@ Please notE that multiplexing can still be disabled for [other reasons](Multiple
     </tr>
     <tr>
         <td><b>Default</b></td>
-        <td>false</td>
+        <td>true</td>
     </tr>
 </table>​
 
