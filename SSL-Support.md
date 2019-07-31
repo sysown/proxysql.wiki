@@ -138,12 +138,11 @@ Connection: 127.0.0.1 via TCP/IP
 
 The supported protocols are:
 ```
-SSLv2
-SSLv3
 TLSv1
 TLSv1.1
 TLSv1.2
 ```
+`SSLv2` and `SSLv3` were removed in version 2.0.6 .
 
 The supported ciphers are:
 ```
