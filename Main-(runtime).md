@@ -572,9 +572,10 @@ Note that all the content of the in-memory tables (main database) are *lost* whe
 
 
 --------------------------------------
-config mysql group replication need to add view to mysql instance sys database:
+config mysql group replication need to add view to mysql instance sys 
 
-‘’’mysql
+```mysql
+
 USE sys;
 
 DELIMITER $$
@@ -652,6 +653,6 @@ sys.gr_applier_queue_length() as transactions_behind, Count_Transactions_in_queu
 
 DELIMITER ;
 
-‘’’
+```
 
 then `grant select on sys.* to monitoring_user`
