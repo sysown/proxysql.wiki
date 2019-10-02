@@ -1,4 +1,4 @@
-- [Getting started](Home)
+- [Getting started](https://github.com/sysown/proxysql/wiki#getting-started)
 - [Configuring ProxySQL](Configuring-ProxySQL)
   - [Audit Log](Audit-log)
   - [Global Variables](Global-variables)
