@@ -67,7 +67,7 @@ Installing:
 yum install proxysql OR yum install proxysql-version
 ```
 
-#### Amazon Linux Servers (AMI):
+#### Amazon Linux 1 Servers (AMI):
 
 Adding repository:
 ```bash
@@ -79,6 +79,7 @@ gpgcheck=1
 gpgkey=https://repo.proxysql.com/ProxySQL/repo_pub_key
 ```
 Note: For 1.4.x series releases use `https://repo.proxysql.com/ProxySQL/proxysql-1.4.x/centos/latest` instead
+Note: For Amazon Linux 1, use `baseurl=https://repo.proxysql.com/ProxySQL/proxysql-2.0.x/centos/6`
 
 Installing:
 ```bash
