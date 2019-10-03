@@ -67,7 +67,7 @@ Installing:
 yum install proxysql OR yum install proxysql-version
 ```
 
-#### Amazon Linux 1 Servers (AMI):
+#### Amazon Linux Servers (AMI):
 
 Adding repository:
 ```bash
