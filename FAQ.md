@@ -34,3 +34,10 @@ check out also:
 https://github.com/sysown/proxysql/wiki/ProxySQL-Configuration 
 
 ***
+### Why I get `Detected a broken connection during query on .... : 2006, MySQL server has gone away`
+This message means that the **backend** server had close the connection, but ProxySQL report the generic error message because it has no knowledge of the root reason.
+As for now we have seen that the more frequent reasons for this error to appear are:
+*    wait_timeout
+*    large packet
+
+***
