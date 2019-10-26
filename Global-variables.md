@@ -9,6 +9,7 @@ ProxySQL supports maximal uptime by allowing most variables to change at runtime
 Also, there are 2 types of global variables, depending on which part of ProxySQL they control:
 * admin variables, which control the behaviour of the admin interface. Their names begin with the token "admin-"
 * mysql variables, which control the MySQL functionality of the proxy. Their names begin with the token "mysql-"
+* `mysql-default_` ProxySQL tracks these variables as required by the application, and it set them on the backend connection accordingly. ProxySQL is not aware of the current value of every new connection, instead it assume that mysql-default_variable is the default in MySQL server as well. Given that is important to have these variables correctly configured. 
 
 These global variables are stored in a per-thread fashion inside of the proxy in order to speed up access to them, as they are used extremely frequently. They control the behaviour of the proxy in terms of memory footprint or the number of connections accepted, and other essential aspects. Whenever a `LOAD MYSQL VARIABLES TO RUNTIME` or `LOAD ADMIN VARIABLES TO RUNTIME` command is issued, all the threads using the mysql or admin variables are notified that they have to update their values.
 
