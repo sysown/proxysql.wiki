@@ -10,3 +10,5 @@ For example, to connect to Admin:
 ```bash
 mysql --default-auth=mysql_native_password -h 127.0.0.1 -P6032 -u admin -padmin 
 ```
+
+Both notes above are not valid anymore for recent versions of ProxySQL 2.0
