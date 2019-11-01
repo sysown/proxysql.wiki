@@ -54,3 +54,4 @@
 - [FAQ](FAQ)
   - [More FAQ](Frequently-Asked-Questions)
 - [MySQL 8.0](MySQL-8.0)
+- [Admin and mysqldump](Admin-and-mysqldump)
