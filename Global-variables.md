@@ -4532,7 +4532,8 @@ Enables / disables collection of query processor CPU time statistics.
 </table>​
 
 ### <a name="mysql-tcp_keepalive_time">`mysql-tcp_keepalive_time`</a>
-When mysql-use_tcp_keepalive is active, ProxySQL will send a KeepAlive to the destination every tcp_keepalive_time in seconds
+When mysql-use_tcp_keepalive is active, ProxySQL will start sending KeepAlive to the destination after the connection has been idle for tcp_keepalive_time seconds
+
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
