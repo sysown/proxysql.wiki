@@ -4269,6 +4269,7 @@ Information will be available in stats_mysql_processlist.extended_info
         <td>false</td>
     </tr>
 </table>
+
 ### <a name="mysql-shun_on_failures">`mysql-shun_on_failures`</a>
 
 The number of connection errors tolerated to the same server within an interval of 1 second until it is automatically shunned temporarily. For now, this can not be disabled by setting it to a special value, so if you want to do that, you can increase it to a very large value.
