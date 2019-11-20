@@ -52,11 +52,11 @@ If `SQL_LOG_BIN` is set to 0, multiplexing is disabled until `SQL_LOG_BIN` is se
 
 If multiplexing is disabled by configuration (using the configuration parameter `mysql-multiplexing`) multiplexing is disabled for all sessions.
 
-* ProxySQL multiplex delay configuration
+* ProxySQL multiplex delay parameters
 
-When configuration parameters `mysql-auto_increment_delay_multiplex` or `mysql-connection_delay_multiplex_ms` have been set to a non-zero value multiplexing will be disabled on a connection for X-amount of queries or milliseconds. Both variables have been introduced in version 1.4.14 where `mysql-auto_increment_delay_multiplex` is set to a default of 5.
+When configuration parameters `mysql-auto_increment_delay_multiplex` or `mysql-connection_delay_multiplex_ms` have been set to a non-zero value, multiplexing will be disabled on a connection for X-amount of queries or milliseconds. Both variables have been introduced in version 1.4.14 where `mysql-auto_increment_delay_multiplex` is set to a default of 5.
 
-For an explanation of the impact of both parameters, read the second on Multiplex Delay below. 
+For an explanation of the impact of both parameters, read [https://github.com/sysown/proxysql/wiki/Multiplexing#impact-of-multiplexing-delay-parameters](the section on Multiplex Delay) below. 
 
 ### Not handled session variables
 
@@ -71,13 +71,11 @@ If an active transaction was the reason for multiplexing to be disabled, the con
 
 ### Impact of multiplexing delay parameters
 
-With multiplexing enabled, whenever an insert or update would cause an auto increment column to increase, the LAST_INSERT_ID() query would not be guaranteed to be run on the same connection or right after the insert happened. So either it would be proxied over another connection (returning a wrong identifier or 0) or it would be run out of order due to multiplexing (again returning a wrong identifier or 0). These two variables allow you to have the connection stop multiplexing for a number of queries or milliseconds after an insert or update happened on an auto increment column.
+Several applications rely, explicitly or implicitly, to the value returned by LAST_INSERT_ID(). If multiplexing is not configured correctly, or if the queries pattern is really unpredictable (for example if new queries are often deployed), it is possible that the query using LAST_INSERT_ID() uses a connection different than the connection where an auto-increment was used. To prevent this from happening the two delay paramaters allow you to have the connection stop multiplexing for a number of queries or milliseconds. 
 
 In the MySQL binary protocol every successfully query returns an OK packet to the client. Whenever an insert or update would trigger an auto increment column this OK packet also returns the last inserted identifier. ProxySQL will pick up this combination to delay multiplexing for the set values of both parameters. 
 
-Most programming languages are using the native MySQL drivers. For instance PHP PDO makes use of mysqlnd that uses the native MySQL C-driver. Just like ProxySQL, mysqlnd reads the OK packet and stores the last inserted identifier internally. So when you use the LastInsertId function in PDO, this will retrieve the value from mysqlnd using the function. However not every programming language will do this and many ORMs will run a `SELECT LAST_INSERT_ID()` query to obtain the last inserted identifier instead.
-
-Parameters `mysql-auto_increment_delay_multiplex` or `mysql-connection_delay_multiplex_ms` have been introduced in version 1.4.14. Parameter `mysql-auto_increment_delay_multiplex` is set to a default of 5 and `mysql-connection_delay_multiplex_ms` to a default of 0. This means as of 1.4.14 multiplexing is disabled on a connection whenever ProxySQL encounters an OK packet with last inserted identifier set.
+Parameters [https://github.com/sysown/proxysql/wiki/Global-variables#mysql-auto_increment_delay_multiplex](`mysql-auto_increment_delay_multiplex`) or [https://github.com/sysown/proxysql/wiki/Global-variables#mysql-connection_delay_multiplex_ms](`mysql-connection_delay_multiplex_ms`) have been introduced in version 1.4.14 where `mysql-auto_increment_delay_multiplex` is set to a default of 5. This means as of this version multiplexing is disabled on a connection whenever ProxySQL encounters an OK packet with last inserted identifier set. Also keep in mind that both parameters are global variables and will affect all connections and hostgroups on a ProxySQL host.
 
 ### Ad-hoc enable/disable of multiplexing
 
