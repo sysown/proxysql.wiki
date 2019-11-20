@@ -52,6 +52,12 @@ If `SQL_LOG_BIN` is set to 0, multiplexing is disabled until `SQL_LOG_BIN` is se
 
 If multiplexing is disabled by configuration (using the configuration parameter `mysql-multiplexing`) multiplexing is disabled for all sessions.
 
+* ProxySQL multiplex delay configuration
+
+When configuration parameters `mysql-auto_increment_delay_multiplex` or `mysql-connection_delay_multiplex_ms` have been set to a non-zero value multiplexing will be disabled on a connection for X-amount of queries or milliseconds. Both variables have been introduced in version 1.4.14 where `mysql-auto_increment_delay_multiplex` is set to a default of 5.
+
+For an explanation of the impact of both parameters, read the second on Multiplex Delay below. 
+
 ### Not handled session variables
 
 Most of the session variables are not handled automatically.  
@@ -62,6 +68,16 @@ This is a bug if you have clients that use different `tx_isolation`, while it is
 
 When multiplexing is disabled due to any of the reasons described here, an active connection will remain connected to a node that has gone the OFFLINE_SOFT status. Queries will also remain to be routed to this node. If you use a connection pool mechanism in the application, make sure you recycle your connections often enough in a Galera cluster.
 If an active transaction was the reason for multiplexing to be disabled, the connection is moved after the transaction has finished.
+
+### Impact of multiplexing delay parameters
+
+With multiplexing enabled, whenever an insert or update would cause an auto increment column to increase, the LAST_INSERT_ID() query would not be guaranteed to be run on the same connection or right after the insert happened. So either it would be proxied over another connection (returning a wrong identifier or 0) or it would be run out of order due to multiplexing (again returning a wrong identifier or 0). These two variables allow you to have the connection stop multiplexing for a number of queries or milliseconds after an insert or update happened on an auto increment column.
+
+In the MySQL binary protocol every successfully query returns an OK packet to the client. Whenever an insert or update would trigger an auto increment column this OK packet also returns the last inserted identifier. ProxySQL will pick up this combination to delay multiplexing for the set values of both parameters. 
+
+Most programming languages are using the native MySQL drivers. For instance PHP PDO makes use of mysqlnd that uses the native MySQL C-driver. Just like ProxySQL, mysqlnd reads the OK packet and stores the last inserted identifier internally. So when you use the LastInsertId function in PDO, this will retrieve the value from mysqlnd using the function. However not every programming language will do this and many ORMs will run a `SELECT LAST_INSERT_ID()` query to obtain the last inserted identifier instead.
+
+Parameters `mysql-auto_increment_delay_multiplex` or `mysql-connection_delay_multiplex_ms` have been introduced in version 1.4.14. Parameter `mysql-auto_increment_delay_multiplex` is set to a default of 5 and `mysql-connection_delay_multiplex_ms` to a default of 0. This means as of 1.4.14 multiplexing is disabled on a connection whenever ProxySQL encounters an OK packet with last inserted identifier set.
 
 ### Ad-hoc enable/disable of multiplexing
 
