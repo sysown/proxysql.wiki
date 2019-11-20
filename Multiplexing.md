@@ -56,7 +56,7 @@ If multiplexing is disabled by configuration (using the configuration parameter 
 
 When configuration parameters `mysql-auto_increment_delay_multiplex` or `mysql-connection_delay_multiplex_ms` have been set to a non-zero value, multiplexing will be disabled on a connection for X-amount of queries or milliseconds. Both variables have been introduced in version 1.4.14 where `mysql-auto_increment_delay_multiplex` is set to a default of 5.
 
-For an explanation of the impact of both parameters, read [https://github.com/sysown/proxysql/wiki/Multiplexing#impact-of-multiplexing-delay-parameters](the section on Multiplex Delay) below. 
+For an explanation of the impact of both parameters, read the section on Multiplex Delay below. 
 
 ### Not handled session variables
 
@@ -75,7 +75,7 @@ Several applications rely, explicitly or implicitly, to the value returned by LA
 
 In the MySQL binary protocol every successfully query returns an OK packet to the client. Whenever an insert or update would trigger an auto increment column this OK packet also returns the last inserted identifier. ProxySQL will pick up this combination to delay multiplexing for the set values of both parameters. 
 
-Parameters [https://github.com/sysown/proxysql/wiki/Global-variables#mysql-auto_increment_delay_multiplex](`mysql-auto_increment_delay_multiplex`) or [https://github.com/sysown/proxysql/wiki/Global-variables#mysql-connection_delay_multiplex_ms](`mysql-connection_delay_multiplex_ms`) have been introduced in version 1.4.14 where `mysql-auto_increment_delay_multiplex` is set to a default of 5. This means as of this version multiplexing is disabled on a connection whenever ProxySQL encounters an OK packet with last inserted identifier set. Also keep in mind that both parameters are global variables and will affect all connections and hostgroups on a ProxySQL host.
+Parameters `mysql-auto_increment_delay_multiplex` or `mysql-connection_delay_multiplex_ms` have been introduced in version 1.4.14 where `mysql-auto_increment_delay_multiplex` is set to a default of 5. This means as of this version multiplexing is disabled on a connection whenever ProxySQL encounters an OK packet with last inserted identifier set. Also keep in mind that both parameters are global variables and will affect all connections and hostgroups on a ProxySQL host.
 
 ### Ad-hoc enable/disable of multiplexing
 
