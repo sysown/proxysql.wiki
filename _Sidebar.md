@@ -45,6 +45,7 @@
 - [Multiplexing](Multiplexing)
 - [Query Cache](Query-Cache)
 - [Monitor Module](Monitor-Module)
+  - [AWS Aurora Monitor](AWS-Aurora-Monitor)
 - [Mirroring](Mirroring)
 - [Memory Leak Detection](Memory-leak-detection)
 - [How to report a crash bug](How-to-report-a-crash-bug)
