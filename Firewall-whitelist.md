@@ -181,6 +181,7 @@ New commands are introduced in ProxySQL 2.0.9 to manage firewall whitelist:
 * `LOAD MYSQL FIREWALL TO MEMORY` (or `LOAD MYSQL FIREWALL FROM DISK`) : it loads the content of firewall whitelist tables from disk to memory
 * `SAVE MYSQL FIREWALL TO MEMORY` (or `SAVE MYSQL FIREWALL FROM RUNTIME`) : it saves the content of the firewall whitelist tables from runtime to memory
 
+Note that these commands apply also to SQL injection engine](SQL-injection-engine)
 
 
 ## Configuring firewall whilelist
