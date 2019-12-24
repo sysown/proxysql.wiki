@@ -33,8 +33,8 @@ Admin> SHOW TABLES FROM main;
 # Key Configuration Tables
 
 - [MySQL Servers](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_servers)
-- [MySQL Replication Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_replication_hostsgroups)
-- [MySQL Galera Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_galera_hostsgroups)
+- [MySQL Replication Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_replication_hostgroups)
+- [MySQL Galera Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_galera_hostgroups)
 - [MySQL Group Replication Hostgroups](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_group_replication_hostgroups)
 - [MySQL Query Rules](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules)
 - [MySQL Query Rules Fast Routing](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules_fast_routing)
