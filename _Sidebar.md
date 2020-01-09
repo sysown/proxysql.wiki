@@ -38,6 +38,7 @@
   - [SSL configuration](SSL-Support)
   - [ProxySQL Cluster](ProxySQL-Cluster)
   - [Clickhouse Support](ClickHouse-Support)
+- [Enable HTTP Web UI Statistic Graphs](https://github.com/sysown/proxysql/wiki/HTTP-Web-Server)
 - [ProxySQL Configuration (HOWTO)](ProxySQL-Configuration)
 - [ProxySQL Read/Write Split (HOWTO)](ProxySQL-Read-Write-Split-(HOWTO))
 - [ProxySQL Threads](ProxySQL-Threads)
