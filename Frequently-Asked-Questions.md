@@ -203,3 +203,10 @@ More Detail : [Example](https://github.com/sysown/proxysql/wiki/Users-configurat
 Note - By default sysbench use `transactions` and `prepared statements`.
 To disable transactions and ps make use of `--oltp-test-mode=nontrx` and `--db-ps-mode=disable` respectively.
  
+### 17. How to drain connections from ProxySQL?
+
+The command `proxysql pause` stops the listeners so no new connection gets accepted. Current connections and transactions are maintained.
+
+To start listening for new connections again it is necessary to run `proxysql resume`.
+
+Reference: [ISSUE-337](https://github.com/sysown/proxysql/issues/337)
