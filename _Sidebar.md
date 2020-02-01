@@ -52,6 +52,7 @@
 - [How to report a crash bug](How-to-report-a-crash-bug)
 - [Error Codes](Error-codes)
 - [Packaging](Packaging)
+- [Version checking](Version-checking)
 - [Design Goals](Design-Goals)
 - [FAQ](FAQ)
   - [More FAQ](Frequently-Asked-Questions)
