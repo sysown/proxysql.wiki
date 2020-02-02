@@ -35,6 +35,7 @@
       - [MySQL Users](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_mysql_users)
       - [ProxySQL Cluster Checksums](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_proxysql_servers_checksums)
       - [ProxySQL Cluster Metrics](https://github.com/sysown/proxysql/wiki/STATS-(statistics)#stats_proxysql_servers_metrics)
+  - [stats_history](stats_history)
   - [SSL configuration](SSL-Support)
   - [ProxySQL Cluster](ProxySQL-Cluster)
   - [Clickhouse Support](ClickHouse-Support)
