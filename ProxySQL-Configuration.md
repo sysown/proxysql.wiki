@@ -1009,4 +1009,14 @@ Admin> SELECT hostgroup hg, sum_time, count_star, digest_text FROM stats_mysql_q
 14 rows in set (0.01 sec)
 ```
 
+## Exporting configuration into file
+When proxysql server is configured using above statements it might be necessary to copy runtime configuration to another proxysql server. In other cases it might be convinient to back up configuration into the file. There are the following commands for these cases:
 
+1. `SELECT CONFIG INTO OUTFILE /tmp/f1`
+This command saves proxysql runtime settings into the specified file in the same format as `/etc/proxysql.cnf` file. The command allows to store current runtime configuration and reuse it later. This command has alias `SAVE CONFIG TO FILE /tmp/f2`.
+
+2. `SELECT CONFIG FILE`
+This command exports proxysql runtime settings in format of the resultset. The resultset has one row with one column which contains configuration in the format of the `/etc/proxysql.cnf` file. Usage example:
+```
+$ mysql -padmin -uadmin -h127.0.0.1 -P6032 -e 'select config file'
+```
