@@ -3,6 +3,19 @@ Restapi endpoint feature allows users to create new RESTapi endpoints and execut
 
 At the moment there are two examples of the scripts that are used for querying memory metrics and exporting users from MySQL database to ProxySQL.
 
+## Restapi configuration
+The RESTAPI is configured with two variables `admin-restapi_enabled` and `admin-restapi_port`
+```
+MySQL [(none)]> select * from global_variables where variable_name like '%rest%';
++-----------------------+----------------+
+| variable_name         | variable_value |
++-----------------------+----------------+
+| admin-restapi_enabled | false          |
+| admin-restapi_port    | 6070           |
++-----------------------+----------------+
+2 rows in set (0.00 sec)
+```
+
 ## Installing dependencies
 The python package `mysqlclient` must be installed in order `export_users` package to work. This can be accomplished by the `pip` command:
 ```
