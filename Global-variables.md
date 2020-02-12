@@ -3375,7 +3375,7 @@ This variable controls whether ProxySQL should use a cached (and less accurate) 
 
 ### <a name="mysql-monitor_username">`mysql-monitor_username`</a>
 
-Specifies the username that the Monitor module will use to connect to the backends. The user needs only `USAGE` privileges to connect, ping and check read_only. The user needs also `REPLICATION CLIENT` if it needs to monitor replication lag.
+Specifies the username that the Monitor module will use to connect to the backends. The user needs only `USAGE` privileges to connect, ping and check read_only. The user needs also `REPLICATION CLIENT` if it needs to monitor replication lag. The user specified in mysql-monitor_username CANNOT be used in mysql_users.
 
 <table>
     <tr>
