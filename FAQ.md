@@ -41,3 +41,11 @@ As for now we have seen that the more frequent reasons for this error to appear 
 *    large packet
 
 ***
+
+###  In proxysql cluster，why mysql_users synchronization will generate two records?
+When you add a user in `mysql_users` with both `backend=1` and `frontend=1`, you are actually creating 2 users: one for frontend and one for backend.  
+Although in `mysql_users` they can be represented (only represented) as one row, they are actually 2 users.
+In fact, `runtime_mysql_users` shows 2 users and 2 rows.  
+ProxySQL uses `runtime_mysql_users` for syncing users, thus 2 users are synchronized, and in the receiving nodes they are recorded as 2 rows in `mysql_users` too.  
+Once again: even if you see only 1 row, they are actually 2 users.
+***
