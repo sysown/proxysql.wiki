@@ -862,7 +862,7 @@ Note that disabling multiplexing doesn't disable routing, so it is important to 
 
 ### <a name="mysql-autocommit_false_is_transaction">`mysql-autocommit_false_is_transaction`</a>
 
-If `mysql-autocommit_false_is_transaction=true` (false by default), a connection with `autocommit=0` is treated as a transaction. If `forward_autocommit=true` (false by default), the same behavior applies.
+If `mysql-autocommit_false_is_transaction=true` (false by default), a **backend** connection with `autocommit=0` is treated as a transaction. If `forward_autocommit=true` (false by default), the same behavior applies.
 
 <table>
     <tr>
