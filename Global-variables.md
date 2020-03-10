@@ -4695,7 +4695,36 @@ Default value: `4194304` (bytes, the equivalent of 4 MB)
 
 ### <a name="mysql-throttle_connections_per_sec_to_hostgroup">`mysql-throttle_connections_per_sec_to_hostgroup`</a>
 
-ToDo
+This variable limits the number of connections that proxysql will create per seconds: if the per-second quota is reached, proxysql will try to wait a connection to be freed instead of creating a new connection.
+
+<table>
+    <tr>
+        <td valign="top" rowspan="2"><b>System Variable</b></td>
+        <td><b>Name</b></td>
+        <td>mysql-throttle_connections_per_sec_to_hostgroup</td>
+    </tr>
+    <tr>
+        <td><b>Dynamic</b></td>
+        <td>Yes</td>
+    </tr>
+    <tr>
+        <td valign="top" rowspan="4"><b>Permitted Values</b></td>
+        <td><b>Type</b></td>
+        <td>Integer</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td>1000000</td>
+    </tr>
+    <tr>
+        <td><b>Minimum</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Maximum</b></td>
+        <td>100000000</td>
+    </tr>
+</table>​
 
 ### <a name="mysql-throttle_max_bytes_per_second_to_client">`mysql-throttle_max_bytes_per_second_to_client`</a>
 
