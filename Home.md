@@ -1,3 +1,8 @@
+####  Please note: As of 4/17/2020 the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
+
 <a><img src="https://proxysql.com/assets/images/sm-share-default.png" alt="ProxySQL"></a>
 Introduction	
 ============	
