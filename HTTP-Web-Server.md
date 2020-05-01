@@ -30,16 +30,5 @@ LOAD ADMIN VARIABLES TO RUNTIME;
 
 Once HTTP server is enabled, you can point your browser to port 6080, for example `http://127.0.0.1:6080` , and use [admin-stats_credentials](https://github.com/sysown/proxysql/wiki/Global-variables#admin-stats_credentials) to login.
 
-![](http://proxysql.com/HTTP_server_img0.png)
-
-Once you login, a dashboard with generic information is displayed:
-
-![](http://proxysql.com/HTTP_server_img1.png)
-
-From here, you can choose a category to get useful metrics.
-The examples below show System statistics and MySQL Connections:
-
-![](http://proxysql.com/HTTP_server_img2.png)
-![](http://proxysql.com/HTTP_server_img3.png)
-
+Once you login, a dashboard with generic information is displayed. From here, you can choose a category to get useful metric on System statistics and MySQL Connections:
 
