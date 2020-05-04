@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 Note: The ProxySQL Cluster implementation is subject to changes because not all the features in the roadmap have been implemented yet.
 
 
