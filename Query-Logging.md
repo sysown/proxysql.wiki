@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 # Query Logging
 
 ProxySQL is able to log queries that pass through.
