@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 ProxySQL is multi-threaded daemon, with one or more threads per module, as already pointed in [ProxySQL Threads](./ProxySQL-Threads).  
 The most critical threads are the the [MySQL Threads](./ProxySQL-Threads#mysql-workers).  
 Although the number of critical sections is limited, few bugs in the past caused unexpected locking issues and stalls.  
