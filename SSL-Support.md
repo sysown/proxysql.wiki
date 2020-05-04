@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 # SSL configuration for backends
 
 ProxySQL supports SSL connections to the backends since version v1.2.0e . Attempts to configure an older version will fails.
