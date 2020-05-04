@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 ## Feature X doesn't work. Please advise
 
 Please read [How To ask Questions The Smart Way](http://catb.org/~esr/faqs/smart-questions.html), then [ask on forum](https://groups.google.com/forum/#!forum/proxysql) or [report a bug](https://github.com/sysown/proxysql/issues/new)
