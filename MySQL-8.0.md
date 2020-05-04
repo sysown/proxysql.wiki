@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 ## Support for MySQL 8.0
 
 ProxySQL supports MySQL 8.0 , although there are some limitations:
