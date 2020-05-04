@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 This is a temporary list of custom error codes reported by ProxySQL
 * Error: 9001  
   Message: Max connect timeout reached while reaching hostgroup %d after %llums
