@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 SQL injection is an attack technique to execute SQL statements inserted as part of text fields.
 
 ProxySQL 2.0.9 embed [libsqlinjection](https://github.com/client9/libinjection) as a mechanism to identify possible SQL injection attack.
