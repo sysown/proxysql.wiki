@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 Starting from version 2.0.9 , ProxySQL has enabled automatic version checking.  
 During startup it will automatically connect to [ProxySQL website](https://www.proxysql.com/latest) and write in the error log (or standard error) the latest version of ProxySQL available.
 
