@@ -1,7 +1,6 @@
-####  Please note: As of 4/17/2020 the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
 
 ***
-
 
 <a><img src="https://i0.wp.com/proxysql.com/wp-content/uploads/2020/04/ProxySQL-Colour-Logo.png?fit=800%2C278&ssl=1" alt="ProxySQL" class="center"></a>
 
