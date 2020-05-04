@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 Query routing is one of the core features of ProxySQL.  
 
 Read/write split is perhaps one of the most common query routing used, while the other most commonly used query routing implementation is for sharding.  
