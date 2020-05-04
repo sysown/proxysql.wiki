@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 It is possible to dump all (or some) the tables of ProxySQL's Admin using `mysqldump`.
 
 Some specific options need to be used with `mysqldump` , specifically `--no-tablespaces` , `--skip-triggers` and `--skip-add-locks,`.
