@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 ProxySQL is multi-threaded daemon, with one or more threads per module.  
 The following is a list of threads normally running:
 
