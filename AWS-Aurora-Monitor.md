@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 AWS Aurora is a proprietary solution developed by AWS on top on MySQL.  
 It differs from MySQL on several aspects, but for the purpose of this document we will focus only on one aspect: replication.  
 In Aurora, a writer/master can have multiple replicas: replicas aren't updated using MySQL protocol replication, but using a proprietary mechanism developed by AWS, where changes are replicated at storage layer.  
