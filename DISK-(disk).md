@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 The `disk` schema persists configuration to disk.  
 The persistent configuration will be available on next restarts.
 
