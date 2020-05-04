@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 # Global Variables
 
 The behaviour of ProxySQL can be tweaked using global variables. These can be configured in 2 ways:
