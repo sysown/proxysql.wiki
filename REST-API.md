@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 # Restapi endpoint
 Restapi endpoint feature allows users to create new RESTapi endpoints and execute scripts on behalf of the proxysql. It is disabled by default.
 
