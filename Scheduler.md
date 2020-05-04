@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 # Scheduler
 
 Scheduler is a feature introduced in v1.2.0 .
