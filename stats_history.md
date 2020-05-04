@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 ## The `stats_history` database
 
 This database contains *historical* metrics gathered by ProxySQL with respect to its internal functioning.  
