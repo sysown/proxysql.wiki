@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 Starting from version v1.3.0g , jemalloc embedded in ProxySQL is compiled with `--enable-prof`, allowing memory profiling.
 Memory profiling is disabled by default.
 
