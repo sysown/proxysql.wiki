@@ -1,3 +1,7 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
 If you are reporting a crash bug, please make sure you include enough information for debugging purpose.
 * a clear description of the issue
 * specify which exact version of proxysql you are running
