@@ -4276,7 +4276,7 @@ Information will be available in stats_mysql_processlist.extended_info
 
 ### <a name="mysql-shun_on_failures">`mysql-shun_on_failures`</a>
 
-The number of connection errors tolerated to the same server within an interval of 1 second until it is automatically shunned temporarily. For now, this can not be disabled by setting it to a special value, so if you want to do that, you can increase it to a very large value. Keep in mind that the automatic shunning is decided by taking the lowest value of both `mysql-shun_on_failures` and #mysql-connect_retries_on_failure. In case you decide to increase `mysql-shun_on_failures` beyond `mysql-connect_retries_on_failure`, you should increase the value of `mysql-connect_retries_on_failure` as well.
+The number of connection errors tolerated to the same server within an interval of 1 second until it is automatically shunned temporarily. For now, this can not be disabled by setting it to a special value, so if you want to do that, you can increase it to a very large value. Keep in mind that the automatic shunning is decided by taking the lowest value of both `mysql-shun_on_failures` and [`mysql-connect_retries_on_failure`](#mysql-connect_retries_on_failure). In case you decide to increase `mysql-shun_on_failures` beyond `mysql-connect_retries_on_failure`, you should increase the value of `mysql-connect_retries_on_failure` as well.
 
 <table>
     <tr>
