@@ -3775,8 +3775,8 @@ Defines the maximum query length processed when computing query's `digest` and `
 </table>​
 
 ### <a name="mysql-query_digests_no_digits">`mysql-query_digests_no_digits`</a>
-When active ProxySQL will replace all numbers in the query to '?' signs for generating digest. This functionality can be controlled by 
-Testing was done with queries like this: CALL `76_char_14`.gen_v67_chr_camp_item_upsert_5();
+When active ProxySQL will replace all numbers in the query to '?' signs for generating digest. This functionality can be controlled by `mysql-query_digests_no_digits`. 
+
 <table>
     <tr>
         <td valign="top" rowspan="2"><b>System Variable</b></td>
