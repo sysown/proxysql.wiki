@@ -129,7 +129,7 @@ service proxysql restart
 
 Or alternatively via the Admin interface:
 ```
-$ mysql -u admin -padmin -h 127.0.0.1 -P6032 --prompt='Admin> '
+$ mysql -u admin -padmin -h 127.0.0.1 -P 6032 --prompt='Admin> '
 Warning: Using a password on the command line interface can be insecure.
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 4
