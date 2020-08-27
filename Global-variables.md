@@ -76,7 +76,7 @@ Variable name|Default Value
 [mysql-commands_stats](#mysql-commands_stats)| true                 
 [mysql-connect_retries_delay](#mysql-connect_retries_delay)| 1                    
 [mysql-connect_retries_on_failure](#mysql-connect_retries_on_failure)| 10                   
-[mysql-connect_timeout_server](#mysql-connect_timeout_server)| 3000                 
+[mysql-connect_timeout_server](#mysql-connect_timeout_server)| 1000                 
 [mysql-connect_timeout_server_max](#mysql-connect_timeout_server_max)| 10000                
 [mysql-connection_delay_multiplex_ms](#mysql-connection_delay_multiplex_ms)| 0                    
 [mysql-connection_max_age_ms](#mysql-connection_max_age_ms)| 0                    
