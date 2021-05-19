@@ -1,1 +1,1 @@
-####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com) and you can [find this page here](https://proxysql.com/Documentation/Audit-log)
+https://proxysql.com/Documentation/Audit-log
