@@ -1,6 +1,2 @@
-####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
-
-***
-
-[Firewall whitelist](firewall-whitelist)  
-[SQL injection engine](SQL-injection-engine)
+[Firewall whitelist](https://proxysql.com/documentation/firewall-whitelist/)  
+[SQL injection engine](https://proxysql.com/documentation/sql-injection-engine/)
