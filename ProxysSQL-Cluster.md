@@ -1,1 +1,1 @@
-This page was moved to https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster/[ProxySQL Cluster]
+https://github.com/sysown/proxysql/wiki/ProxySQL-Cluster/
