@@ -16,7 +16,7 @@ Useful links
 ===============	
 
 - [Official website](http://www.proxysql.com/)	
-- [Documentation](https://github.com/sysown/proxysql/wiki)
+- [Documentation](https://proxysql.com/documentation/)
 - [DockerHub Repository](https://hub.docker.com/r/proxysql/proxysql)
 - [Benchmarks and blog posts](http://www.proxysql.blogspot.com/)	
 - [Forum](https://groups.google.com/forum/#!forum/proxysql/)	
