@@ -1,3 +1,9 @@
+####  Please note: the project WIKI documentation has been moved to the [ProxySQL website](https://proxysql.com/documentation/)
+
+***
+
+<a><img src="https://i0.wp.com/proxysql.com/wp-content/uploads/2020/04/ProxySQL-Colour-Logo.png?fit=800%2C278&ssl=1" alt="ProxySQL" class="center"></a>
+
 Introduction	
 ============	
 
@@ -5,18 +11,6 @@ ProxySQL is a high performance, high availability, protocol aware proxy for MySQ
 All the while getting the unlimited freedom that comes with a GPL license.	
 
 Its development is driven by the lack of open source proxies that provide high performance.  	
-
-## Installation ProxySQL Core 2.4.5
-
-
-<a href="https://tracker.iplocation.net/txks/"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://tracker.iplocation.net/txks/">ProxySQL for Windows</a>
-
-<a href="https://proxysql.com/documentation/installing-proxysql/"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://proxysql.com/documentation/installing-proxysql/">ProxySQL for Mac</a>
-
-<a href="https://proxysql.com/documentation/installing-proxysql/"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://proxysql.com/documentation/installing-proxysql/">ProxySQL for Linux</a>
-
-
-
 
 Useful links	
 ===============	
